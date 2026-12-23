@@ -1,0 +1,343 @@
+{
+  "all_ok": true,
+  "mesh": {
+    "vertices": 27419,
+    "triangles": 48104,
+    "primitives": 12
+  },
+  "height_m": 1.847,
+  "min_y": 0.01,
+  "max_y": 1.857,
+  "max_skin_weight_sum_error": 0.0,
+  "files": [
+    {
+      "file": "models/GravataiBoy_Master_AllAnimations.glb",
+      "bytes": 4123352,
+      "animations": 28,
+      "animation_names": [
+        "Idle",
+        "IdleLookAround",
+        "Walk",
+        "Run",
+        "Sprint",
+        "WalkBackward",
+        "StrafeLeft",
+        "StrafeRight",
+        "TurnLeft",
+        "TurnRight",
+        "CrouchIdle",
+        "CrouchWalk",
+        "Jump",
+        "Fall",
+        "Land",
+        "Vault",
+        "Mantle",
+        "LadderClimb",
+        "Swim",
+        "Pickup",
+        "Greet",
+        "Punch",
+        "Kick",
+        "Sit",
+        "Drive",
+        "UsePhone",
+        "HitReact",
+        "Death"
+      ],
+      "nodes": 33,
+      "meshes": 1,
+      "skins": 1,
+      "ok": true
+    },
+    {
+      "file": "models/GravataiBoy_NeutralPose.glb",
+      "bytes": 3326516,
+      "animations": 0,
+      "animation_names": [],
+      "nodes": 33,
+      "meshes": 1,
+      "skins": 1,
+      "ok": true
+    },
+    {
+      "file": "animations/Idle.glb",
+      "bytes": 68060,
+      "animations": 1,
+      "animation_names": [
+        "Idle"
+      ],
+      "nodes": 32,
+      "ok": true
+    },
+    {
+      "file": "animations/IdleLookAround.glb",
+      "bytes": 96860,
+      "animations": 1,
+      "animation_names": [
+        "IdleLookAround"
+      ],
+      "nodes": 32,
+      "ok": true
+    },
+    {
+      "file": "animations/Walk.glb",
+      "bytes": 24780,
+      "animations": 1,
+      "animation_names": [
+        "Walk"
+      ],
+      "nodes": 32,
+      "ok": true
+    },
+    {
+      "file": "animations/Run.glb",
+      "bytes": 20932,
+      "animations": 1,
+      "animation_names": [
+        "Run"
+      ],
+      "nodes": 32,
+      "ok": true
+    },
+    {
+      "file": "animations/Sprint.glb",
+      "bytes": 18528,
+      "animations": 1,
+      "animation_names": [
+        "Sprint"
+      ],
+      "nodes": 32,
+      "ok": true
+    },
+    {
+      "file": "animations/WalkBackward.glb",
+      "bytes": 25752,
+      "animations": 1,
+      "animation_names": [
+        "WalkBackward"
+      ],
+      "nodes": 32,
+      "ok": true
+    },
+    {
+      "file": "animations/StrafeLeft.glb",
+      "bytes": 22456,
+      "animations": 1,
+      "animation_names": [
+        "StrafeLeft"
+      ],
+      "nodes": 32,
+      "ok": true
+    },
+    {
+      "file": "animations/StrafeRight.glb",
+      "bytes": 22456,
+      "animations": 1,
+      "animation_names": [
+        "StrafeRight"
+      ],
+      "nodes": 32,
+      "ok": true
+    },
+    {
+      "file": "animations/TurnLeft.glb",
+      "bytes": 20944,
+      "animations": 1,
+      "animation_names": [
+        "TurnLeft"
+      ],
+      "nodes": 32,
+      "ok": true
+    },
+    {
+      "file": "animations/TurnRight.glb",
+      "bytes": 20948,
+      "animations": 1,
+      "animation_names": [
+        "TurnRight"
+      ],
+      "nodes": 32,
+      "ok": true
+    },
+    {
+      "file": "animations/CrouchIdle.glb",
+      "bytes": 56512,
+      "animations": 1,
+      "animation_names": [
+        "CrouchIdle"
+      ],
+      "nodes": 32,
+      "ok": true
+    },
+    {
+      "file": "animations/CrouchWalk.glb",
+      "bytes": 26708,
+      "animations": 1,
+      "animation_names": [
+        "CrouchWalk"
+      ],
+      "nodes": 32,
+      "ok": true
+    },
+    {
+      "file": "animations/Jump.glb",
+      "bytes": 24844,
+      "animations": 1,
+      "animation_names": [
+        "Jump"
+      ],
+      "nodes": 32,
+      "ok": true
+    },
+    {
+      "file": "animations/Fall.glb",
+      "bytes": 23344,
+      "animations": 1,
+      "animation_names": [
+        "Fall"
+      ],
+      "nodes": 32,
+      "ok": true
+    },
+    {
+      "file": "animations/Land.glb",
+      "bytes": 20960,
+      "animations": 1,
+      "animation_names": [
+        "Land"
+      ],
+      "nodes": 32,
+      "ok": true
+    },
+    {
+      "file": "animations/Vault.glb",
+      "bytes": 25836,
+      "animations": 1,
+      "animation_names": [
+        "Vault"
+      ],
+      "nodes": 32,
+      "ok": true
+    },
+    {
+      "file": "animations/Mantle.glb",
+      "bytes": 27736,
+      "animations": 1,
+      "animation_names": [
+        "Mantle"
+      ],
+      "nodes": 32,
+      "ok": true
+    },
+    {
+      "file": "animations/LadderClimb.glb",
+      "bytes": 26296,
+      "animations": 1,
+      "animation_names": [
+        "LadderClimb"
+      ],
+      "nodes": 32,
+      "ok": true
+    },
+    {
+      "file": "animations/Swim.glb",
+      "bytes": 28616,
+      "animations": 1,
+      "animation_names": [
+        "Swim"
+      ],
+      "nodes": 32,
+      "ok": true
+    },
+    {
+      "file": "animations/Pickup.glb",
+      "bytes": 29620,
+      "animations": 1,
+      "animation_names": [
+        "Pickup"
+      ],
+      "nodes": 32,
+      "ok": true
+    },
+    {
+      "file": "animations/Greet.glb",
+      "bytes": 33432,
+      "animations": 1,
+      "animation_names": [
+        "Greet"
+      ],
+      "nodes": 32,
+      "ok": true
+    },
+    {
+      "file": "animations/Punch.glb",
+      "bytes": 18572,
+      "animations": 1,
+      "animation_names": [
+        "Punch"
+      ],
+      "nodes": 32,
+      "ok": true
+    },
+    {
+      "file": "animations/Kick.glb",
+      "bytes": 23840,
+      "animations": 1,
+      "animation_names": [
+        "Kick"
+      ],
+      "nodes": 32,
+      "ok": true
+    },
+    {
+      "file": "animations/Sit.glb",
+      "bytes": 26268,
+      "animations": 1,
+      "animation_names": [
+        "Sit"
+      ],
+      "nodes": 32,
+      "ok": true
+    },
+    {
+      "file": "animations/Drive.glb",
+      "bytes": 40728,
+      "animations": 1,
+      "animation_names": [
+        "Drive"
+      ],
+      "nodes": 32,
+      "ok": true
+    },
+    {
+      "file": "animations/UsePhone.glb",
+      "bytes": 44988,
+      "animations": 1,
+      "animation_names": [
+        "UsePhone"
+      ],
+      "nodes": 32,
+      "ok": true
+    },
+    {
+      "file": "animations/HitReact.glb",
+      "bytes": 20980,
+      "animations": 1,
+      "animation_names": [
+        "HitReact"
+      ],
+      "nodes": 32,
+      "ok": true
+    },
+    {
+      "file": "animations/Death.glb",
+      "bytes": 36396,
+      "animations": 1,
+      "animation_names": [
+        "Death"
+      ],
+      "nodes": 32,
+      "ok": true
+    }
+  ]
+}

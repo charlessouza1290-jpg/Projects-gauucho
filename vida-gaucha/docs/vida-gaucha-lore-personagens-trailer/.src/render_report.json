@@ -1,0 +1,550 @@
+{
+  "ok": true,
+  "pdf": "/home/hatch/workspace/goals/jogo-de-mundo-aberto-em-gravata/files/vida-gaucha-lore-personagens-trailer/vida-gaucha-lore-personagens-trailer.pdf",
+  "pages": 0,
+  "pngs": [],
+  "fonts": {
+    "missing": [],
+    "unused": [],
+    "used": [
+      "Liberation Sans",
+      "Liberation Serif",
+      "DejaVu Sans"
+    ],
+    "expected": [
+      "Liberation Sans:400",
+      "Liberation Sans:700",
+      "Liberation Serif:400",
+      "Liberation Serif:700"
+    ]
+  },
+  "overflow": [],
+  "text_floor": [
+    {
+      "index": 0,
+      "runs": [
+        {
+          "pt": 9.5,
+          "chars": 98,
+          "max_node_chars": 58,
+          "sample": "Documento oficial de história e direção "
+        },
+        {
+          "pt": 13.5,
+          "chars": 121,
+          "max_node_chars": 121,
+          "sample": "“Eles já perderam demais pra desistir ag"
+        },
+        {
+          "pt": 14,
+          "chars": 24,
+          "max_node_chars": 24,
+          "sample": "Lore · Personagens · Trailer"
+        },
+        {
+          "pt": 52,
+          "chars": 10,
+          "max_node_chars": 10,
+          "sample": "VIDA GAÚCHA"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "runs": [
+        {
+          "pt": 8.5,
+          "chars": 21,
+          "max_node_chars": 11,
+          "sample": "Vida Gaúcha"
+        },
+        {
+          "pt": 9,
+          "chars": 104,
+          "max_node_chars": 104,
+          "sample": "Key art do casal na porta de casa, na Ru"
+        },
+        {
+          "pt": 9.5,
+          "chars": 9,
+          "max_node_chars": 9,
+          "sample": "A premissa"
+        },
+        {
+          "pt": 11.5,
+          "chars": 592,
+          "max_node_chars": 325,
+          "sample": "Adultos, casados, eles moram com Maria ("
+        },
+        {
+          "pt": 13,
+          "chars": 232,
+          "max_node_chars": 179,
+          "sample": "Vida Gaúcha é um jogo de mundo aberto e "
+        },
+        {
+          "pt": 27,
+          "chars": 55,
+          "max_node_chars": 23,
+          "sample": "Liberdade total."
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "runs": [
+        {
+          "pt": 8.5,
+          "chars": 25,
+          "max_node_chars": 15,
+          "sample": "Vida Gaúcha"
+        },
+        {
+          "pt": 9.5,
+          "chars": 32,
+          "max_node_chars": 32,
+          "sample": "A história verdadeira por trás do jogo"
+        },
+        {
+          "pt": 11,
+          "chars": 1125,
+          "max_node_chars": 267,
+          "sample": "Charles conheceu Rafaela em 2015, no pio"
+        },
+        {
+          "pt": 14,
+          "chars": 130,
+          "max_node_chars": 33,
+          "sample": "2015 —"
+        },
+        {
+          "pt": 15,
+          "chars": 89,
+          "max_node_chars": 89,
+          "sample": "“Eu espero. A gente vai junto.” — Rafael"
+        },
+        {
+          "pt": 27,
+          "chars": 37,
+          "max_node_chars": 18,
+          "sample": "De 2015 até hoje:"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "runs": [
+        {
+          "pt": 8.5,
+          "chars": 26,
+          "max_node_chars": 16,
+          "sample": "Vida Gaúcha"
+        },
+        {
+          "pt": 9,
+          "chars": 55,
+          "max_node_chars": 21,
+          "sample": "Troca a qualquer momento"
+        },
+        {
+          "pt": 9.5,
+          "chars": 27,
+          "max_node_chars": 27,
+          "sample": "Os dois protagonistas jogáveis"
+        },
+        {
+          "pt": 10.5,
+          "chars": 1250,
+          "max_node_chars": 224,
+          "sample": "Design fechado:"
+        },
+        {
+          "pt": 14,
+          "chars": 64,
+          "max_node_chars": 37,
+          "sample": "CHARLES — o pai que voltou pra rua"
+        },
+        {
+          "pt": 27,
+          "chars": 43,
+          "max_node_chars": 17,
+          "sample": "Charles e Rafaela:"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "runs": [
+        {
+          "pt": 8.5,
+          "chars": 25,
+          "max_node_chars": 15,
+          "sample": "Vida Gaúcha"
+        },
+        {
+          "pt": 9.5,
+          "chars": 15,
+          "max_node_chars": 15,
+          "sample": "Mecânica de dupla"
+        },
+        {
+          "pt": 10.5,
+          "chars": 155,
+          "max_node_chars": 85,
+          "sample": "Território, mecânica, direção agressiva "
+        },
+        {
+          "pt": 11,
+          "chars": 651,
+          "max_node_chars": 160,
+          "sample": "Troca de personagem a qualquer momento"
+        },
+        {
+          "pt": 13,
+          "chars": 142,
+          "max_node_chars": 142,
+          "sample": "Nenhum dos dois é “o personagem forte” e"
+        },
+        {
+          "pt": 14,
+          "chars": 41,
+          "max_node_chars": 22,
+          "sample": "Charles resolve na rua"
+        },
+        {
+          "pt": 27,
+          "chars": 29,
+          "max_node_chars": 14,
+          "sample": "Jogar com os dois"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "runs": [
+        {
+          "pt": 8.5,
+          "chars": 27,
+          "max_node_chars": 17,
+          "sample": "Vida Gaúcha"
+        },
+        {
+          "pt": 9,
+          "chars": 95,
+          "max_node_chars": 95,
+          "sample": "O elenco na rua do bairro: Charles e Raf"
+        },
+        {
+          "pt": 9.5,
+          "chars": 16,
+          "max_node_chars": 16,
+          "sample": "O coração e o elenco"
+        },
+        {
+          "pt": 11,
+          "chars": 521,
+          "max_node_chars": 142,
+          "sample": "Dona Marta (padaria):"
+        },
+        {
+          "pt": 11.5,
+          "chars": 334,
+          "max_node_chars": 165,
+          "sample": "Rotina de escola e brincadeira, desenhos"
+        },
+        {
+          "pt": 27,
+          "chars": 23,
+          "max_node_chars": 13,
+          "sample": "Maria e Danilo:"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "runs": [
+        {
+          "pt": 8.5,
+          "chars": 28,
+          "max_node_chars": 18,
+          "sample": "Vida Gaúcha"
+        },
+        {
+          "pt": 9,
+          "chars": 107,
+          "max_node_chars": 107,
+          "sample": "A Dorival depois da chuva: comércio no h"
+        },
+        {
+          "pt": 9.5,
+          "chars": 36,
+          "max_node_chars": 36,
+          "sample": "A cidade-personagem e a escolha de todo "
+        },
+        {
+          "pt": 10.5,
+          "chars": 579,
+          "max_node_chars": 199,
+          "sample": "“E aí, Charles. Aparece aqui às 8h se qu"
+        },
+        {
+          "pt": 11.5,
+          "chars": 347,
+          "max_node_chars": 159,
+          "sample": "Numa manhã comum — Maria de mochila pra "
+        },
+        {
+          "pt": 14,
+          "chars": 32,
+          "max_node_chars": 18,
+          "sample": "Seu Jorge, da oficina"
+        },
+        {
+          "pt": 27,
+          "chars": 23,
+          "max_node_chars": 14,
+          "sample": "Gravataí lembra"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "runs": [
+        {
+          "pt": 8.5,
+          "chars": 29,
+          "max_node_chars": 19,
+          "sample": "Vida Gaúcha"
+        },
+        {
+          "pt": 9.5,
+          "chars": 52,
+          "max_node_chars": 30,
+          "sample": "Saúde mental com verdade e respeito"
+        },
+        {
+          "pt": 10.5,
+          "chars": 385,
+          "max_node_chars": 122,
+          "sample": "O pânico, a Rafaela, a primeira esquina "
+        },
+        {
+          "pt": 11,
+          "chars": 346,
+          "max_node_chars": 126,
+          "sample": "Prólogo jogável 2015–2016:"
+        },
+        {
+          "pt": 11.5,
+          "chars": 81,
+          "max_node_chars": 81,
+          "sample": "Pânico e depressão não são “debuff” nem "
+        },
+        {
+          "pt": 14,
+          "chars": 76,
+          "max_node_chars": 23,
+          "sample": "Prólogo — 2015"
+        },
+        {
+          "pt": 27,
+          "chars": 28,
+          "max_node_chars": 18,
+          "sample": "Cuidar é estratégia,"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "runs": [
+        {
+          "pt": 8.5,
+          "chars": 27,
+          "max_node_chars": 17,
+          "sample": "Vida Gaúcha"
+        },
+        {
+          "pt": 9.5,
+          "chars": 39,
+          "max_node_chars": 26,
+          "sample": "Direção visual"
+        },
+        {
+          "pt": 10.5,
+          "chars": 203,
+          "max_node_chars": 108,
+          "sample": "CGI 3D ultra-realista, bonito e bem anim"
+        },
+        {
+          "pt": 11,
+          "chars": 607,
+          "max_node_chars": 130,
+          "sample": "Porta fechada, coração disparado, mão tr"
+        },
+        {
+          "pt": 11.5,
+          "chars": 247,
+          "max_node_chars": 156,
+          "sample": "Mesmos rostos, roupas, casa e Dorival no"
+        },
+        {
+          "pt": 12.5,
+          "chars": 39,
+          "max_node_chars": 12,
+          "sample": "2015"
+        },
+        {
+          "pt": 14,
+          "chars": 31,
+          "max_node_chars": 19,
+          "sample": "Trailer e arte oficial"
+        },
+        {
+          "pt": 20,
+          "chars": 6,
+          "max_node_chars": 1,
+          "sample": "1"
+        },
+        {
+          "pt": 27,
+          "chars": 31,
+          "max_node_chars": 16,
+          "sample": "Trailer de cinema,"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "runs": [
+        {
+          "pt": 8.5,
+          "chars": 27,
+          "max_node_chars": 17,
+          "sample": "Vida Gaúcha"
+        },
+        {
+          "pt": 9,
+          "chars": 93,
+          "max_node_chars": 93,
+          "sample": "Charles, Rafaela, Maria e Danilo em fren"
+        },
+        {
+          "pt": 9.5,
+          "chars": 21,
+          "max_node_chars": 21,
+          "sample": "Depois do PDF e do trailer"
+        },
+        {
+          "pt": 10,
+          "chars": 127,
+          "max_node_chars": 65,
+          "sample": "Vida Gaúcha é ficção feita com carinho a"
+        },
+        {
+          "pt": 11,
+          "chars": 301,
+          "max_node_chars": 70,
+          "sample": "Prólogo 2015 jogável + abertura do prese"
+        },
+        {
+          "pt": 12.5,
+          "chars": 85,
+          "max_node_chars": 24,
+          "sample": "Prólogo e abertura"
+        },
+        {
+          "pt": 20,
+          "chars": 5,
+          "max_node_chars": 1,
+          "sample": "1"
+        },
+        {
+          "pt": 27,
+          "chars": 19,
+          "max_node_chars": 11,
+          "sample": "Como isso"
+        }
+      ]
+    }
+  ],
+  "image_resolution": [
+    {
+      "index": 0,
+      "images": [
+        {
+          "rendered_w": 1995.6,
+          "natural_w": 2048,
+          "src_head": "data:image/jpeg;base64,/9j/4AAQSkZJRgABA"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "images": [
+        {
+          "rendered_w": 680.3,
+          "natural_w": 1600,
+          "src_head": "data:image/jpeg;base64,/9j/4AAQSkZJRgABA"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "images": []
+    },
+    {
+      "index": 3,
+      "images": []
+    },
+    {
+      "index": 4,
+      "images": []
+    },
+    {
+      "index": 5,
+      "images": [
+        {
+          "rendered_w": 680.3,
+          "natural_w": 1600,
+          "src_head": "data:image/jpeg;base64,/9j/4AAQSkZJRgABA"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "images": [
+        {
+          "rendered_w": 517,
+          "natural_w": 1600,
+          "src_head": "data:image/jpeg;base64,/9j/4AAQSkZJRgABA"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "images": []
+    },
+    {
+      "index": 8,
+      "images": []
+    },
+    {
+      "index": 9,
+      "images": [
+        {
+          "rendered_w": 680.3,
+          "natural_w": 2048,
+          "src_head": "data:image/jpeg;base64,/9j/4AAQSkZJRgABA"
+        }
+      ]
+    }
+  ],
+  "geometry": {
+    "failures": [],
+    "advisories": []
+  },
+  "gate_failures": [],
+  "advisories": [
+    "1 image(s) sit below the sharp target of 2x their rendered width (worst 2048px at 1996px); fine if no larger source exists, soft in print and on retina screens otherwise"
+  ]
+}

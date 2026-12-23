@@ -1,0 +1,1597 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Jogo de Maquiar as Guerreiras do Kpop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+      :root{
+        color-scheme: light dark;
+        --bg:#f6e9ff; --bg2:#ffe0f0; --panel:#fff8fc; --panel2:#ffeef7;
+        --ink:#3b1654; --muted:#7a5a94; --line:#f0bfe0;
+        --pink:#ff2e88; --pink2:#ff7ab8; --purple:#7c3aed; --cyan:#00c2d8; --gold:#ffb800;
+        --shadow:0 20px 44px rgba(124,58,237,.24);
+      }
+      @media (prefers-color-scheme: dark){
+        :root{ --bg:#160826; --bg2:#2a0f45; --panel:#2b1547; --panel2:#3a1d5e; --ink:#fff2fa; --muted:#dcbfe9; --line:#5c3585; --shadow:0 20px 44px rgba(0,0,0,.5); }
+      }
+      *{box-sizing:border-box}
+      html,body{margin:0;padding:0}
+      body{
+        font-family:"Nunito",system-ui,sans-serif; color:var(--ink);
+        background:
+          radial-gradient(720px 440px at 8% -6%, rgba(255,46,136,.34), transparent 62%),
+          radial-gradient(780px 480px at 98% -2%, rgba(0,194,216,.26), transparent 62%),
+          radial-gradient(620px 520px at 50% 115%, rgba(124,58,237,.30), transparent 65%),
+          radial-gradient(rgba(255,255,255,.5) 1.4px, transparent 1.9px),
+          linear-gradient(160deg,var(--bg),var(--bg2));
+        background-size:auto,auto,auto,34px 34px,auto;
+        min-height:100vh;
+        padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+      }
+      button{font-family:inherit;cursor:pointer;min-height:36px}
+      button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+      .wrap{max-width:1220px;margin:0 auto;padding:16px 14px 30px}
+
+      /* ---------- character picker ---------- */
+      .picker{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:2px 0 16px}
+      .pick{
+        display:flex;align-items:center;gap:11px;border:3px solid var(--line);
+        background:linear-gradient(180deg,var(--panel),var(--panel2));
+        color:var(--ink);border-radius:999px;padding:6px 20px 6px 7px;font-family:"Baloo 2",cursive;
+        font-size:1.16rem;font-weight:800;box-shadow:0 5px 0 var(--line),0 10px 22px rgba(124,58,237,.16);
+        transition:transform .14s,border-color .14s,box-shadow .14s,background .14s;
+      }
+      .pick:hover{transform:translateY(-3px) rotate(-.6deg)}
+      .pick .face{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;border:3px solid #fff;
+        box-shadow:0 0 0 2px var(--line),inset 0 -7px 0 rgba(0,0,0,.14),inset 0 6px 8px rgba(255,255,255,.35)}
+      .pick .face svg{width:29px;height:29px}
+      .pick small{display:block;font-family:"Nunito";font-size:.68rem;font-weight:900;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);text-align:left;line-height:1.05}
+      .pick[aria-pressed="true"]{
+        border-color:#fff;color:#fff;transform:translateY(-3px) scale(1.04);
+        background:linear-gradient(180deg,#ff7ab8,#ff2e88 55%,#d8116a);
+        box-shadow:0 5px 0 #8f0a4b,0 14px 30px rgba(255,46,136,.45);
+      }
+      .pick[aria-pressed="true"] small{color:#ffe3f4}
+      .pick[aria-pressed="true"] .face{box-shadow:0 0 0 3px var(--gold),inset 0 -7px 0 rgba(0,0,0,.14)}
+      .pick:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+
+      @media (max-width:520px){
+        .picker{gap:6px;flex-wrap:nowrap}
+        .pick{font-size:.92rem;padding:5px 10px 5px 5px;gap:6px;min-width:0}
+        .pick .face{width:31px;height:31px;border-width:2px}
+        .pick .face svg{width:21px;height:21px}
+        .pick small{font-size:.5rem;letter-spacing:.03em;white-space:nowrap}
+      }
+      .layout{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(330px,.95fr);gap:18px;align-items:start}
+      @media (max-width:860px){ .layout{grid-template-columns:1fr} }
+
+      /* ---------- stage ---------- */
+      .stage-card{
+        position:relative;border-radius:30px;overflow:hidden;
+        border:5px solid #fff;outline:3px solid var(--pink);
+        box-shadow:0 0 0 7px rgba(255,46,136,.22),0 0 44px rgba(255,46,136,.45),var(--shadow);
+        background:
+          radial-gradient(90% 55% at 50% 30%, rgba(255,122,184,.5), transparent 70%),
+          linear-gradient(180deg,#1d0538 0%,#3d0a5e 34%,#6d116e 58%,#b0126b 82%,#ff2e88 135%);
+        /* palco sempre em formato retrato: a guerreira grande no centro, em qualquer tela */
+        width:min(100%,560px,calc(84vh*6/7));aspect-ratio:6/7;min-height:420px;margin:0 auto;
+      }
+      @media (max-width:860px){
+        .stage-card{position:sticky;top:8px;z-index:20;width:min(100%,480px,calc(66vh*6/7));min-height:360px}
+      }
+      .stage-bg{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none}
+      /* painel de LED atrás da guerreira */
+      .led-wall{position:absolute;inset:0;
+        background-image:radial-gradient(rgba(255,255,255,.4) 1.6px, transparent 2.2px);
+        background-size:27px 27px;
+        -webkit-mask-image:radial-gradient(78% 66% at 50% 42%, #000 30%, transparent 78%);
+        mask-image:radial-gradient(78% 66% at 50% 42%, #000 30%, transparent 78%);
+        opacity:.55}
+      /* halo luminoso girando devagar atrás dela */
+      .halo{position:absolute;left:50%;top:43%;width:88%;aspect-ratio:1;transform:translate(-50%,-50%);
+        border-radius:50%;
+        background:conic-gradient(from 0deg, transparent 0 12deg, rgba(255,217,61,.5) 12deg 16deg, transparent 16deg 42deg, rgba(110,231,255,.45) 42deg 46deg, transparent 46deg 78deg, rgba(255,111,181,.5) 78deg 82deg, transparent 82deg 360deg);
+        -webkit-mask-image:radial-gradient(closest-side, transparent 79%, #000 80%, #000 88%, transparent 89%);
+        mask-image:radial-gradient(closest-side, transparent 79%, #000 80%, #000 88%, transparent 89%);
+        animation:halo-spin 46s linear infinite;opacity:.85}
+      .halo::after{content:"";position:absolute;inset:9%;border-radius:50%;
+        background:radial-gradient(closest-side, rgba(255,190,225,.5), rgba(255,120,190,.14) 62%, transparent 72%)}
+      @keyframes halo-spin{to{transform:translate(-50%,-50%) rotate(360deg)}}
+      /* cortinas de veludo nas laterais + faixa no topo */
+      .curtain{position:absolute;top:0;bottom:0;width:11.5%;z-index:1;
+        background:repeating-linear-gradient(90deg,#8f0a4b 0 9px,#c2187a 9px 17px,#6d0738 17px 26px);
+        box-shadow:inset -14px 0 22px rgba(30,0,40,.55)}
+      .curtain.left{left:0;border-radius:0 0 60% 0/0 0 26px 0}
+      .curtain.right{right:0;transform:scaleX(-1);border-radius:0 0 60% 0/0 0 26px 0}
+      .curtain::after{content:"";position:absolute;left:0;right:0;bottom:0;height:14px;
+        background:repeating-linear-gradient(90deg,#ffd93d 0 7px,#e8a90c 7px 14px);opacity:.9}
+      .valance{position:absolute;top:0;left:0;right:0;height:36px;z-index:1;
+        background:
+          radial-gradient(circle at 24px -6px, transparent 25px, #a1126b 26px),
+          linear-gradient(180deg,#c2187a,#8f0a4b);
+        background-size:48px 36px,100% 100%;
+        filter:drop-shadow(0 5px 6px rgba(30,0,40,.45))}
+      .spot{position:absolute;top:-14%;width:52%;height:96%;opacity:.55;mix-blend-mode:screen;z-index:1;
+        background:conic-gradient(from 180deg at 50% 0%,transparent 40%,rgba(255,242,190,.9) 47%,rgba(255,255,255,.95) 50%,rgba(255,242,190,.9) 53%,transparent 60%);
+        transform-origin:50% 0;animation:sway 7s ease-in-out infinite alternate}
+      .spot.s1{left:-6%}.spot.s2{right:-6%;animation-delay:-3.5s;animation-direction:alternate-reverse}
+      @keyframes sway{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
+      .stage-floor{position:absolute;left:0;right:0;bottom:0;height:17%;z-index:1;
+        background:
+          radial-gradient(58% 120% at 50% 0%,rgba(255,235,250,.65),rgba(255,255,255,0) 70%),
+          repeating-linear-gradient(90deg, rgba(255,255,255,.13) 0 2px, transparent 2px 64px),
+          linear-gradient(180deg, rgba(255,255,255,.14), rgba(70,0,60,.28));
+        -webkit-mask-image:linear-gradient(180deg,transparent,#000 34%);
+        mask-image:linear-gradient(180deg,transparent,#000 34%)}
+      .note{position:absolute;z-index:1;color:rgba(255,227,244,.75);font-family:"Baloo 2",cursive;font-weight:800;
+        text-shadow:0 0 14px rgba(255,111,181,.9);animation:floaty 5s ease-in-out infinite alternate}
+      .note.n1{left:15%;top:19%;font-size:1.7rem}
+      .note.n2{right:14%;top:27%;font-size:1.25rem;animation-delay:-2s;color:rgba(174,240,255,.8);text-shadow:0 0 14px rgba(110,231,255,.9)}
+      .note.n3{left:12%;top:52%;font-size:1.1rem;animation-delay:-3.4s;color:rgba(255,240,190,.85);text-shadow:0 0 14px rgba(255,217,61,.9)}
+      .note.n4{right:12%;top:60%;font-size:1.5rem;animation-delay:-1.2s}
+      @keyframes floaty{from{transform:translateY(7px) rotate(-7deg)}to{transform:translateY(-11px) rotate(8deg)}}
+      .marquee{position:absolute;top:11px;left:0;right:0;display:flex;justify-content:space-between;padding:0 15px;pointer-events:none;z-index:2}
+      .bulb{width:13px;height:13px;border-radius:50%;background:#ffe27a;box-shadow:0 0 13px 5px rgba(255,210,80,.85);animation:blink 1s steps(2,start) infinite}
+      .bulb:nth-child(even){animation-delay:.5s;background:#ff9fd0;box-shadow:0 0 13px 5px rgba(255,110,190,.85)}
+      @keyframes blink{50%{opacity:.22}}
+      .stage-card{cursor:none;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+      .stage-card .overlay{cursor:auto}
+      .stage-card .overlay button{cursor:pointer}
+      #portraitWrap,#portraitPrev{position:absolute;top:0;left:0;width:100%;height:100%}
+      #portraitWrap{z-index:2;filter:drop-shadow(0 16px 22px rgba(40,0,60,.45))}
+      #portraitWrap svg,#portraitPrev svg{display:block;width:100%;height:100%}
+      #portraitPrev{z-index:3;display:none;pointer-events:none}
+      #brushCanvas{position:absolute;top:0;left:0;width:100%;height:100%;touch-action:none;pointer-events:none;z-index:4}
+      .stage-card.brushing #brushCanvas{pointer-events:auto;cursor:none}
+      /* glitter da make cintilando */
+      .glit{transform-box:fill-box;transform-origin:center;animation:glit 1.5s ease-in-out infinite alternate}
+      @keyframes glit{from{opacity:.5;transform:scale(.8) rotate(-9deg)}to{opacity:1;transform:scale(1.14) rotate(11deg)}}
+      #applyHint{
+        position:absolute;top:44px;left:50%;transform:translateX(-50%);z-index:6;pointer-events:none;
+        max-width:92%;text-align:center;line-height:1.15;
+        font-family:"Baloo 2",cursive;font-weight:800;font-size:clamp(.85rem,2.6vw,1.04rem);color:#fff;
+        background:linear-gradient(180deg,rgba(90,20,120,.72),rgba(60,8,90,.72));
+        border:2px solid rgba(255,183,220,.9);border-radius:999px;
+        padding:5px 17px 7px;text-shadow:0 1px 0 rgba(90,0,50,.7);
+        box-shadow:0 6px 18px rgba(30,0,50,.4),inset 0 1px 0 rgba(255,255,255,.45);
+        backdrop-filter:blur(4px);
+      }
+      /* ferramenta selecionada: sempre visível sobre o palco (estacionada no canto
+         ou acompanhando o cursor/toque), como nos jogos clássicos de maquiar */
+      #applicator{
+        position:absolute;z-index:8;width:72px;height:72px;margin:0;pointer-events:none;
+        left:88%;top:74%;
+        display:grid;place-items:center;border-radius:50%;
+        background:radial-gradient(circle at 32% 26%,#ffffff,#ffe6f3 68%,#ffd3e8);
+        border:4px solid var(--app-color,#ff2e88);
+        box-shadow:0 10px 24px rgba(30,0,50,.5),0 0 0 4px rgba(255,255,255,.55),0 0 22px rgba(255,111,181,.55),inset 0 -7px 0 rgba(0,0,0,.08);
+        transform:translate(-50%,-84%);
+      }
+      #applicator.gone{display:none}
+      #applicator svg{width:42px;height:42px;display:block;filter:drop-shadow(0 3px 3px rgba(90,20,90,.35))}
+      #applicatorLabel{
+        position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);
+        font-family:"Baloo 2",cursive;font-weight:800;font-size:.76rem;line-height:1.1;color:#fff;white-space:nowrap;
+        background:linear-gradient(180deg,#7c3aed,#57106e);border:2px solid #fff;border-radius:999px;padding:2px 12px 3px;
+        text-shadow:0 1px 0 rgba(90,0,50,.7);box-shadow:0 5px 14px rgba(30,0,50,.45);
+      }
+      #confetti{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:7}
+      .nameplate{
+        position:absolute;left:50%;bottom:15px;transform:translateX(-50%);z-index:6;pointer-events:none;
+        font-family:"Baloo 2",cursive;font-weight:800;font-size:clamp(1.18rem,3.4vw,1.66rem);letter-spacing:.04em;color:#fff;
+        background:linear-gradient(180deg,#ff8fc0,#ff2e88 52%,#d8116a);border:3px solid #fff;border-radius:999px;padding:4px 28px 6px;
+        box-shadow:0 5px 0 rgba(90,0,50,.55),0 12px 26px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.55);
+        white-space:nowrap;text-shadow:0 2px 0 rgba(120,0,60,.6);
+      }
+      .nameplate::before,.nameplate::after{content:"✦";color:#ffd93d;font-size:.72em;vertical-align:.18em;text-shadow:0 1px 0 rgba(120,60,0,.8)}
+      .nameplate::before{margin-right:.45em}.nameplate::after{margin-left:.45em}
+      .sparkle{position:absolute;pointer-events:none;z-index:5;animation:spark .8s ease-out forwards}
+      @keyframes spark{0%{transform:scale(.3) rotate(0deg);opacity:1}100%{transform:scale(1.3) rotate(75deg) translateY(-18px);opacity:0}}
+      @media (prefers-reduced-motion:reduce){
+        .spot,.bulb,.halo,.note,.glit{animation:none} .sparkle{display:none}
+      }
+
+      /* splash + finale overlays */
+      .overlay{position:absolute;top:0;left:0;width:100%;height:100%;z-index:9;display:grid;place-items:center;text-align:center;padding:22px;
+        background:radial-gradient(82% 68% at 50% 36%,rgba(160,60,220,.5),rgba(24,4,46,.9));backdrop-filter:blur(2px)}
+      .overlay[hidden]{display:none}
+      .overlay h1{font-family:"Baloo 2",cursive;font-size:clamp(2rem,7.5vw,3.4rem);line-height:1.02;margin:0 0 6px;color:#fff;
+        text-shadow:0 3px 0 #c2187a,0 6px 0 rgba(70,0,90,.65),0 14px 30px rgba(0,0,0,.5)}
+      .overlay h1 .alt{color:#ffd93d;text-shadow:0 3px 0 #b25e00,0 6px 0 rgba(70,0,90,.65),0 14px 30px rgba(0,0,0,.5)}
+      .overlay p{color:#ffe3f4;font-weight:800;margin:0 auto 20px;max-width:38ch;font-size:1.02rem}
+      .big-btn{
+        position:relative;overflow:hidden;
+        font-family:"Baloo 2",cursive;font-weight:800;font-size:1.45rem;color:#fff;border:4px solid #fff;border-radius:999px;
+        padding:10px 44px 13px;background:linear-gradient(180deg,#ff8fc0,#ff2e88 55%,#d8116a);
+        box-shadow:0 7px 0 #8f0a4b,0 16px 32px rgba(0,0,0,.4),inset 0 2px 0 rgba(255,255,255,.6);
+        transition:transform .12s,box-shadow .12s;
+      }
+      .big-btn::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:45%;
+        background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);
+        transform:skewX(-22deg);animation:shine 2.6s ease-in-out infinite}
+      @keyframes shine{0%,55%{left:-70%}90%,100%{left:130%}}
+      .big-btn:hover{transform:translateY(-2px) scale(1.03)}
+      .big-btn:active{transform:translateY(5px);box-shadow:0 2px 0 #8f0a4b}
+      .stars{font-size:2.7rem;letter-spacing:.18em;color:#ffd93d;text-shadow:0 3px 0 #b25e00,0 0 26px rgba(255,200,40,.75),0 8px 20px rgba(0,0,0,.5);margin-bottom:4px;animation:starpop .7s cubic-bezier(.2,1.6,.4,1)}
+      @keyframes starpop{from{transform:scale(.4) rotate(-8deg);opacity:0}}
+      .stars .dim{color:rgba(255,255,255,.28);text-shadow:none}
+      .overlay .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+      .ghost-btn{font-family:"Baloo 2",cursive;font-weight:800;font-size:1.05rem;color:#fff;background:rgba(255,255,255,.16);
+        border:3px solid #fff;border-radius:999px;padding:8px 24px 10px;transition:transform .12s,background .12s}
+      .ghost-btn:hover{background:rgba(255,255,255,.3);transform:translateY(-2px)}
+      .ghost-btn:active{transform:translateY(2px)}
+      @media (prefers-reduced-motion:reduce){ .big-btn::after,.stars{animation:none} }
+
+      /* ---------- vanity panel ---------- */
+      .panel{position:relative;background:linear-gradient(180deg,var(--panel),var(--panel2));
+        border:3px solid var(--line);border-radius:28px;box-shadow:var(--shadow);padding:20px 16px 16px;overflow:hidden}
+      .panel::before{content:"";position:absolute;top:0;left:0;right:0;height:12px;
+        background:radial-gradient(circle at 14px 6px,#ffe27a 4.5px,rgba(255,210,80,.0) 6px),
+                   radial-gradient(circle at 42px 6px,#ff9fd0 4.5px,rgba(255,110,190,0) 6px);
+        background-size:56px 12px;background-repeat:repeat-x;opacity:.95}
+      .panel h2{font-family:"Baloo 2",cursive;margin:2px 0 2px;font-size:1.5rem;line-height:1.1;
+        background:linear-gradient(90deg,var(--purple),var(--pink));-webkit-background-clip:text;background-clip:text;color:transparent}
+      .hint{margin:0 0 14px;color:var(--muted);font-weight:700;font-size:.93rem}
+      .tray-title{font-family:"Baloo 2",cursive;margin:0 0 9px;font-size:1.08rem;display:flex;align-items:center;gap:10px}
+      .tray-title::after{content:"";flex:1;height:3px;border-radius:3px;
+        background:linear-gradient(90deg,var(--pink2),transparent)}
+      .tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:15px;
+        background:linear-gradient(180deg,rgba(124,58,237,.14),rgba(255,46,136,.1)),var(--panel2);
+        border:3px solid var(--line);border-radius:22px;padding:11px;
+        box-shadow:inset 0 3px 10px rgba(90,20,110,.16),inset 0 -2px 0 rgba(255,255,255,.5)}
+      .tab{
+        display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px 9px;border-radius:17px;
+        border:3px solid var(--line);
+        background:linear-gradient(180deg,var(--panel),var(--panel2));
+        color:var(--ink);position:relative;
+        font-family:"Baloo 2",cursive;font-weight:800;font-size:.93rem;line-height:1.05;min-height:87px;justify-content:center;
+        box-shadow:0 4px 0 var(--line),0 7px 14px rgba(90,20,110,.12);
+        transition:transform .13s,border-color .13s,box-shadow .13s,background .13s;
+      }
+      .tab:hover{transform:translateY(-3px) rotate(-.7deg);border-color:var(--pink2)}
+      .tab svg{width:40px;height:40px;filter:drop-shadow(0 3px 3px rgba(90,20,90,.3))}
+      .tab[aria-pressed="true"]{
+        border-color:#fff;color:#fff;transform:translateY(-4px) scale(1.03);
+        background:linear-gradient(180deg,#ff8fc0,#ff2e88 55%,#d8116a);
+        box-shadow:0 5px 0 #8f0a4b,0 12px 24px rgba(255,46,136,.45),inset 0 2px 0 rgba(255,255,255,.55);
+        text-shadow:0 1px 0 rgba(120,0,60,.6);
+      }
+      .tab[aria-pressed="true"]::after{content:"✓";position:absolute;top:-10px;right:-7px;width:24px;height:24px;
+        display:grid;place-items:center;border-radius:50%;
+        background:linear-gradient(180deg,#ffe27a,#ffb800);color:#7a4a00;
+        font-size:.85rem;font-weight:900;border:2px solid #fff;box-shadow:0 3px 8px rgba(90,50,0,.45)}
+      .tab:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+      .tab.brush[aria-pressed="true"]{
+        background:linear-gradient(180deg,#4dd8ec,#00a8c2 55%,#007e96);
+        box-shadow:0 5px 0 #00586a,0 12px 24px rgba(0,194,216,.45),inset 0 2px 0 rgba(255,255,255,.55)}
+      .chip{border:3px solid var(--line);background:linear-gradient(180deg,var(--panel),var(--panel2));color:var(--ink);border-radius:999px;
+        font-family:"Baloo 2",cursive;font-weight:800;font-size:.95rem;padding:6px 16px 8px;box-shadow:0 3px 0 var(--line);
+        transition:transform .12s,box-shadow .12s}
+      .chip:hover{transform:translateY(-2px)}
+      .chip[aria-pressed="true"]{border-color:#fff;color:#fff;
+        background:linear-gradient(180deg,#4dd8ec,#00a8c2 60%,#007e96);
+        box-shadow:0 4px 0 #00586a,0 9px 18px rgba(0,194,216,.4);text-shadow:0 1px 0 rgba(0,60,80,.6)}
+
+      .swatches{display:flex;flex-wrap:wrap;gap:11px;min-height:54px;align-content:flex-start}
+      .swatch{
+        width:52px;height:52px;border-radius:50%;border:3px solid #fff;flex:none;position:relative;
+        box-shadow:0 4px 0 rgba(90,20,90,.32),0 8px 16px rgba(90,20,110,.2),
+          inset 0 -9px 0 rgba(0,0,0,.15),inset 0 7px 9px rgba(255,255,255,.4);
+        transition:transform .13s,box-shadow .13s;
+      }
+      .swatch::after{content:"";position:absolute;left:11px;top:7px;width:15px;height:10px;border-radius:50%;
+        background:rgba(255,255,255,.75);transform:rotate(-24deg);filter:blur(1px);pointer-events:none}
+      .swatch:hover{transform:scale(1.14) rotate(-5deg)}
+      .swatch[aria-pressed="true"]{transform:scale(1.12);
+        box-shadow:0 0 0 3px var(--gold),0 0 0 6px #fff,0 6px 0 rgba(90,20,90,.3),0 12px 22px rgba(255,184,0,.45),
+          inset 0 -9px 0 rgba(0,0,0,.15),inset 0 7px 9px rgba(255,255,255,.4)}
+      .swatch[aria-pressed="true"]:not(.none)::before{content:"✓";position:absolute;inset:0;display:grid;place-items:center;
+        color:#fff;font-weight:900;font-size:1.25rem;text-shadow:0 2px 4px rgba(60,0,40,.65);z-index:1}
+      .swatch.none{background:repeating-linear-gradient(45deg,#fff 0 8px,#f3d7ea 8px 16px);color:#c2187a;font-weight:900;font-size:1.15rem;display:grid;place-items:center}
+      .color-name{font-weight:900;margin:12px 0 0;min-height:1.5em;display:inline-block;
+        background:var(--panel2);border:2px solid var(--line);border-radius:999px;padding:3px 15px 5px}
+      .color-name span{color:var(--pink)}
+      @media (prefers-color-scheme:dark){ .color-name span{color:#ff8fc0} }
+
+      .slider-row{display:flex;align-items:center;gap:12px;margin-top:13px;font-weight:900;font-size:.93rem}
+      .slider-row[hidden]{display:none}
+      .slider-row input[type=range]{flex:1;accent-color:var(--pink);height:36px;min-width:0;cursor:pointer}
+      .size-row{display:flex;gap:8px;align-items:center;margin-top:13px;font-weight:900;font-size:.93rem;flex-wrap:wrap}
+      .size-row[hidden]{display:none}
+      .size-btn{border:3px solid var(--line);background:linear-gradient(180deg,var(--panel),var(--panel2));color:var(--ink);border-radius:999px;
+        font-family:"Baloo 2",cursive;font-weight:800;padding:4px 18px;box-shadow:0 3px 0 var(--line);transition:transform .12s}
+      .size-btn:hover{transform:translateY(-2px)}
+      .size-btn[aria-pressed="true"]{border-color:#fff;color:#fff;
+        background:linear-gradient(180deg,#4dd8ec,#00a8c2 60%,#007e96);box-shadow:0 4px 0 #00586a}
+
+      .missions{margin:19px 0 0;padding:14px 16px;
+        background:linear-gradient(180deg,rgba(255,217,61,.16),transparent),var(--panel2);
+        border:3px dashed var(--line);border-radius:19px}
+      .missions h3{margin:0 0 9px;font-family:"Baloo 2",cursive;font-size:1.08rem}
+      .missions ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px 12px}
+      @media (max-width:420px){ .missions ul{grid-template-columns:1fr} }
+      .missions li{display:flex;align-items:center;gap:8px;font-weight:800;font-size:.93rem;color:var(--muted);transition:color .2s}
+      .missions .dot{width:23px;height:23px;flex:none;border-radius:50%;border:3px solid var(--line);background:var(--panel);
+        display:grid;place-items:center;color:#fff;font-size:.82rem;font-weight:900;transition:transform .2s}
+      .missions li.done{color:var(--ink)}
+      .missions li.done .dot{border-color:#fff;transform:scale(1.12) rotate(-8deg);
+        background:linear-gradient(180deg,#ff8fc0,#ff2e88);box-shadow:0 3px 8px rgba(255,46,136,.5)}
+
+      .actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:17px}
+      .act{
+        font-family:"Baloo 2",cursive;font-weight:800;font-size:1.03rem;border-radius:17px;padding:11px 8px 13px;
+        border:3px solid var(--line);
+        background:linear-gradient(180deg,var(--panel),var(--panel2));
+        color:var(--ink);box-shadow:0 4px 0 var(--line),0 8px 16px rgba(90,20,110,.12);
+        display:flex;align-items:center;justify-content:center;gap:8px;
+        transition:transform .12s,box-shadow .12s,border-color .12s;
+        user-select:none;-webkit-user-select:none;touch-action:none;
+      }
+      .act:hover{transform:translateY(-2px);border-color:var(--pink2)}
+      .act svg{width:22px;height:22px;flex:none;filter:drop-shadow(0 2px 2px rgba(90,20,90,.25))}
+      .act:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+      .act.stage{position:relative;overflow:hidden;grid-column:1/-1;font-size:1.34rem;color:#fff;border-color:#fff;
+        background:linear-gradient(180deg,#ff8fc0,#ff2e88 55%,#d8116a);
+        box-shadow:0 6px 0 #8f0a4b,0 14px 28px rgba(255,46,136,.4),inset 0 2px 0 rgba(255,255,255,.55);
+        text-shadow:0 2px 0 rgba(120,0,60,.55)}
+      .act.stage::after{content:"";position:absolute;top:0;bottom:0;left:-70%;width:42%;
+        background:linear-gradient(100deg,transparent,rgba(255,255,255,.5),transparent);
+        transform:skewX(-22deg);animation:shine 2.8s ease-in-out infinite}
+      .act.stage.ready{animation:pulse 1.1s ease-in-out infinite}
+      @keyframes pulse{50%{box-shadow:0 6px 0 #8f0a4b,0 0 0 7px rgba(255,46,136,.32),0 0 30px rgba(255,46,136,.8)}}
+      @media (prefers-reduced-motion:reduce){ .act.stage.ready,.act.stage::after{animation:none} }
+      .sound-row{display:flex;justify-content:flex-end;margin-top:12px}
+      .sound-btn{border:none;background:none;color:var(--muted);font-weight:900;font-size:.9rem;display:flex;align-items:center;gap:6px;padding:6px 8px;border-radius:999px}
+      .sound-btn:hover{color:var(--pink)}
+      .sound-btn svg{width:20px;height:20px}
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <nav class="picker" id="picker" aria-label="Escolher guerreira"></nav>
+
+      <div class="layout">
+        <section class="stage-card" id="stageCard" aria-label="Palco da guerreira">
+          <div class="stage-bg" aria-hidden="true">
+            <div class="led-wall"></div>
+            <div class="halo"></div>
+            <div class="curtain left"></div><div class="curtain right"></div>
+            <div class="valance"></div>
+            <div class="spot s1"></div><div class="spot s2"></div>
+            <span class="note n1">♪</span><span class="note n2">♫</span>
+            <span class="note n3">♩</span><span class="note n4">♪</span>
+            <div class="stage-floor"></div>
+            <div class="marquee" id="marquee"></div>
+          </div>
+          <!-- a guerreira já nasce desenhada no HTML: aparece desde o primeiro
+               carregamento, sem depender de rede, fonte ou script -->
+          <div id="portraitWrap">
+            <svg viewBox="0 0 600 700" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Rumi, guerreira do K-pop para maquiar"><defs><filter id="soft-main" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter><filter id="soft4-main" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4"/></filter><linearGradient id="hairG-main" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b578ff"/><stop offset=".42" stop-color="#8b5cf6"/><stop offset="1" stop-color="#6d3fd4"/></linearGradient><radialGradient id="skinG-main" cx=".5" cy=".38" r=".75"><stop offset="0" stop-color="#ffe8cd"/><stop offset=".72" stop-color="#ffd9c0"/><stop offset="1" stop-color="#f0ccb4"/></radialGradient><linearGradient id="outfitG-main" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#c9c5d1"/></linearGradient><linearGradient id="accentG-main" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9244ff"/><stop offset="1" stop-color="#632ebe"/></linearGradient><linearGradient id="goldG-main" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe98a"/><stop offset=".55" stop-color="#ffd93d"/><stop offset="1" stop-color="#e8a90c"/></linearGradient><linearGradient id="lipG-main" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffa899"/><stop offset=".48" stop-color="#e88a7d"/><stop offset="1" stop-color="#b56c62"/></linearGradient><radialGradient id="irisG-main" cx=".42" cy=".34" r=".8"><stop offset="0" stop-color="#a86b4c"/><stop offset=".55" stop-color="#5b3a29"/><stop offset="1" stop-color="#2e1d15"/></radialGradient><clipPath id="faceC-main"><path d="M300 148C394 148 452 226 448 338c-4 104-66 190-148 190S156 442 152 338C148 226 206 148 300 148z"/></clipPath><clipPath id="eyeL-main"><path d="M200 356Q237 307 274 356Q237 391 200 356z"/></clipPath><clipPath id="eyeR-main"><path d="M326 356Q363 307 400 356Q363 391 326 356z"/></clipPath></defs><path d="M300 48C150 48 102 180 112 370c6 110-8 190 6 282l58-36c-8-76-6-146 0-216h248c6 70 8 140 0 216l58 36c14-92 0-172 6-282C498 180 450 48 300 48z" fill="url(#hairG-main)"/><g fill="none" stroke="#6d3fd4" stroke-width="5" stroke-linecap="round" opacity="0.3"><path d="M146 260c-8 120-4 240 14 350"/><path d="M454 260c8 120 4 240-14 350"/><path d="M184 190c-22 70-28 160-22 250"/><path d="M416 190c22 70 28 160 22 250"/></g><g fill="none" stroke="#b578ff" stroke-width="6" stroke-linecap="round" opacity="0.45"><path d="M132 320c-4 100 0 196 14 282"/><path d="M468 320c4 100 0 196-14 282"/></g><path d="M258 448h84v96c0 30-84 30-84 0z" fill="#f2b48f"/><ellipse cx="300" cy="516" rx="44" ry="20" fill="#d59e7e" opacity=".55" filter="url(#soft4-main)"/><path d="M196 700c10-88 52-134 104-134s94 46 104 134z" fill="#ffd9c0"/><g fill="none" stroke="#f2b48f" stroke-width="4" stroke-linecap="round" opacity="0.7"><path d="M248 584q26 14 50 8"/><path d="M352 584q-26 14-50 8"/></g><path d="M92 700c10-94 94-148 208-148s198 54 208 148z" fill="url(#outfitG-main)"/><path d="M250 562l50 82 50-82 26 14-44 124H268l-44-124z" fill="url(#accentG-main)"/><path d="M250 562l50 82 50-82" fill="none" stroke="url(#goldG-main)" stroke-width="7" stroke-linejoin="round"/><path d="M150 636q60-26 104-12M450 636q-60-26-104-12" fill="none" stroke="#d3cedb" stroke-width="6" stroke-linecap="round" opacity=".8"/><path d="M256 530q44 22 88 0l0 22q-44 22-88 0z" fill="url(#accentG-main)"/><circle cx="300" cy="570" r="15" fill="url(#goldG-main)" stroke="#e8a90c" stroke-width="3"/><polygon points="300.0,561.0 302.4,566.7 308.6,567.2 303.9,571.3 305.3,577.3 300.0,574.0 294.7,577.3 296.1,571.3 291.4,567.2 297.6,566.7 " fill="#fff3c4" opacity="1"/><ellipse cx="152" cy="356" rx="24" ry="35" fill="#ffd9c0"/><ellipse cx="448" cy="356" rx="24" ry="35" fill="#ffd9c0"/><path d="M148 340q12 14 2 32M452 340q-12 14-2 32" fill="none" stroke="#f2b48f" stroke-width="5" stroke-linecap="round"/><path d="M300 148C394 148 452 226 448 338c-4 104-66 190-148 190S156 442 152 338C148 226 206 148 300 148z" fill="url(#skinG-main)" stroke="#dfa684" stroke-width="2" stroke-opacity=".45"/><g clip-path="url(#faceC-main)"><ellipse cx="300" cy="212" rx="104" ry="52" fill="#ffffff" opacity=".34" filter="url(#soft-main)"/><ellipse cx="158" cy="368" rx="34" ry="104" fill="#f2b48f" opacity=".34" filter="url(#soft-main)"/><ellipse cx="442" cy="368" rx="34" ry="104" fill="#f2b48f" opacity=".34" filter="url(#soft-main)"/><ellipse cx="204" cy="436" rx="52" ry="30" fill="#ffb3c8" opacity=".2" filter="url(#soft-main)"/><ellipse cx="396" cy="436" rx="52" ry="30" fill="#ffb3c8" opacity=".2" filter="url(#soft-main)"/><ellipse cx="300" cy="530" rx="62" ry="24" fill="#f2b48f" opacity=".3" filter="url(#soft-main)"/></g><path d="M205 319Q237 300 269 319" fill="none" stroke="#c69475" stroke-width="4" stroke-linecap="round" opacity=".65"/><path d="M211 395Q237 406 263 395" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" opacity=".32"/><path d="M200 356Q237 307 274 356Q237 391 200 356z" fill="#ffffff"/><g clip-path="url(#eyeL-main)"><ellipse cx="237" cy="317" rx="37" ry="17" fill="#cbb4e0" opacity=".5"/><circle cx="237" cy="361" r="23" fill="url(#irisG-main)"/><circle cx="237" cy="361" r="23" fill="none" stroke="#261811" stroke-width="3.5"/><circle cx="237" cy="372" r="16.56" fill="#9b6346" opacity=".5"/><circle cx="237" cy="363" r="10.58" fill="#160b12"/><circle cx="229" cy="350" r="7.5" fill="#ffffff"/><circle cx="247" cy="371" r="4.2" fill="#ffffff" opacity=".92"/><circle cx="250" cy="353" r="2.4" fill="#ffffff" opacity=".8"/><ellipse cx="237" cy="393" rx="29.6" ry="8" fill="#ffc9d6" opacity=".65"/></g><path d="M274 356Q237 302 200 351L182 337" fill="none" stroke="#3a2a33" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M220.3 333.3l-6 -11" stroke="#3a2a33" stroke-width="5.5" stroke-linecap="round"/><path d="M210.4 341.2l-6 -11" stroke="#3a2a33" stroke-width="5.5" stroke-linecap="round"/><path d="M201.8 351.0l-6 -11" stroke="#3a2a33" stroke-width="5.5" stroke-linecap="round"/><path d="M207 388Q237 400 267 388" fill="none" stroke="#3a2a33" stroke-width="3.6" stroke-linecap="round" opacity=".35"/><path d="M331 319Q363 300 395 319" fill="none" stroke="#c69475" stroke-width="4" stroke-linecap="round" opacity=".65"/><path d="M337 395Q363 406 389 395" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" opacity=".32"/><path d="M326 356Q363 307 400 356Q363 391 326 356z" fill="#ffffff"/><g clip-path="url(#eyeR-main)"><ellipse cx="363" cy="317" rx="37" ry="17" fill="#cbb4e0" opacity=".5"/><circle cx="363" cy="361" r="23" fill="url(#irisG-main)"/><circle cx="363" cy="361" r="23" fill="none" stroke="#261811" stroke-width="3.5"/><circle cx="363" cy="372" r="16.56" fill="#9b6346" opacity=".5"/><circle cx="363" cy="363" r="10.58" fill="#160b12"/><circle cx="355" cy="350" r="7.5" fill="#ffffff"/><circle cx="373" cy="371" r="4.2" fill="#ffffff" opacity=".92"/><circle cx="376" cy="353" r="2.4" fill="#ffffff" opacity=".8"/><ellipse cx="363" cy="393" rx="29.6" ry="8" fill="#ffc9d6" opacity=".65"/></g><path d="M326 356Q363 302 400 351L418 337" fill="none" stroke="#3a2a33" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M379.6 333.3l6 -11" stroke="#3a2a33" stroke-width="5.5" stroke-linecap="round"/><path d="M389.6 341.2l6 -11" stroke="#3a2a33" stroke-width="5.5" stroke-linecap="round"/><path d="M398.1 351.0l6 -11" stroke="#3a2a33" stroke-width="5.5" stroke-linecap="round"/><path d="M333 388Q363 400 393 388" fill="none" stroke="#3a2a33" stroke-width="3.6" stroke-linecap="round" opacity=".35"/><path d="M281 285Q237 246 191 283Q237 261 281 293z" fill="#5531a5" opacity=".92"/><path d="M319 285Q363 246 409 283Q363 261 319 293z" fill="#5531a5" opacity=".92"/><path d="M307 388q7 24-1 38" fill="none" stroke="#f2b48f" stroke-width="5" stroke-linecap="round" opacity=".55" filter="url(#soft4-main)"/><ellipse cx="295" cy="412" rx="6" ry="11" fill="#ffffff" opacity=".5" transform="rotate(-8 295 412)"/><path d="M300 426q13 9 2 14q-11 4-20-3" fill="none" stroke="#daa281" stroke-width="5" stroke-linecap="round"/><circle cx="288" cy="438" r="2.6" fill="#c69475" opacity=".8"/><circle cx="312" cy="438" r="2.6" fill="#c69475" opacity=".8"/><g transform="translate(300 475) scale(1) translate(-300 -475)"><path d="M300 465c-11-17-37-20-50-7-10 10-1 26 14 36 16 10 56 10 72 0 15-10 24-26 14-36-13-13-39-10-50 7z" fill="url(#lipG-main)"/><path d="M286 474q14 5 28 0q-4 8-14 8t-14-8z" fill="#ffffff" opacity=".8"/><path d="M252 467q48 15 96 0" fill="none" stroke="#804c45" stroke-width="5" stroke-linecap="round"/><ellipse cx="278" cy="491" rx="14" ry="4.6" fill="#ffffff" opacity=".45" transform="rotate(-8 278 491)"/><ellipse cx="324" cy="459" rx="11" ry="3.6" fill="#ffffff" opacity=".45" transform="rotate(10 324 459)"/></g><path d="M148 340c-8-150 58-244 152-244s160 94 152 244c-12-82-48-130-90-136-26-4-40 12-62 12s-36-16-62-12c-42 6-78 54-90 136z" fill="url(#hairG-main)"/><path d="M154 300c-12 90-8 190 18 288 10-28 24-48 38-60-14-74-18-152-12-222-14-14-30-16-44-6z" fill="url(#hairG-main)"/><path d="M446 300c12 90 8 190-18 288-10-28-24-48-38-60 14-74 18-152 12-222 14-14 30-16 44-6z" fill="url(#hairG-main)"/><g fill="none" stroke="#6d3fd4" stroke-width="5" stroke-linecap="round" opacity="0.3"><path d="M172 400c0 60 8 118 22 166"/><path d="M428 400c0 60-8 118-22 166"/><path d="M208 196c-26 30-42 70-50 116"/><path d="M392 196c26 30 42 70 50 116"/></g><g fill="none" stroke="#b578ff" stroke-width="6" stroke-linecap="round" opacity="0.45"><path d="M162 440c4 46 12 90 24 128"/><path d="M438 440c-4 46-12 90-24 128"/></g><path d="M192 172c34-54 182-54 216 0-58-34-158-34-216 0z" fill="#ffffff" opacity=".24" filter="url(#soft4-main)"/><path d="M228 142c26-26 118-26 144 0-40-18-104-18-144 0z" fill="#ffffff" opacity=".3" filter="url(#soft4-main)"/><path d="M300 98c4-32 34-48 60-36" fill="none" stroke="#8b5cf6" stroke-width="9" stroke-linecap="round"/><polygon points="188.0,161.0 192.0,170.5 202.3,171.4 194.4,178.1 196.8,188.1 188.0,182.8 179.2,188.1 181.6,178.1 173.7,171.4 184.0,170.5 " fill="url(#goldG-main)" opacity="1"/><polygon points="220.0,188.5 222.5,194.5 229.0,195.1 224.1,199.3 225.6,205.7 220.0,202.3 214.4,205.7 215.9,199.3 211.0,195.1 217.5,194.5 " fill="#6ee7ff" opacity="1"/><ellipse cx="440" cy="438" rx="34" ry="27" fill="#8b5cf6" stroke="#6d3fd4" stroke-opacity=".35" stroke-width="3" transform="rotate(-24 440 438)"/><path d="M424 428q16-10 32 0" fill="none" stroke="#b578ff" stroke-width="5" stroke-linecap="round" opacity=".6"/><ellipse cx="464" cy="478" rx="34" ry="27" fill="#6d3fd4" stroke="#6d3fd4" stroke-opacity=".35" stroke-width="3" transform="rotate(24 464 478)"/><path d="M448 468q16-10 32 0" fill="none" stroke="#b578ff" stroke-width="5" stroke-linecap="round" opacity=".6"/><ellipse cx="440" cy="518" rx="34" ry="27" fill="#8b5cf6" stroke="#6d3fd4" stroke-opacity=".35" stroke-width="3" transform="rotate(-24 440 518)"/><path d="M424 508q16-10 32 0" fill="none" stroke="#b578ff" stroke-width="5" stroke-linecap="round" opacity=".6"/><ellipse cx="464" cy="558" rx="34" ry="27" fill="#6d3fd4" stroke="#6d3fd4" stroke-opacity=".35" stroke-width="3" transform="rotate(24 464 558)"/><path d="M448 548q16-10 32 0" fill="none" stroke="#b578ff" stroke-width="5" stroke-linecap="round" opacity=".6"/><ellipse cx="440" cy="598" rx="34" ry="27" fill="#8b5cf6" stroke="#6d3fd4" stroke-opacity=".35" stroke-width="3" transform="rotate(-24 440 598)"/><path d="M424 588q16-10 32 0" fill="none" stroke="#b578ff" stroke-width="5" stroke-linecap="round" opacity=".6"/><ellipse cx="464" cy="638" rx="34" ry="27" fill="#6d3fd4" stroke="#6d3fd4" stroke-opacity=".35" stroke-width="3" transform="rotate(24 464 638)"/><path d="M448 628q16-10 32 0" fill="none" stroke="#b578ff" stroke-width="5" stroke-linecap="round" opacity=".6"/><g transform="translate(452 682) scale(0.95)"><path d="M0 0L-30-16Q-38 0-30 16Z" fill="#ff2e88"/><path d="M0 0L30-16Q38 0 30 16Z" fill="#ff2e88"/><path d="M-6 8l-8 24 12-6 6 8zM6 8l8 24-12-6-6 8z" fill="#d12670"/><circle cx="0" cy="0" r="8.5" fill="url(#goldG-main)"/></g><circle cx="150" cy="396" r="7" fill="url(#goldG-main)" stroke="#e8a90c" stroke-width="2"/><path d="M150 403v16" stroke="#e8a90c" stroke-width="3.5" stroke-linecap="round"/><polygon points="150.0,423.0 153.4,431.3 162.4,432.0 155.6,437.8 157.6,446.5 150.0,441.9 142.4,446.5 144.4,437.8 137.6,432.0 146.6,431.3 " fill="url(#goldG-main)" opacity="1"/><circle cx="450" cy="396" r="7" fill="url(#goldG-main)" stroke="#e8a90c" stroke-width="2"/><path d="M450 403v16" stroke="#e8a90c" stroke-width="3.5" stroke-linecap="round"/><polygon points="450.0,423.0 453.4,431.3 462.4,432.0 455.6,437.8 457.6,446.5 450.0,441.9 442.4,446.5 444.4,437.8 437.6,432.0 446.6,431.3 " fill="url(#goldG-main)" opacity="1"/></svg>
+          </div>
+          <div id="portraitPrev" aria-hidden="true"></div>
+          <canvas id="brushCanvas"></canvas>
+          <canvas id="confetti"></canvas>
+          <div id="applyHint" aria-live="polite">Aplicador de batom: arraste sobre os lábios</div>
+          <div id="applicator" aria-hidden="true">
+            <span id="applicatorIcon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 2l7 5-7 7H8V7z" fill="#ff2e88"/><path d="M15 2l7 5-3 3-6-4z" fill="#ff7ab8"/><rect x="7" y="14" width="9" height="4" rx="1" fill="#ffd93d"/><rect x="6" y="18" width="11" height="5" rx="2" fill="#3b1654"/></svg></span>
+            <span id="applicatorLabel">Batom</span>
+          </div>
+          <div class="nameplate" id="nameplate">Rumi</div>
+
+          <div class="overlay" id="finale" hidden>
+            <div>
+              <div class="stars" id="finaleStars" aria-hidden="true">★★★</div>
+              <h1 id="finaleTitle">Arrasou!</h1>
+              <p id="finaleText"></p>
+              <div class="row">
+                <button class="big-btn" id="downloadBtn" type="button">Baixar foto</button>
+                <button class="ghost-btn" id="keepBtn" type="button">Continuar maquiando</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="panel" aria-label="Penteadeira de maquiagem">
+          <h2 id="panelTitle">Penteadeira da Rumi</h2>
+          <p class="hint" id="panelHint">Passe sobre uma cor para pré-visualizar no rosto, toque para aplicar — ou arraste direto sobre ela para maquiar!</p>
+
+          <h3 class="tray-title">Bandeja de ferramentas</h3>
+          <div class="tabs" id="tabs" role="group" aria-label="Bandeja de ferramentas de maquiagem"></div>
+          <div class="swatches" id="swatches" role="group" aria-label="Cores"></div>
+          <p class="color-name" id="colorName" aria-live="polite"></p>
+
+          <div class="slider-row" id="sliderRow" hidden>
+            <label for="intensity">Intensidade</label>
+            <input type="range" id="intensity" min="15" max="100" value="80" />
+          </div>
+          <div class="size-row" id="sizeRow" hidden>
+            <span id="sizeLabel">Pincel:</span>
+            <button class="size-btn" type="button" data-size="7" aria-pressed="false">Fino</button>
+            <button class="size-btn" type="button" data-size="14" aria-pressed="true">Médio</button>
+            <button class="size-btn" type="button" data-size="26" aria-pressed="false">Grosso</button>
+          </div>
+
+          <div class="missions">
+            <h3>Missões do look</h3>
+            <ul id="missionList"></ul>
+          </div>
+
+          <div class="actions">
+            <button class="act" id="randomBtn" type="button"></button>
+            <button class="act" id="clearBtn" type="button"></button>
+            <button class="act" id="beforeBtn" type="button"></button>
+            <button class="act" id="undoBtn" type="button"></button>
+            <button class="act stage" id="stageBtn" type="button">Pronta pro palco!</button>
+          </div>
+
+          <div class="sound-row">
+            <button class="sound-btn" id="soundBtn" type="button" aria-pressed="true"></button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <script>
+      "use strict";
+      /* ================= dados ================= */
+      var CHARACTERS = [
+        { id:"rumi", name:"Rumi", role:"a líder", skin:"#ffd9c0", skinShade:"#f2b48f", hair:"#8b5cf6", hairDark:"#6d3fd4",
+          eyes:"#5b3a29", outfit:"#f5f0ff", outfitAccent:"#7c3aed", style:"braid", freckles:false,
+          cheer:"A Rumi entrou no palco brilhando mais que os holofotes!" },
+        { id:"mira", name:"Mira", role:"a dançarina", skin:"#ffe2cd", skinShade:"#f6c39c", hair:"#ff5da2", hairDark:"#e0347f",
+          eyes:"#7a2d12", outfit:"#2b2440", outfitAccent:"#ff2e88", style:"long", freckles:false,
+          cheer:"A Mira vai dançar e todo mundo só vai olhar pra essa make!" },
+        { id:"zoey", name:"Zoey", role:"a rapper", skin:"#f4c69a", skinShade:"#e0a06e", hair:"#33294f", hairDark:"#211a38",
+          eyes:"#3a2415", outfit:"#0e7c86", outfitAccent:"#ffd93d", style:"buns", freckles:true,
+          cheer:"A Zoey rimando com esse look? O público vai à loucura!" }
+      ];
+
+      var CATEGORIES = [
+        { id:"batom", label:"Batom", icon:'<path d="M14 3l7 4-6 6H8V6z" fill="#ff2e88"/><rect x="7" y="13" width="9" height="4" rx="1" fill="#ffd93d"/><rect x="6" y="17" width="11" height="6" rx="2" fill="#3b1654"/>',
+          colors:[["Rosa choque","#ff2e88"],["Vermelho palco","#e0113c"],["Coral","#ff7a59"],["Roxo uva","#8b2fc9"],["Pink chiclete","#ff8fc7"],["Laranja neon","#ff8a00"],["Azul gelo","#38b6e3"],["Preto rock","#33222e"]] },
+        { id:"sombra", label:"Sombra", icon:'<ellipse cx="12" cy="14" rx="9" ry="6" fill="#b388ff"/><path d="M4 14q8-9 16 0" fill="none" stroke="#3b1654" stroke-width="2.4" stroke-linecap="round"/><circle cx="12" cy="14" r="3" fill="#3b1654"/>',
+          colors:[["Lavanda","#b388ff"],["Rosa bebê","#ffb3d9"],["Azul céu","#6ec6ff"],["Verde menta","#7fe3b1"],["Dourada","#ffc93d"],["Prata","#cfd6e4"],["Coral suave","#ffb59e"],["Grafite","#5a5470"]] },
+        { id:"blush", label:"Blush", icon:'<circle cx="12" cy="13" r="8" fill="#ffb3d9"/><circle cx="9" cy="10" r="3" fill="#ff8fc7"/><path d="M16 4l5-2-1 6" fill="none" stroke="#3b1654" stroke-width="2.2" stroke-linecap="round"/>',
+          colors:[["Rosa fofo","#ff8fc7"],["Pêssego","#ffb59e"],["Coral vivo","#ff8a75"],["Framboesa","#f0568c"],["Lilás","#c9a7eb"],["Bronze","#d99a63"]] },
+        { id:"delineador", label:"Delineador", icon:'<path d="M3 15q9-11 18-3-2 8-9 8T3 15z" fill="#fff" stroke="#3b1654" stroke-width="1.6"/><path d="M3 15q9-11 18-3" fill="none" stroke="#14101f" stroke-width="3" stroke-linecap="round"/><circle cx="12" cy="14" r="3.4" fill="#14101f"/>',
+          colors:[["Preto clássico","#14101f"],["Roxo escuro","#4a1d7a"],["Azul marinho","#1d3fae"],["Verde floresta","#0e6e4e"],["Vinho","#7a1030"],["Dourado","#e8a90c"]] },
+        { id:"glitter", label:"Glitter", icon:'<path d="M12 2l2.2 6.2L21 10l-6.8 1.8L12 18l-2.2-6.2L3 10l6.8-1.8z" fill="#ffd93d" stroke="#e8a90c" stroke-width="1.2"/><circle cx="20" cy="19" r="1.8" fill="#ff2e88"/><circle cx="4" cy="20" r="1.5" fill="#00c2d8"/>',
+          colors:[["Dourado","#ffd93d"],["Prateado","#e8ecf5"],["Rosa estrela","#ff6fb5"],["Azul cristal","#6ee7ff"],["Verde fada","#8dffb0"],["Roxo galáxia","#c39bff"]] },
+        { id:"cabelo", label:"Cabelo", icon:'<path d="M12 3C6 3 4 8 5 14l-1 7 4-2v-7h8v7l4 2-1-7c1-6-1-11-7-11z" fill="#ff7ab8"/>',
+          colors:[["Original",null],["Rosa algodão","#ff9fd0"],["Azul sereia","#3fa9e0"],["Verde menta","#4fd6a5"],["Roxo neon","#a855f7"],["Vermelho fogo","#e0342f"],["Loiro mel","#f2c14e"],["Preto azulado","#2b2f4a"]] }
+      ];
+      var BRUSH = { id:"pincel", label:"Pincel mágico",
+        icon:'<path d="M15 3l6 6-8.5 8.5a3.5 3.5 0 0 1-5-5z" fill="#00c2d8"/><path d="M7.5 12.5L3 21l8.5-4.5" fill="#ffd93d"/>',
+        colors:[["Rosa choque","#ff2e88"],["Dourado","#ffb800"],["Azul céu","#38b6e3"],["Roxo","#8b5cf6"],["Verde menta","#2fd68f"],["Branco brilho","#ffffff"],["Vermelho","#e0113c"],["Preto","#33222e"]] };
+
+      /* bandeja de ferramentas: cada ferramenta aplica a sua parte da make */
+      var TOOLS = [
+        { id:"batom", short:"Batom", name:"Aplicador de batom",
+          icon:'<path d="M15 2l7 5-7 7H8V7z" fill="#ff2e88"/><path d="M15 2l7 5-3 3-6-4z" fill="#ff7ab8"/><rect x="7" y="14" width="9" height="4" rx="1" fill="#ffd93d"/><rect x="6" y="18" width="11" height="5" rx="2" fill="#3b1654"/>' },
+        { id:"sombra", short:"Sombra", name:"Pincel de sombra",
+          icon:'<path d="M3 21L12 12" stroke="#8a5a2b" stroke-width="4" stroke-linecap="round"/><path d="M11 13l3-3 3 3-3 3z" fill="#cfd6e4"/><path d="M14 10c2-3 5-6 8-7 0 3-2 7-5 9z" fill="#b388ff"/>' },
+        { id:"blush", short:"Blush", name:"Pincel de blush",
+          icon:'<path d="M3 21L10 14" stroke="#c2187a" stroke-width="4.5" stroke-linecap="round"/><path d="M9 15l3-3 3 3-3 3z" fill="#ffd93d"/><ellipse cx="16.5" cy="7.5" rx="6.5" ry="5.5" fill="#ff8fc7" transform="rotate(35 16.5 7.5)"/><ellipse cx="15" cy="6" rx="3.4" ry="2.6" fill="#ffb3d9" transform="rotate(35 15 6)"/>' },
+        { id:"delineador", short:"Delineador", name:"Caneta delineadora",
+          icon:'<path d="M4 20l2.5-6.5L17 3l4 4L10.5 17.5z" fill="#2b2440"/><path d="M14.5 5.5l4 4" stroke="#ffd93d" stroke-width="2.4"/><path d="M4 20l1.2-3.6 2.4 2.4z" fill="#14101f"/>' },
+        { id:"glitter", short:"Glitter", name:"Aplicador de glitter",
+          icon:'<path d="M5 21L13 13" stroke="#e8a90c" stroke-width="4" stroke-linecap="round"/><path d="M17 2l1.8 4.7L23.5 8l-4.7 1.8L17 14.5l-1.8-4.7L10.5 8l4.7-1.3z" fill="#ffd93d" stroke="#e8a90c" stroke-width="1.1"/><circle cx="7" cy="6" r="1.8" fill="#ff2e88"/><circle cx="21" cy="19" r="1.8" fill="#00c2d8"/>' },
+        { id:"cabelo", short:"Cabelo", name:"Pincel de tintura",
+          icon:'<rect x="10" y="2" width="5" height="9" rx="2" fill="#7c3aed"/><rect x="7" y="11" width="11" height="4" rx="1.5" fill="#cfd6e4"/><path d="M7 15h11l-1.5 7h-8z" fill="#ff5da2"/><path d="M10 15v6M13 15v6M16 15v5" stroke="#e0347f" stroke-width="1.6"/>' },
+        { id:"pincel", short:"Pincel mágico", name:"Pincel mágico",
+          icon:'<path d="M15 3l6 6-8.5 8.5a3.5 3.5 0 0 1-5-5z" fill="#00c2d8"/><path d="M7.5 12.5L3 21l8.5-4.5" fill="#ffd93d"/><path d="M18 2l.7 1.8L20.5 4.5l-1.8.7L18 7l-.7-1.8L15.5 4.5l1.8-.7z" fill="#ff2e88"/>' },
+        { id:"esponja", short:"Esponja", name:"Esponja de base",
+          icon:'<path d="M12 3c5 0 8 4 8 9s-3 9-8 9-8-4-8-9 3-9 8-9z" fill="#ffb59e"/><path d="M12 3c5 0 8 4 8 9H4c0-5 3-9 8-9z" fill="#ffcfb8"/><circle cx="9" cy="10" r="1.3" fill="#e88a63"/><circle cx="15" cy="13" r="1.3" fill="#e88a63"/><circle cx="10" cy="16" r="1.1" fill="#e88a63"/><circle cx="15.5" cy="8" r="1" fill="#e88a63"/>' },
+        { id:"borracha", short:"Demaquilante", name:"Demaquilante",
+          icon:'<circle cx="11" cy="13" r="8.5" fill="#ffffff" stroke="#f3c6e3" stroke-width="2.4"/><circle cx="11" cy="13" r="5" fill="#fff0f7"/><path d="M19 2c1.8 2.4 3 4.2 3 6a3 3 0 1 1-6 0c0-1.8 1.2-3.6 3-6z" fill="#6ee7ff"/><path d="M4 4l.6 1.6L6.2 6.2 4.6 6.8 4 8.4 3.4 6.8 1.8 6.2 3.4 5.6z" fill="#ffd93d"/>' }
+      ];
+      var BASE_TONES = [["Base pêssego","#ffe3c2"],["Base rosada","#ffd9dc"],["Base dourada","#ffdf9e"],["Iluminador","#fff3d6"]];
+      var ERASE_TARGETS = [
+        ["tudo","Make toda"],["batom","Batom"],["olhos","Olhos"],
+        ["bochechas","Bochechas"],["cabelo","Cabelo"],["pinceladas","Pinceladas"]
+      ];
+
+      var NATURAL = { batom:"#e88a7d", sombra:null, blush:null, delineador:"#3a2a33", glitter:null, cabelo:null,
+                      base:null, sombraInt:0.8, blushInt:0.75, baseInt:0 };
+
+      /* estado por guerreira (só nesta sessão) */
+      var looks = {};
+      CHARACTERS.forEach(function(c){
+        looks[c.id] = { makeup:Object.assign({},NATURAL), strokes:[] };
+      });
+      var current = CHARACTERS[0];
+      var activeCat = CATEGORIES[0];
+      var brushMode = false, brushColor = BRUSH.colors[0][1], brushSize = 14;
+      var activeTool = "batom";   /* ferramenta da bandeja: categoria, pincel, esponja ou borracha */
+      var spongeColor = BASE_TONES[0][1], eraseTarget = "tudo";
+      function toolById(id){ return TOOLS.filter(function(t){ return t.id === id; })[0] || TOOLS[0]; }
+      var peekNatural = false, soundOn = true;
+      /* aplicação em tempo real: pré-visualização + varredura do aplicador */
+      var previewMakeup = null;   /* make temporária ao passar sobre uma cor */
+      var applying = null;        /* {catId, from, to, color, icon, progress, manual, followClip, px, py, raf, lastSpark} */
+      var REGIONS = {             /* onde o aplicador varre, em % do palco */
+        batom:{x0:35,x1:65,y:67}, sombra:{x0:26,x1:74,y:44}, blush:{x0:25,x1:75,y:60},
+        delineador:{x0:26,x1:74,y:50}, glitter:{x0:25,x1:75,y:54}, cabelo:{x0:13,x1:87,y:30},
+        all:{x0:11,x1:89,y:50}
+      };
+      var TARGETS = {
+        batom:"os lábios", sombra:"as pálpebras", blush:"as bochechas",
+        delineador:"os olhos", glitter:"o rosto", cabelo:"o cabelo"
+      };
+
+      function $(id){ return document.getElementById(id); }
+      function esc(s){ return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;"); }
+      function shade(hex, f){
+        if(!hex) return hex;
+        var n = parseInt(hex.slice(1),16);
+        var r=Math.min(255,Math.max(0,Math.round(((n>>16)&255)*f))),
+            g=Math.min(255,Math.max(0,Math.round(((n>>8)&255)*f))),
+            b=Math.min(255,Math.max(0,Math.round((n&255)*f)));
+        return "#"+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1);
+      }
+
+      /* ================= retrato SVG ================= */
+      function star(cx,cy,r,fill,op){
+        var pts="";
+        for(var i=0;i<10;i++){
+          var ang=-Math.PI/2+i*Math.PI/5, rad=(i%2===0)?r:r*0.45;
+          pts+=(cx+rad*Math.cos(ang)).toFixed(1)+","+(cy+rad*Math.sin(ang)).toFixed(1)+" ";
+        }
+        return '<polygon points="'+pts+'" fill="'+fill+'" opacity="'+op+'"/>';
+      }
+      /* estrela de glitter que cintila (animação CSS .glit) */
+      function glitStar(cx,cy,r,fill,delay){
+        var pts="";
+        for(var i=0;i<10;i++){
+          var ang=-Math.PI/2+i*Math.PI/5, rad=(i%2===0)?r:r*0.45;
+          pts+=(cx+rad*Math.cos(ang)).toFixed(1)+","+(cy+rad*Math.sin(ang)).toFixed(1)+" ";
+        }
+        return '<polygon class="glit" style="animation-delay:'+delay+'s" points="'+pts+'" fill="'+fill+'" opacity=".95"/>'
+             + '<circle cx="'+cx+'" cy="'+cy+'" r="'+(r*0.22).toFixed(1)+'" fill="#ffffff" opacity=".9"/>';
+      }
+      function bow(cx,cy,scale,fill,knot){
+        return '<g transform="translate('+cx+' '+cy+') scale('+scale+')">'
+          + '<path d="M0 0L-30-16Q-38 0-30 16Z" fill="'+fill+'"/>'
+          + '<path d="M0 0L30-16Q38 0 30 16Z" fill="'+fill+'"/>'
+          + '<path d="M-6 8l-8 24 12-6 6 8zM6 8l8 24-12-6-6 8z" fill="'+shade(fill,0.82)+'"/>'
+          + '<circle cx="0" cy="0" r="8.5" fill="'+knot+'"/></g>';
+      }
+
+      function portraitSVG(c, m, uid){
+        uid = uid || "a";
+        var hair = m.cabelo || c.hair;
+        var hairDark = m.cabelo ? shade(m.cabelo,0.7) : c.hairDark;
+        var hairLight = shade(hair,1.3);
+        var browColor = shade(hairDark,0.78);
+        var P = { rumi:{eyeW:37,eyeH:41,iris:23,browArch:16,lip:1},
+                  mira:{eyeW:38,eyeH:37,iris:22,browArch:23,lip:1.09},
+                  zoey:{eyeW:36,eyeH:45,iris:24,browArch:10,lip:0.92} }[c.id];
+        var facePath = "M300 148C394 148 452 226 448 338c-4 104-66 190-148 190S156 442 152 338C148 226 206 148 300 148z";
+        var s = "";
+        s += '<defs>'
+           + '<filter id="soft-'+uid+'" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="9"/></filter>'
+           + '<filter id="soft4-'+uid+'" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="4"/></filter>'
+           + '<linearGradient id="hairG-'+uid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+hairLight+'"/><stop offset=".42" stop-color="'+hair+'"/><stop offset="1" stop-color="'+hairDark+'"/></linearGradient>'
+           + '<radialGradient id="skinG-'+uid+'" cx=".5" cy=".38" r=".75"><stop offset="0" stop-color="'+shade(c.skin,1.07)+'"/><stop offset=".72" stop-color="'+c.skin+'"/><stop offset="1" stop-color="'+shade(c.skin,0.94)+'"/></radialGradient>'
+           + '<linearGradient id="outfitG-'+uid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+shade(c.outfit,1.12)+'"/><stop offset="1" stop-color="'+shade(c.outfit,0.82)+'"/></linearGradient>'
+           + '<linearGradient id="accentG-'+uid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+shade(c.outfitAccent,1.18)+'"/><stop offset="1" stop-color="'+shade(c.outfitAccent,0.8)+'"/></linearGradient>'
+           + '<linearGradient id="goldG-'+uid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe98a"/><stop offset=".55" stop-color="#ffd93d"/><stop offset="1" stop-color="#e8a90c"/></linearGradient>'
+           + '<linearGradient id="lipG-'+uid+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="'+shade(m.batom,1.22)+'"/><stop offset=".48" stop-color="'+m.batom+'"/><stop offset="1" stop-color="'+shade(m.batom,0.78)+'"/></linearGradient>'
+           + '<radialGradient id="irisG-'+uid+'" cx=".42" cy=".34" r=".8"><stop offset="0" stop-color="'+shade(c.eyes,1.85)+'"/><stop offset=".55" stop-color="'+c.eyes+'"/><stop offset="1" stop-color="'+shade(c.eyes,0.5)+'"/></radialGradient>'
+           + '<clipPath id="faceC-'+uid+'"><path d="'+facePath+'"/></clipPath>';
+        if(m.sombra){
+          s += '<linearGradient id="shadowG-'+uid+'" x1="0" y1="0" x2="0" y2="1">'
+             + '<stop offset="0" stop-color="'+shade(m.sombra,1.25)+'" stop-opacity=".3"/>'
+             + '<stop offset=".55" stop-color="'+m.sombra+'" stop-opacity=".72"/>'
+             + '<stop offset="1" stop-color="'+shade(m.sombra,0.92)+'" stop-opacity=".96"/></linearGradient>';
+        }
+        if(m.blush){
+          s += '<radialGradient id="blushG-'+uid+'" cx=".5" cy=".5" r=".5">'
+             + '<stop offset="0" stop-color="'+m.blush+'" stop-opacity=".95"/>'
+             + '<stop offset=".65" stop-color="'+m.blush+'" stop-opacity=".55"/>'
+             + '<stop offset="1" stop-color="'+m.blush+'" stop-opacity="0"/></radialGradient>';
+        }
+        [-1,1].forEach(function(dir){
+          var cx = 300 + dir*63;
+          s += '<clipPath id="eye'+(dir<0?"L":"R")+'-'+uid+'"><path d="M'+(cx-P.eyeW)+' 356Q'+cx+' '+(356-P.eyeH-8)+' '+(cx+P.eyeW)+' 356Q'+cx+' '+(356+P.eyeH-6)+' '+(cx-P.eyeW)+' 356z"/></clipPath>';
+        });
+        s += '</defs>';
+
+        function strands(list,color,width,opacity){
+          var out = '<g fill="none" stroke="'+color+'" stroke-width="'+width+'" stroke-linecap="round" opacity="'+opacity+'">';
+          list.forEach(function(d){ out += '<path d="'+d+'"/>'; });
+          return out + '</g>';
+        }
+
+        /* ---------- cabelo de trás (volume + mechas) ---------- */
+        if(c.style==="buns"){
+          s += '<circle cx="162" cy="122" r="66" fill="url(#hairG-'+uid+')"/><circle cx="438" cy="122" r="66" fill="url(#hairG-'+uid+')"/>'
+             + '<path d="M118 96a52 52 0 0 1 66-34M394 62a52 52 0 0 1 66 34" fill="none" stroke="'+hairLight+'" stroke-width="11" stroke-linecap="round" opacity=".6"/>'
+             + '<path d="M300 58C176 58 126 160 132 310c4 90-6 160 8 230l56-28c-8-72-6-132-2-182h212c4 50 6 110-2 182l56 28c14-70 4-140 8-230C474 160 424 58 300 58z" fill="url(#hairG-'+uid+')"/>';
+          s += strands(["M158 250c-6 90 0 180 16 262","M442 250c6 90 0 180-16 262","M196 150c-26 40-36 96-34 160","M404 150c26 40 36 96 34 160"],hairDark,5,.3);
+        } else if(c.style==="long"){
+          s += '<path d="M300 52C164 52 112 176 118 356c4 116-14 216 6 344l46-40 18 40 28-56h168l28 56 18-40 46 40c20-128 2-228 6-344C488 176 436 52 300 52z" fill="url(#hairG-'+uid+')"/>'
+             + '<path d="M158 210c-44 96-40 250-58 386l38-30 14 62 30-70c10-120 6-238-6-330z" fill="url(#hairG-'+uid+')"/>'
+             + '<path d="M442 210c44 96 40 250 58 386l-38-30-14 62-30-70c-10-120-6-238 6-330z" fill="url(#hairG-'+uid+')"/>';
+          s += strands(["M140 300c-14 110-12 220 2 322","M460 300c14 110 12 220-2 322","M178 260c-10 120-6 240 10 350","M422 260c10 120 6 240-10 350"],hairDark,5,.3)
+             + strands(["M126 330c-8 90-6 180 4 262","M474 330c8 90 6 180-4 262"],hairLight,6,.45);
+        } else {
+          s += '<path d="M300 48C150 48 102 180 112 370c6 110-8 190 6 282l58-36c-8-76-6-146 0-216h248c6 70 8 140 0 216l58 36c14-92 0-172 6-282C498 180 450 48 300 48z" fill="url(#hairG-'+uid+')"/>';
+          s += strands(["M146 260c-8 120-4 240 14 350","M454 260c8 120 4 240-14 350","M184 190c-22 70-28 160-22 250","M416 190c22 70 28 160 22 250"],hairDark,5,.3)
+             + strands(["M132 320c-4 100 0 196 14 282","M468 320c4 100 0 196-14 282"],hairLight,6,.45);
+        }
+
+        /* ---------- pescoço, colo e roupa de palco ---------- */
+        s += '<path d="M258 448h84v96c0 30-84 30-84 0z" fill="'+c.skinShade+'"/>'
+           + '<ellipse cx="300" cy="516" rx="44" ry="20" fill="'+shade(c.skinShade,0.88)+'" opacity=".55" filter="url(#soft4-'+uid+')"/>'
+           + '<path d="M196 700c10-88 52-134 104-134s94 46 104 134z" fill="'+c.skin+'"/>'
+           + strands(["M248 584q26 14 50 8","M352 584q-26 14-50 8"],c.skinShade,4,.7);
+        if(c.id==="zoey"){
+          s += '<path d="M206 610C192 522 244 496 300 496s108 26 94 114c-30-34-158-34-188 0z" fill="url(#accentG-'+uid+')"/>';
+        }
+        s += '<path d="M92 700c10-94 94-148 208-148s198 54 208 148z" fill="url(#outfitG-'+uid+')"/>';
+        if(c.id==="rumi"){
+          s += '<path d="M250 562l50 82 50-82 26 14-44 124H268l-44-124z" fill="url(#accentG-'+uid+')"/>'
+             + '<path d="M250 562l50 82 50-82" fill="none" stroke="url(#goldG-'+uid+')" stroke-width="7" stroke-linejoin="round"/>'
+             + '<path d="M150 636q60-26 104-12M450 636q-60-26-104-12" fill="none" stroke="'+shade(c.outfit,0.86)+'" stroke-width="6" stroke-linecap="round" opacity=".8"/>'
+             + '<path d="M256 530q44 22 88 0l0 22q-44 22-88 0z" fill="url(#accentG-'+uid+')"/>'
+             + '<circle cx="300" cy="570" r="15" fill="url(#goldG-'+uid+')" stroke="#e8a90c" stroke-width="3"/>'
+             + star(300,570,9,"#fff3c4",1);
+        } else if(c.id==="mira"){
+          s += '<path d="M236 556h34l10 144h-44zM330 556h34l-10 144h-44z" fill="url(#accentG-'+uid+')"/>'
+             + '<path d="M196 700l208-118 22 30L252 700z" fill="url(#accentG-'+uid+')" opacity=".92"/>'
+             + '<circle cx="300" cy="640" r="17" fill="none" stroke="#e8ecf5" stroke-width="7"/>'
+             + '<path d="M254 528q46 24 92 0l0 24q-46 24-92 0z" fill="#17121f"/>'
+             + '<path d="M300 574c-14-16-40-6-40 10 0 14 22 24 40 38 18-14 40-24 40-38 0-16-26-26-40-10z" fill="#ff2e88"/>';
+        } else {
+          s += '<path d="M252 560l48 62 48-62 30 16-20 124H242l-20-124z" fill="#ffffff"/>'
+             + '<path d="M300 622v78" stroke="url(#goldG-'+uid+')" stroke-width="8" stroke-linecap="round"/>'
+             + '<path d="M268 586q-6 30 2 52M332 586q6 30-2 52" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/>'
+             + '<circle cx="272" cy="644" r="7" fill="url(#goldG-'+uid+')"/><circle cx="328" cy="644" r="7" fill="url(#goldG-'+uid+')"/>'
+             + '<path d="M150 650h84M366 650h84" stroke="'+shade(c.outfit,0.78)+'" stroke-width="7" stroke-linecap="round" opacity=".8"/>'
+             + star(196,612,13,"url(#goldG-"+uid+")",1)+star(404,612,13,"url(#goldG-"+uid+")",1);
+        }
+
+        /* ---------- orelhas ---------- */
+        s += '<ellipse cx="152" cy="356" rx="24" ry="35" fill="'+c.skin+'"/><ellipse cx="448" cy="356" rx="24" ry="35" fill="'+c.skin+'"/>'
+           + '<path d="M148 340q12 14 2 32M452 340q-12 14-2 32" fill="none" stroke="'+c.skinShade+'" stroke-width="5" stroke-linecap="round"/>';
+
+        /* ---------- rosto + sombreamento suave ---------- */
+        s += '<path d="'+facePath+'" fill="url(#skinG-'+uid+')" stroke="'+shade(c.skinShade,0.92)+'" stroke-width="2" stroke-opacity=".45"/>';
+        s += '<g clip-path="url(#faceC-'+uid+')">'
+           + '<ellipse cx="300" cy="212" rx="104" ry="52" fill="#ffffff" opacity=".34" filter="url(#soft-'+uid+')"/>'
+           + '<ellipse cx="158" cy="368" rx="34" ry="104" fill="'+c.skinShade+'" opacity=".34" filter="url(#soft-'+uid+')"/>'
+           + '<ellipse cx="442" cy="368" rx="34" ry="104" fill="'+c.skinShade+'" opacity=".34" filter="url(#soft-'+uid+')"/>'
+           + '<ellipse cx="204" cy="436" rx="52" ry="30" fill="#ffb3c8" opacity=".2" filter="url(#soft-'+uid+')"/>'
+           + '<ellipse cx="396" cy="436" rx="52" ry="30" fill="#ffb3c8" opacity=".2" filter="url(#soft-'+uid+')"/>'
+           + '<ellipse cx="300" cy="530" rx="62" ry="24" fill="'+c.skinShade+'" opacity=".3" filter="url(#soft-'+uid+')"/>';
+
+        /* blush esfumado + risquinhos fofos */
+        if(m.blush){
+          s += '<g opacity="'+m.blushInt+'">'
+             + '<ellipse cx="200" cy="428" rx="60" ry="35" fill="url(#blushG-'+uid+')" transform="rotate(-10 200 428)"/>'
+             + '<ellipse cx="400" cy="428" rx="60" ry="35" fill="url(#blushG-'+uid+')" transform="rotate(10 400 428)"/>'
+             + strands(["M166 432l30-12","M172 448l30-12","M434 432l-30-12","M428 448l-30-12"],m.blush,5,.4)
+             + '</g>';
+        }
+        if(c.freckles){
+          s += '<g fill="'+shade(c.skinShade,0.78)+'" opacity=".8">';
+          [[250,418],[270,428],[290,420],[310,420],[330,428],[350,418],[260,436],[340,436],[300,434]].forEach(function(p){
+            s += '<circle cx="'+p[0]+'" cy="'+p[1]+'" r="3.3"/>';
+          });
+          s += '</g>';
+        }
+        /* base / iluminador da esponja */
+        if(m.base && m.baseInt > 0){
+          s += '<g filter="url(#soft-'+uid+')" opacity="'+(m.baseInt*0.78).toFixed(2)+'">'
+             + '<ellipse cx="300" cy="258" rx="90" ry="42" fill="'+m.base+'"/>'
+             + '<ellipse cx="204" cy="402" rx="54" ry="35" fill="'+m.base+'"/>'
+             + '<ellipse cx="396" cy="402" rx="54" ry="35" fill="'+m.base+'"/>'
+             + '<ellipse cx="300" cy="428" rx="19" ry="48" fill="'+m.base+'"/>'
+             + '<ellipse cx="300" cy="506" rx="34" ry="16" fill="'+m.base+'"/></g>';
+        }
+        /* sombra com degradê e asa externa */
+        if(m.sombra){
+          s += '<g opacity="'+m.sombraInt+'" filter="url(#soft4-'+uid+')">';
+          [-1,1].forEach(function(dir){
+            var cx = 300 + dir*63, w = P.eyeW, h = P.eyeH;
+            s += '<path d="M'+(cx-w-6)+' 352C'+(cx-w+2)+' '+(356-h-34)+','+(cx+w-8)+' '+(356-h-38)+','+(cx+dir*(w+24))+' 332'
+               + 'C'+(cx+dir*(w-4))+' 326,'+(cx-w+10)+' 330,'+(cx-w-6)+' 352z" fill="url(#shadowG-'+uid+')"/>'
+               + '<ellipse cx="'+cx+'" cy="'+(356+h+8)+'" rx="'+(w*0.82)+'" ry="10" fill="'+m.sombra+'" opacity=".4"/>';
+          });
+          s += '</g><g fill="#ffffff" opacity="'+(0.75*m.sombraInt).toFixed(2)+'">';
+          [-1,1].forEach(function(dir){
+            var cx = 300 + dir*63;
+            s += '<circle cx="'+(cx-16)+'" cy="'+(356-P.eyeH-12)+'" r="3.4"/><circle cx="'+(cx+8)+'" cy="'+(356-P.eyeH-20)+'" r="2.6"/>'
+               + '<circle cx="'+(cx+dir*26)+'" cy="'+(356-P.eyeH+2)+'" r="2.2"/>';
+          });
+          s += '</g>';
+        }
+        s += '</g>'; /* fim do recorte do rosto */
+
+        /* ---------- olhos grandes com brilho ---------- */
+        var liner = m.delineador || "#3a2a33";
+        [-1,1].forEach(function(dir){
+          var cx = 300 + dir*63, w = P.eyeW, h = P.eyeH, cy = 356;
+          var innerX = cx - dir*w, outerX = cx + dir*w;
+          /* vinco da pálpebra + bolsinha fofa (aegyo-sal) */
+          s += '<path d="M'+(cx-w+5)+' '+(cy-h+4)+'Q'+cx+' '+(cy-h-15)+' '+(cx+w-5)+' '+(cy-h+4)+'" fill="none" stroke="'+shade(c.skinShade,0.82)+'" stroke-width="4" stroke-linecap="round" opacity=".65"/>'
+             + '<path d="M'+(cx-w+11)+' '+(cy+h-2)+'Q'+cx+' '+(cy+h+9)+' '+(cx+w-11)+' '+(cy+h-2)+'" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" opacity=".32"/>';
+          /* branco do olho + íris */
+          s += '<path d="M'+(cx-w)+' '+cy+'Q'+cx+' '+(cy-h-8)+' '+(cx+w)+' '+cy+'Q'+cx+' '+(cy+h-6)+' '+(cx-w)+' '+cy+'z" fill="#ffffff"/>';
+          s += '<g clip-path="url(#eye'+(dir<0?"L":"R")+'-'+uid+')">'
+             + '<ellipse cx="'+cx+'" cy="'+(cy-h+2)+'" rx="'+w+'" ry="17" fill="#cbb4e0" opacity=".5"/>'
+             + '<circle cx="'+cx+'" cy="'+(cy+5)+'" r="'+P.iris+'" fill="url(#irisG-'+uid+')"/>'
+             + '<circle cx="'+cx+'" cy="'+(cy+5)+'" r="'+P.iris+'" fill="none" stroke="'+shade(c.eyes,0.42)+'" stroke-width="3.5"/>'
+             + '<circle cx="'+cx+'" cy="'+(cy+16)+'" r="'+(P.iris*0.72)+'" fill="'+shade(c.eyes,1.7)+'" opacity=".5"/>'
+             + '<circle cx="'+cx+'" cy="'+(cy+7)+'" r="'+(P.iris*0.46)+'" fill="#160b12"/>'
+             + '<circle cx="'+(cx-8)+'" cy="'+(cy-6)+'" r="7.5" fill="#ffffff"/>'
+             + '<circle cx="'+(cx+10)+'" cy="'+(cy+15)+'" r="4.2" fill="#ffffff" opacity=".92"/>'
+             + '<circle cx="'+(cx+13)+'" cy="'+(cy-3)+'" r="2.4" fill="#ffffff" opacity=".8"/>'
+             + '<ellipse cx="'+cx+'" cy="'+(cy+h-4)+'" rx="'+(w*0.8)+'" ry="8" fill="#ffc9d6" opacity=".65"/>'
+             + '</g>';
+          /* delineador definido + cílios */
+          s += '<path d="M'+innerX+' '+cy+'Q'+cx+' '+(cy-h-13)+' '+outerX+' '+(cy-5)+'L'+(outerX+dir*18)+' '+(cy-19)+'" fill="none" stroke="'+liner+'" stroke-width="9.5" stroke-linecap="round" stroke-linejoin="round"/>';
+          [0.45,0.72,0.95].forEach(function(t){
+            var x = cx + dir*w*t, y = cy - (h+13)*0.5*(1-t*t) - 2.5*t;
+            s += '<path d="M'+x.toFixed(1)+' '+y.toFixed(1)+'l'+(dir*6)+' -11" stroke="'+liner+'" stroke-width="5.5" stroke-linecap="round"/>';
+          });
+          s += '<path d="M'+(cx-w+7)+' '+(cy+h-9)+'Q'+cx+' '+(cy+h+3)+' '+(cx+w-7)+' '+(cy+h-9)+'" fill="none" stroke="'+liner+'" stroke-width="3.6" stroke-linecap="round" opacity=".35"/>';
+        });
+
+        /* ---------- sobrancelhas desenhadas ---------- */
+        [-1,1].forEach(function(dir){
+          var cx = 300 + dir*63, innerX = 300 + dir*19, outerX = 300 + dir*109;
+          s += '<path d="M'+innerX+' 285Q'+cx+' '+(262-P.browArch)+' '+outerX+' 283Q'+cx+' '+(277-P.browArch)+' '+innerX+' 293z" fill="'+browColor+'" opacity=".92"/>';
+        });
+
+        /* ---------- nariz ---------- */
+        s += '<path d="M307 388q7 24-1 38" fill="none" stroke="'+c.skinShade+'" stroke-width="5" stroke-linecap="round" opacity=".55" filter="url(#soft4-'+uid+')"/>'
+           + '<ellipse cx="295" cy="412" rx="6" ry="11" fill="#ffffff" opacity=".5" transform="rotate(-8 295 412)"/>'
+           + '<path d="M300 426q13 9 2 14q-11 4-20-3" fill="none" stroke="'+shade(c.skinShade,0.9)+'" stroke-width="5" stroke-linecap="round"/>'
+           + '<circle cx="288" cy="438" r="2.6" fill="'+shade(c.skinShade,0.82)+'" opacity=".8"/><circle cx="312" cy="438" r="2.6" fill="'+shade(c.skinShade,0.82)+'" opacity=".8"/>';
+
+        /* ---------- boca com gloss ---------- */
+        s += '<g transform="translate(300 475) scale('+P.lip+') translate(-300 -475)">'
+           + '<path d="M300 465c-11-17-37-20-50-7-10 10-1 26 14 36 16 10 56 10 72 0 15-10 24-26 14-36-13-13-39-10-50 7z" fill="url(#lipG-'+uid+')"/>'
+           + '<path d="M286 474q14 5 28 0q-4 8-14 8t-14-8z" fill="#ffffff" opacity=".8"/>'
+           + '<path d="M252 467q48 15 96 0" fill="none" stroke="'+shade(m.batom,0.55)+'" stroke-width="5" stroke-linecap="round"/>'
+           + '<ellipse cx="278" cy="491" rx="14" ry="4.6" fill="#ffffff" opacity=".45" transform="rotate(-8 278 491)"/>'
+           + '<ellipse cx="324" cy="459" rx="11" ry="3.6" fill="#ffffff" opacity=".45" transform="rotate(10 324 459)"/>'
+           + '</g>';
+
+        /* ---------- glitter cintilante ---------- */
+        if(m.glitter){
+          s += glitStar(194,396,14,m.glitter,0)+glitStar(406,396,14,m.glitter,.5)
+             + glitStar(224,454,9.5,m.glitter,.9)+glitStar(376,454,9.5,m.glitter,.25)
+             + glitStar(300,236,11.5,m.glitter,.7)
+             + glitStar(168,448,8,m.glitter,1.1)+glitStar(432,448,8,m.glitter,.15)
+             + '<g fill="'+m.glitter+'"><circle cx="176" cy="424" r="4.5"/><circle cx="424" cy="424" r="4.5"/>'
+             + '<circle cx="256" cy="214" r="4"/><circle cx="344" cy="214" r="4"/><circle cx="300" cy="272" r="3.6"/>'
+             + '<circle cx="244" cy="476" r="3.4"/><circle cx="356" cy="476" r="3.4"/></g>';
+        }
+
+        /* ---------- franja e mechas da frente (estilo de cada uma) ---------- */
+        if(c.style==="buns"){
+          s += '<path d="M152 326c-4-128 58-226 148-226s152 98 148 226c-18-70-38-90-64-84l-12-28-24 26-18-26-24 26-18-26-24 26-18-26-24 26-12-28c-26-6-46 14-58 84z" fill="url(#hairG-'+uid+')"/>'
+             + '<path d="M154 298c-8 88-4 180 20 258 10-28 24-46 38-56-14-68-18-138-12-196-14-14-32-16-46-6z" fill="url(#hairG-'+uid+')"/>'
+             + '<path d="M446 298c8 88 4 180-20 258-10-28-24-46-38-56 14-68 18-138 12-196 14-14 32-16 46-6z" fill="url(#hairG-'+uid+')"/>';
+          s += strands(["M216 150c-14 30-20 62-20 96","M384 150c14 30 20 62 20 96","M262 128c-8 34-10 70-6 106","M338 128c8 34 10 70 6 106","M170 380c0 52 6 102 18 146","M430 380c0 52-6 102-18 146"],hairDark,5,.3);
+        } else if(c.style==="long"){
+          s += '<path d="M150 334c-4-138 60-236 150-236s154 98 150 236c-14-92-58-140-106-146-22-3-36 6-44 22-8-16-22-25-44-22-48 6-92 54-106 146z" fill="url(#hairG-'+uid+')"/>'
+             + '<path d="M156 292c-12 128-6 262 22 388 12-34 28-58 44-72-16-98-20-202-14-296-16-16-36-20-52-20z" fill="url(#hairG-'+uid+')"/>'
+             + '<path d="M444 292c12 128 6 262-22 388-12-34-28-58-44-72 16-98 20-202 14-296 16-16 36-20 52-20z" fill="url(#hairG-'+uid+')"/>';
+          s += strands(["M174 380c-2 96 4 192 20 278","M426 380c2 96-4 192-20 278","M214 190c-24 26-40 62-48 104","M386 190c24 26 40 62 48 104"],hairDark,5,.3)
+             + strands(["M164 420c2 84 10 164 26 236","M436 420c-2 84-10 164-26 236"],hairLight,6,.45);
+        } else {
+          s += '<path d="M148 340c-8-150 58-244 152-244s160 94 152 244c-12-82-48-130-90-136-26-4-40 12-62 12s-36-16-62-12c-42 6-78 54-90 136z" fill="url(#hairG-'+uid+')"/>'
+             + '<path d="M154 300c-12 90-8 190 18 288 10-28 24-48 38-60-14-74-18-152-12-222-14-14-30-16-44-6z" fill="url(#hairG-'+uid+')"/>'
+             + '<path d="M446 300c12 90 8 190-18 288-10-28-24-48-38-60 14-74 18-152 12-222 14-14 30-16 44-6z" fill="url(#hairG-'+uid+')"/>';
+          s += strands(["M172 400c0 60 8 118 22 166","M428 400c0 60-8 118-22 166","M208 196c-26 30-42 70-50 116","M392 196c26 30 42 70 50 116"],hairDark,5,.3)
+             + strands(["M162 440c4 46 12 90 24 128","M438 440c-4 46-12 90-24 128"],hairLight,6,.45);
+        }
+        /* brilho acetinado no topo do cabelo */
+        s += '<path d="M192 172c34-54 182-54 216 0-58-34-158-34-216 0z" fill="#ffffff" opacity=".24" filter="url(#soft4-'+uid+')"/>'
+           + '<path d="M228 142c26-26 118-26 144 0-40-18-104-18-144 0z" fill="#ffffff" opacity=".3" filter="url(#soft4-'+uid+')"/>';
+
+        /* ---------- acessórios e identidade de cada guerreira ---------- */
+        if(c.style==="braid"){
+          s += '<path d="M300 98c4-32 34-48 60-36" fill="none" stroke="'+hair+'" stroke-width="9" stroke-linecap="round"/>'
+             + star(188,176,15,"url(#goldG-"+uid+")",1)+star(220,198,9.5,"#6ee7ff",1);
+          for(var i=0;i<6;i++){
+            var bx = 448 + (i%2 ? 16 : -8), by = 438 + i*40;
+            s += '<ellipse cx="'+bx+'" cy="'+by+'" rx="34" ry="27" fill="'+(i%2?hairDark:hair)+'" stroke="'+hairDark+'" stroke-opacity=".35" stroke-width="3" transform="rotate('+(i%2?24:-24)+' '+bx+' '+by+')"/>'
+               + '<path d="M'+(bx-16)+' '+(by-10)+'q16-10 32 0" fill="none" stroke="'+hairLight+'" stroke-width="5" stroke-linecap="round" opacity=".6"/>';
+          }
+          s += bow(452,682,0.95,"#ff2e88","url(#goldG-"+uid+")");
+        } else if(c.style==="long"){
+          s += '<path d="M300 100c2-28 26-44 50-36" fill="none" stroke="'+hair+'" stroke-width="8" stroke-linecap="round"/>'
+             + bow(178,222,1,"#d8116a","url(#goldG-"+uid+")")
+             + bow(422,222,1,"#d8116a","url(#goldG-"+uid+")")
+             + star(404,168,13,"url(#goldG-"+uid+")",1);
+        } else {
+          s += '<path d="M288 100c-2-26-22-40-44-34M312 100c2-26 22-40 44-34" fill="none" stroke="'+hair+'" stroke-width="8" stroke-linecap="round"/>'
+             + '<circle cx="162" cy="122" r="31" fill="none" stroke="#ff2e88" stroke-width="11"/>'
+             + '<circle cx="438" cy="122" r="31" fill="none" stroke="#ff2e88" stroke-width="11"/>'
+             + star(162,122,13,"#ffffff",1)+star(438,122,13,"#ffffff",1)
+             + star(402,214,13,"url(#goldG-"+uid+")",1)+star(198,214,10,"#6ee7ff",1);
+        }
+        /* brincos pendurados */
+        [-1,1].forEach(function(dir){
+          var ex = 300 + dir*150;
+          s += '<circle cx="'+ex+'" cy="396" r="7" fill="url(#goldG-'+uid+')" stroke="#e8a90c" stroke-width="2"/>'
+             + '<path d="M'+ex+' 403v16" stroke="#e8a90c" stroke-width="3.5" stroke-linecap="round"/>'
+             + star(ex,436,13,"url(#goldG-"+uid+")",1);
+        });
+        return s;
+      }
+
+      /* O retrato é um <svg> completo dentro de uma <div>: innerHTML direto num
+         elemento <svg> não renderiza em alguns webviews e a guerreira sumia. */
+      function portraitMarkup(m, uid){
+        return '<svg viewBox="0 0 600 700" preserveAspectRatio="xMidYMid meet" role="img" aria-label="'
+          + esc(current.name) + ', guerreira do K-pop para maquiar">'
+          + portraitSVG(current, m, uid) + '</svg>';
+      }
+      function renderPortrait(){
+        var prev = $("portraitPrev"), m;
+        if(peekNatural){
+          m = Object.assign({},NATURAL);
+          prev.style.display = "none"; prev.innerHTML = "";
+        } else if(applying){
+          /* make nova embaixo, make anterior por cima sendo revelada pelo aplicador */
+          m = applying.to;
+          prev.innerHTML = portraitMarkup(applying.from, "prev");
+          prev.style.display = "block";
+        } else if(previewMakeup){
+          m = previewMakeup;
+          prev.style.display = "none"; prev.innerHTML = "";
+        } else {
+          m = looks[current.id].makeup;
+          prev.style.display = "none"; prev.innerHTML = "";
+        }
+        $("portraitWrap").innerHTML = portraitMarkup(m, "main");
+        $("nameplate").textContent = current.name + " · " + current.role;
+        $("panelTitle").textContent = "Penteadeira da " + current.name;
+        if(applying && !peekNatural) setApplyVisual();
+      }
+
+      /* ---------- aplicador animado (ferramenta sobre o rosto) ---------- */
+      function currentToolColor(){
+        return brushMode ? brushColor
+          : activeTool === "esponja" ? spongeColor
+          : activeTool === "borracha" ? "#00c2d8"
+          : (looks[current.id].makeup[activeCat.id] || "#ff2e88");
+      }
+      function showApplicator(icon, color, label){
+        var app = $("applicator");
+        $("applicatorIcon").innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + icon + '</svg>';
+        $("applicatorLabel").textContent = label || toolById(activeTool).short;
+        app.style.setProperty("--app-color", color || "#ff2e88");
+        app.classList.remove("gone");
+      }
+      function hideApplicator(){ $("applicator").classList.add("gone"); }
+      /* sem cursor sobre o palco, a ferramenta fica estacionada no canto dele,
+         sempre visível — trocar de ferramenta troca o aplicador na hora */
+      function dockApplicator(){
+        var tool = toolById(activeTool);
+        showApplicator(tool.icon, currentToolColor(), tool.short);
+        moveApplicator(88, 74, 0);
+      }
+      function moveApplicator(xPct, yPct, rot){
+        var app = $("applicator");
+        app.style.left = xPct + "%";
+        app.style.top = yPct + "%";
+        app.style.transform = "translate(-50%,-84%) rotate(" + (rot || 0) + "deg)";
+      }
+      function setApplyVisual(){
+        if(!applying) return;
+        var r = REGIONS[applying.catId] || REGIONS.all;
+        var clipX = r.x0 + (r.x1 - r.x0) * applying.progress;
+        $("portraitPrev").style.clipPath = "inset(0 0 0 " + clipX.toFixed(1) + "%)";
+        if(applying.followClip){
+          moveApplicator(clipX, r.y + Math.sin(applying.progress * Math.PI * 5) * 2,
+                         Math.sin(applying.progress * Math.PI * 6) * 14 - 8);
+        } else {
+          moveApplicator(applying.px, applying.py, Math.sin(applying.progress * Math.PI * 8) * 12 - 6);
+        }
+      }
+      function finishApply(){
+        if(applying && applying.raf) cancelAnimationFrame(applying.raf);
+        applying = null;
+        renderPortrait();
+        dockApplicator();
+      }
+      /* varredura automática: a ferramenta atravessa o rosto aplicando a make */
+      function startAutoApply(catId, from, to, color, icon, duration, startProgress, followClip, label){
+        if(applying && applying.raf) cancelAnimationFrame(applying.raf);
+        applying = { catId:catId, from:from, to:to, color:color, icon:icon,
+                     progress:startProgress || 0, manual:false,
+                     followClip:followClip !== false, px:50, py:50, raf:null, lastSpark:0 };
+        showApplicator(icon, color, label || (catId === "all" ? toolById(activeTool).short : toolById(catId).short));
+        renderPortrait();
+        var t0 = null, p0 = applying.progress;
+        function frame(ts){
+          if(!applying) return;
+          if(t0 === null) t0 = ts;
+          var k = Math.min(1, (ts - t0) / duration);
+          var ease = k < 0.5 ? 2*k*k : 1 - Math.pow(-2*k + 2, 2) / 2;
+          applying.progress = p0 + (1 - p0) * ease;
+          setApplyVisual();
+          if(ts - applying.lastSpark > 85){
+            applying.lastSpark = ts;
+            var card = $("stageCard"), r = card.getBoundingClientRect();
+            var reg = REGIONS[applying.catId] || REGIONS.all;
+            var ax = applying.followClip
+              ? (reg.x0 + (reg.x1 - reg.x0) * applying.progress) / 100 * r.width
+              : applying.px / 100 * r.width;
+            var ay = (applying.followClip ? reg.y : applying.py) / 100 * r.height;
+            spawnSparkleAt(ax, ay);
+          }
+          if(k < 1){ applying.raf = requestAnimationFrame(frame); }
+          else { finishApply(); burstSparkles(); }
+        }
+        applying.raf = requestAnimationFrame(frame);
+      }
+      function updateApplyHint(){
+        var tool = toolById(activeTool), text;
+        if(activeTool === "pincel") text = "Pincel mágico: arraste sobre o rosto para pintar";
+        else if(activeTool === "esponja") text = "Esponja de base: esfregue no rosto";
+        else if(activeTool === "borracha") text = "Demaquilante: esfregue no rosto para remover";
+        else text = tool.name + ": arraste sobre " + TARGETS[activeTool];
+        $("applyHint").textContent = text;
+        $("panelHint").textContent = activeTool === "borracha"
+          ? "Escolha o que remover e esfregue o demaquilante sobre o rosto."
+          : "Passe sobre uma cor para pré-visualizar no rosto, toque para aplicar — ou arraste a ferramenta direto sobre ela!";
+      }
+
+      /* ================= som (sintetizador) ================= */
+      var audioCtx = null;
+      function tone(freq, t, dur, type, vol){
+        var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+        o.type = type || "sine"; o.frequency.value = freq;
+        g.gain.setValueAtTime(vol || 0.12, t);
+        g.gain.exponentialRampToValueAtTime(0.001, t + dur);
+        o.connect(g); g.connect(audioCtx.destination);
+        o.start(t); o.stop(t + dur);
+      }
+      function jingle(notes, step){
+        if(!soundOn) return;
+        try{
+          if(!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          if(audioCtx.state === "suspended") audioCtx.resume();
+          var t = audioCtx.currentTime + 0.02;
+          notes.forEach(function(f,i){ tone(f, t + i*(step||0.09), 0.28, "triangle", 0.11); });
+        }catch(e){ /* sem som, sem problema */ }
+      }
+      var POP = [880, 1318], FANFARE = [523,659,784,1046,784,1046,1318];
+
+      /* ================= UI: guerreiras ================= */
+      var picker = $("picker");
+      CHARACTERS.forEach(function(c){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "pick"; b.dataset.id = c.id;
+        b.setAttribute("aria-pressed", c === current ? "true" : "false");
+        b.innerHTML = '<span class="face" style="background:'+c.hair+'"><svg viewBox="0 0 24 24" aria-hidden="true">'
+          + '<circle cx="12" cy="13" r="7" fill="'+c.skin+'"/><path d="M5 13c0-5 3-8 7-8s7 3 7 8c-2-3-4-4-7-4s-5 1-7 4z" fill="'+shade(c.hair,0.75)+'"/>'
+          + '<circle cx="9.4" cy="13.6" r="1.15" fill="#2b1a2e"/><circle cx="14.6" cy="13.6" r="1.15" fill="#2b1a2e"/>'
+          + '<circle cx="8.9" cy="13.1" r=".4" fill="#fff"/><circle cx="14.1" cy="13.1" r=".4" fill="#fff"/>'
+          + '<ellipse cx="7.6" cy="15.8" rx="1.7" ry="1" fill="#ff9fd0" opacity=".85"/><ellipse cx="16.4" cy="15.8" rx="1.7" ry="1" fill="#ff9fd0" opacity=".85"/>'
+          + '<path d="M9.8 16.6q2.2 1.6 4.4 0" fill="none" stroke="#e0116b" stroke-width="1.5" stroke-linecap="round"/>'
+          + '<path d="M18.6 3.4l.7 1.9 1.9.7-1.9.7-.7 1.9-.7-1.9-1.9-.7 1.9-.7z" fill="#ffd93d"/></svg></span>'
+          + '<span><small>'+esc(c.role)+'</small>'+esc(c.name)+'</span>';
+        b.addEventListener("click", function(){
+          current = c; peekNatural = false; previewMakeup = null;
+          if(applying) finishApply();
+          picker.querySelectorAll(".pick").forEach(function(x){ x.setAttribute("aria-pressed", x.dataset.id===c.id ? "true":"false"); });
+          renderPortrait(); renderSwatches(); renderMissions(); redrawBrush(); dockApplicator();
+          jingle([659, 988]);
+        });
+        picker.appendChild(b);
+      });
+
+      /* ================= UI: ferramentas ================= */
+      var tabsEl = $("tabs");
+      function makeTab(tool){
+        var b = document.createElement("button");
+        b.type = "button"; b.className = "tab" + (tool.id === "pincel" ? " brush" : "");
+        b.dataset.id = tool.id;
+        b.title = tool.name;
+        b.setAttribute("aria-label", tool.name);
+        b.setAttribute("aria-pressed", tool.id === activeTool ? "true" : "false");
+        b.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + tool.icon + '</svg>' + esc(tool.short);
+        b.addEventListener("click", function(){
+          /* trocar de ferramenta nunca apaga a make já feita */
+          activeTool = tool.id;
+          brushMode = tool.id === "pincel";
+          var cat = CATEGORIES.filter(function(c){ return c.id === tool.id; })[0];
+          if(cat) activeCat = cat;
+          previewMakeup = null;
+          if(applying) finishApply();
+          $("stageCard").classList.toggle("brushing", brushMode);
+          updateApplyHint();
+          renderTabs(); renderSwatches(); renderPortrait(); dockApplicator();
+          jingle([784]);
+        });
+        tabsEl.appendChild(b);
+      }
+      TOOLS.forEach(makeTab);
+
+      function renderTabs(){
+        tabsEl.querySelectorAll(".tab").forEach(function(t){
+          t.setAttribute("aria-pressed", t.dataset.id === activeTool ? "true" : "false");
+        });
+      }
+
+      function currentColors(){
+        if(brushMode) return BRUSH.colors;
+        if(activeTool === "esponja") return BASE_TONES;
+        return activeCat.colors;
+      }
+
+      function renderSwatches(){
+        var box = $("swatches"); box.innerHTML = "";
+        var m = looks[current.id].makeup;
+        if(activeTool === "borracha"){
+          /* demaquilante: escolher o que remover, depois esfregar no rosto */
+          ERASE_TARGETS.forEach(function(pair){
+            var b = document.createElement("button");
+            b.type = "button"; b.className = "chip";
+            b.textContent = pair[1];
+            b.setAttribute("aria-pressed", eraseTarget === pair[0] ? "true" : "false");
+            b.addEventListener("click", function(){
+              eraseTarget = pair[0]; renderSwatches(); jingle([784]);
+            });
+            box.appendChild(b);
+          });
+        } else {
+          currentColors().forEach(function(pair){
+            var name = pair[0], hex = pair[1];
+            var b = document.createElement("button");
+            b.type = "button";
+            var selected = brushMode ? brushColor === hex
+              : activeTool === "esponja" ? spongeColor === hex
+              : m[activeCat.id] === hex;
+            b.setAttribute("aria-pressed", selected ? "true" : "false");
+            b.setAttribute("aria-label", name);
+            b.title = name;
+            if(hex === null){
+              b.className = "swatch none"; b.textContent = "✕";
+            } else {
+              b.className = "swatch"; b.style.background = hex;
+            }
+            /* pré-visualização em tempo real ao passar sobre a cor */
+            b.addEventListener("pointerenter", function(e){
+              if(e.pointerType !== "touch") previewColor(name, hex);
+            });
+            b.addEventListener("pointerleave", clearPreview);
+            b.addEventListener("focus", function(){ previewColor(name, hex); });
+            b.addEventListener("blur", clearPreview);
+            b.addEventListener("click", function(){ applyColor(name, hex); });
+            box.appendChild(b);
+          });
+        }
+        /* slider de intensidade: sombra, blush e base da esponja */
+        var sliderKey = activeTool === "esponja" ? "baseInt"
+          : (activeTool === "sombra" || activeTool === "blush") ? activeTool + "Int" : null;
+        $("sliderRow").hidden = !sliderKey;
+        if(sliderKey) $("intensity").value = Math.round(m[sliderKey]*100);
+        $("sizeRow").hidden = !(brushMode || activeTool === "borracha");
+        $("sizeLabel").textContent = activeTool === "borracha" ? "Borracha:" : "Pincel:";
+        updateColorName();
+      }
+
+      function previewColor(name, hex){
+        if(brushMode || activeTool === "borracha" || applying || peekNatural) return;
+        var m = Object.assign({}, looks[current.id].makeup);
+        if(activeTool === "esponja"){
+          m.base = hex; m.baseInt = Math.max(m.baseInt, 0.8);
+        } else {
+          m[activeCat.id] = hex;
+        }
+        previewMakeup = m;
+        renderPortrait();
+        $("colorName").innerHTML = "Pré-visualizando: <span>" + esc(name) + "</span>";
+      }
+      function clearPreview(){
+        if(!previewMakeup) return;
+        previewMakeup = null;
+        renderPortrait();
+        updateColorName();
+      }
+
+      function updateColorName(){
+        var m = looks[current.id].makeup, label;
+        if(brushMode){
+          label = (BRUSH.colors.filter(function(p){return p[1]===brushColor;})[0]||["",""])[0];
+          $("colorName").innerHTML = "Cor do pincel mágico: <span>" + esc(label) + "</span>";
+        } else if(activeTool === "esponja"){
+          label = (BASE_TONES.filter(function(p){return p[1]===spongeColor;})[0]||["",""])[0];
+          $("colorName").innerHTML = "Esponja com: <span>" + esc(label) + "</span> — esfregue no rosto";
+        } else if(activeTool === "borracha"){
+          label = (ERASE_TARGETS.filter(function(p){return p[0]===eraseTarget;})[0]||["",""])[1];
+          $("colorName").innerHTML = "Demaquilante: remover <span>" + esc(label.toLowerCase()) + "</span> — esfregue no rosto";
+        } else {
+          var found = activeCat.colors.filter(function(p){ return p[1] === m[activeCat.id]; })[0];
+          label = found ? found[0] : (m[activeCat.id] === NATURAL[activeCat.id] && m[activeCat.id] ? "natural" : (m[activeCat.id] ? "cor personalizada" : "sem " + activeCat.label.toLowerCase()));
+          $("colorName").innerHTML = esc(toolById(activeTool).name) + ": <span>" + esc(label) + "</span>";
+        }
+      }
+
+      function applyColor(name, hex){
+        if(brushMode){
+          brushColor = hex; renderSwatches(); jingle(POP); return;
+        }
+        previewMakeup = null;
+        peekNatural = false;
+        var from = Object.assign({}, looks[current.id].makeup);
+        var to = Object.assign({}, from);
+        var catId = activeCat.id, tool = toolById(activeTool);
+        if(activeTool === "esponja"){
+          spongeColor = hex;
+          to.base = hex; to.baseInt = Math.max(to.baseInt, 0.85);
+          catId = "all";
+          if(from.base === to.base && from.baseInt >= to.baseInt) from.baseInt = 0;
+        } else {
+          to[catId] = hex;
+          if(from[catId] === to[catId]) from[catId] = NATURAL[catId]; /* reaplica a mesma cor */
+        }
+        looks[current.id].makeup = to;
+        renderSwatches(); renderMissions();
+        /* a ferramenta atravessa o rosto e a make aparece sob ela, em tempo real */
+        startAutoApply(catId, from, to, hex || "#00c2d8", tool.icon, 780, 0, true, tool.short);
+        jingle(POP);
+      }
+
+      $("intensity").addEventListener("input", function(e){
+        var m = looks[current.id].makeup;
+        if(activeTool === "esponja"){
+          m.base = spongeColor;
+          m.baseInt = e.target.value/100;
+        } else {
+          m[activeCat.id+"Int"] = e.target.value/100;
+        }
+        previewMakeup = null;
+        renderPortrait();   /* intensidade muda no rosto na hora */
+      });
+      document.querySelectorAll(".size-btn").forEach(function(b){
+        b.addEventListener("click", function(){
+          brushSize = +b.dataset.size;
+          document.querySelectorAll(".size-btn").forEach(function(x){ x.setAttribute("aria-pressed", x===b?"true":"false"); });
+        });
+      });
+
+      /* ================= missões ================= */
+      var MISSIONS = [
+        ["batom","Batom de palco", function(m){ return m.batom !== NATURAL.batom; }],
+        ["sombra","Sombra brilhante", function(m){ return !!m.sombra; }],
+        ["blush","Blush nas bochechas", function(m){ return !!m.blush; }],
+        ["glitter","Toque de glitter", function(m){ return !!m.glitter; }]
+      ];
+      function missionsDone(){
+        var m = looks[current.id].makeup;
+        return MISSIONS.filter(function(ms){ return ms[2](m); }).length;
+      }
+      function renderMissions(){
+        var m = looks[current.id].makeup, ul = $("missionList");
+        ul.innerHTML = MISSIONS.map(function(ms){
+          var done = ms[2](m);
+          return '<li class="'+(done?"done":"")+'"><span class="dot">'+(done?"✓":"")+'</span>'+esc(ms[1])+'</li>';
+        }).join("");
+        $("stageBtn").classList.toggle("ready", missionsDone() === MISSIONS.length);
+      }
+
+      /* ================= pincel livre ================= */
+      var brushCanvas = $("brushCanvas"), bctx = brushCanvas.getContext("2d");
+      var drawing = null;
+      function sizeBrushCanvas(){
+        var r = $("stageCard").getBoundingClientRect(), dpr = Math.min(2, window.devicePixelRatio||1);
+        brushCanvas.width = Math.round(r.width*dpr);
+        brushCanvas.height = Math.round(r.height*dpr);
+        redrawBrush();
+      }
+      function redrawBrush(){
+        var r = $("stageCard").getBoundingClientRect();
+        if(!r.width) return;
+        var sx = brushCanvas.width/r.width, sy = brushCanvas.height/r.height;
+        bctx.clearRect(0,0,brushCanvas.width,brushCanvas.height);
+        bctx.lineCap = "round"; bctx.lineJoin = "round";
+        looks[current.id].strokes.forEach(function(st){
+          bctx.strokeStyle = st.color; bctx.fillStyle = st.color;
+          bctx.lineWidth = st.size*sx;
+          bctx.globalAlpha = 0.85;
+          if(st.points.length === 1){
+            bctx.beginPath();
+            bctx.arc(st.points[0][0]*brushCanvas.width, st.points[0][1]*brushCanvas.height, st.size*sx/2, 0, 7);
+            bctx.fill();
+          } else {
+            bctx.beginPath();
+            st.points.forEach(function(p,i){
+              var x=p[0]*brushCanvas.width, y=p[1]*brushCanvas.height;
+              if(i===0) bctx.moveTo(x,y); else bctx.lineTo(x,y);
+            });
+            bctx.stroke();
+          }
+        });
+        bctx.globalAlpha = 1;
+      }
+      function brushPoint(e){
+        var r = brushCanvas.getBoundingClientRect();
+        return [(e.clientX-r.left)/r.width, (e.clientY-r.top)/r.height];
+      }
+      brushCanvas.addEventListener("pointerdown", function(e){
+        if(!brushMode) return;
+        e.preventDefault();
+        brushCanvas.setPointerCapture(e.pointerId);
+        drawing = { color:brushColor, size:brushSize, points:[brushPoint(e)] };
+        looks[current.id].strokes.push(drawing);
+        redrawBrush();
+        var p = brushPoint(e);
+        showApplicator(toolById("pincel").icon, brushColor, "Pincel mágico");
+        moveApplicator(p[0]*100, p[1]*100, -8);
+      });
+      brushCanvas.addEventListener("pointermove", function(e){
+        if(!drawing) return;
+        drawing.points.push(brushPoint(e));
+        redrawBrush();   /* a pincelada aparece enquanto arrasta */
+        var p = brushPoint(e);
+        moveApplicator(p[0]*100, p[1]*100, -8);
+      });
+      ["pointerup","pointercancel"].forEach(function(ev){
+        brushCanvas.addEventListener(ev, function(e){
+          if(drawing){ drawing = null; jingle([1174],0.05); }
+          if(e.pointerType === "touch") dockApplicator();
+        });
+      });
+      window.addEventListener("resize", sizeBrushCanvas);
+
+      /* ================= maquiar arrastando sobre o rosto ================= */
+      var scrub = null; /* {kind:'make'|'esponja'|'borracha', lastX, lastY, dist, startInt} */
+      function stagePct(e){
+        var r = $("stageCard").getBoundingClientRect();
+        return { x:(e.clientX-r.left)/r.width*100, y:(e.clientY-r.top)/r.height*100, w:r.width, h:r.height };
+      }
+      function erasedMakeup(){
+        var to = Object.assign({}, looks[current.id].makeup);
+        if(eraseTarget === "tudo"){
+          to = Object.assign({}, NATURAL);
+        } else if(eraseTarget === "batom"){ to.batom = NATURAL.batom; }
+        else if(eraseTarget === "olhos"){ to.sombra = null; to.delineador = NATURAL.delineador; to.glitter = null; }
+        else if(eraseTarget === "bochechas"){ to.blush = null; to.glitter = null; to.base = null; to.baseInt = 0; }
+        else if(eraseTarget === "cabelo"){ to.cabelo = null; }
+        return to;
+      }
+      function eraseStrokesNear(p){
+        var rad = (brushSize*2.2) / Math.max(1, p.w);
+        var before = looks[current.id].strokes.length;
+        looks[current.id].strokes = looks[current.id].strokes.filter(function(st){
+          return !st.points.some(function(pt){
+            var dx = pt[0] - p.x/100, dy = (pt[1] - p.y/100) * (p.h/p.w);
+            return Math.sqrt(dx*dx + dy*dy) < rad;
+          });
+        });
+        if(looks[current.id].strokes.length !== before) redrawBrush();
+      }
+
+      $("stageCard").addEventListener("pointerdown", function(e){
+        if(brushMode || !$("finale").hidden) return;
+        if(e.pointerType === "mouse" && e.button !== 0) return;
+        if(e.target.closest && e.target.closest("button")) return;
+        e.preventDefault();
+        peekNatural = false; previewMakeup = null;
+        if(applying) finishApply();
+        var card = $("stageCard"), p = stagePct(e), tool = toolById(activeTool);
+        try{ card.setPointerCapture(e.pointerId); }catch(err){}
+        scrub = { lastX:e.clientX, lastY:e.clientY, dist:0 };
+
+        if(activeTool === "esponja"){
+          scrub.kind = "esponja";
+          var m = looks[current.id].makeup;
+          scrub.startBaseInt = m.base === spongeColor ? m.baseInt : 0;
+          scrub.startSombraInt = m.sombraInt;
+          scrub.startBlushInt = m.blushInt;
+          m.base = spongeColor;
+          m.baseInt = scrub.startBaseInt;
+          showApplicator(tool.icon, spongeColor, tool.short);
+          moveApplicator(p.x, p.y, -6);
+          renderPortrait();
+        } else if(activeTool === "borracha"){
+          scrub.kind = "borracha";
+          eraseStrokesNear(p);
+          showApplicator(tool.icon, "#00c2d8", tool.short);
+          moveApplicator(p.x, p.y, -6);
+          if(eraseTarget !== "pinceladas"){
+            var fromE = Object.assign({}, looks[current.id].makeup);
+            var toE = erasedMakeup();
+            applying = { catId:"all", from:fromE, to:toE, color:"#00c2d8", icon:tool.icon,
+                         progress:0, manual:true, followClip:false, px:p.x, py:p.y, raf:null, lastSpark:0 };
+            renderPortrait();
+          }
+        } else {
+          /* ferramenta de make: revela a cor sob o aplicador conforme esfrega */
+          scrub.kind = "make";
+          var to = Object.assign({}, looks[current.id].makeup);
+          var catId = activeCat.id;
+          if(!to[catId] || to[catId] === NATURAL[catId]){
+            var def = activeCat.colors.filter(function(c){ return c[1] !== null; })[0];
+            to[catId] = def[1];
+          }
+          var from = Object.assign({}, to);
+          from[catId] = NATURAL[catId];
+          looks[current.id].makeup = to;
+          applying = { catId:catId, from:from, to:to, color:to[catId], icon:tool.icon,
+                       progress:0, manual:true, followClip:false, px:p.x, py:p.y, raf:null, lastSpark:0 };
+          showApplicator(tool.icon, to[catId], tool.short);
+          renderPortrait(); renderSwatches(); renderMissions();
+        }
+        jingle([988], 0.05);
+      });
+
+      $("stageCard").addEventListener("pointermove", function(e){
+        if(!scrub) return;
+        var p = stagePct(e);
+        var dx = e.clientX - scrub.lastX, dy = e.clientY - scrub.lastY;
+        scrub.lastX = e.clientX; scrub.lastY = e.clientY;
+        scrub.dist += Math.sqrt(dx*dx + dy*dy);
+        var k = Math.min(1, scrub.dist / (p.w * 0.62)); /* esfregar ~meio rosto completa */
+
+        if(scrub.kind === "esponja"){
+          var m = looks[current.id].makeup;
+          m.baseInt = Math.min(0.9, scrub.startBaseInt + (0.9 - scrub.startBaseInt) * k);
+          /* a esponja também esfuma sombra e blush enquanto passa */
+          m.sombraInt = scrub.startSombraInt * (1 - 0.35*k);
+          m.blushInt = scrub.startBlushInt * (1 - 0.35*k);
+          moveApplicator(p.x, p.y, Math.sin(k*Math.PI*8)*10 - 6);
+          renderPortrait();   /* base aparece e esfuma em tempo real */
+        } else if(scrub.kind === "borracha"){
+          eraseStrokesNear(p);
+          if(applying){
+            applying.progress = k;
+            applying.px = p.x; applying.py = p.y;
+            setApplyVisual(); /* a make some sob o demaquilante */
+          } else {
+            moveApplicator(p.x, p.y, -6);
+          }
+        } else if(applying){
+          applying.progress = k;
+          applying.px = p.x; applying.py = p.y;
+          setApplyVisual();   /* a cor aparece sob a ferramenta */
+          if(k >= 1){
+            scrub = null;
+            finishApply(); burstSparkles(); jingle(POP);
+          }
+        }
+      });
+
+      ["pointerup","pointercancel"].forEach(function(ev){
+        $("stageCard").addEventListener(ev, function(e){
+          if(!scrub) return;
+          if(e.pointerType === "touch" && scrub.kind !== "make") dockApplicator();
+          var kind = scrub.kind;
+          scrub = null;
+          if(kind === "esponja"){
+            renderSwatches(); jingle(POP);
+          } else if(kind === "borracha"){
+            if(applying){
+              if(applying.progress >= 0.3){
+                /* esfregou o bastante: termina de remover */
+                looks[current.id].makeup = applying.to;
+                if(eraseTarget === "tudo") looks[current.id].strokes = [];
+                var a = applying;
+                startAutoApply("all", a.from, a.to, "#00c2d8", a.icon, 380, a.progress, false, "Demaquilante");
+                applying.px = a.px; applying.py = a.py; setApplyVisual();
+                renderSwatches(); renderMissions(); redrawBrush();
+              } else {
+                finishApply(); /* esfregou pouquinho: a make fica */
+              }
+            }
+            jingle([1174], 0.05);
+          } else if(applying){
+            /* soltou antes de terminar: a ferramenta completa a aplicação */
+            var a2 = applying;
+            startAutoApply(a2.catId, a2.from, a2.to, a2.color, a2.icon,
+                           420 * (1 - a2.progress) + 140, a2.progress, false);
+            applying.px = a2.px; applying.py = a2.py; setApplyVisual();
+            jingle(POP);
+          }
+        });
+      });
+
+      /* ================= brilhos do cursor ================= */
+      var lastSpark = 0;
+      function spawnSparkleAt(x, y){
+        var card = $("stageCard");
+        var sp = document.createElement("span");
+        sp.className = "sparkle";
+        var colors = ["#ffd93d","#ff6fb5","#6ee7ff","#ffffff"];
+        sp.innerHTML = '<svg width="18" height="18" viewBox="0 0 24 24"><path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4z" fill="'+colors[Math.floor(Math.random()*colors.length)]+'"/></svg>';
+        sp.style.left = (x-9)+"px";
+        sp.style.top = (y-9)+"px";
+        card.appendChild(sp);
+        setTimeout(function(){ sp.remove(); }, 850);
+      }
+      $("stageCard").addEventListener("pointermove", function(e){
+        var card = $("stageCard"), r = card.getBoundingClientRect();
+        /* a ferramenta escolhida acompanha o cursor sobre o rosto */
+        if(!applying && $("finale").hidden && e.pointerType !== "touch"){
+          var tool = toolById(activeTool);
+          showApplicator(tool.icon, currentToolColor(), tool.short);
+          moveApplicator((e.clientX-r.left)/r.width*100, (e.clientY-r.top)/r.height*100, -8);
+        }
+        var now = Date.now();
+        if(now - lastSpark < 90) return;
+        lastSpark = now;
+        spawnSparkleAt(e.clientX-r.left, e.clientY-r.top);
+      });
+      $("stageCard").addEventListener("pointerleave", function(){
+        if(!applying) dockApplicator();
+      });
+      function burstSparkles(){
+        var card = $("stageCard"), r = card.getBoundingClientRect();
+        for(var i=0;i<14;i++){
+          (function(i){
+            setTimeout(function(){
+              var sp = document.createElement("span");
+              sp.className = "sparkle";
+              sp.innerHTML = '<svg width="'+(14+Math.random()*16)+'" height="24" viewBox="0 0 24 24"><path d="M12 1l2.4 8.6L23 12l-8.6 2.4L12 23l-2.4-8.6L1 12l8.6-2.4z" fill="'+["#ffd93d","#ff6fb5","#6ee7ff"][i%3]+'"/></svg>';
+              sp.style.left = (r.width*0.22 + Math.random()*r.width*0.56)+"px";
+              sp.style.top = (r.height*0.18 + Math.random()*r.height*0.5)+"px";
+              card.appendChild(sp);
+              setTimeout(function(){ sp.remove(); }, 850);
+            }, i*45);
+          })(i);
+        }
+      }
+
+      /* ================= ações ================= */
+      function iconBtn(id, svg, label){
+        $(id).innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">'+svg+'</svg>'+label;
+      }
+      iconBtn("randomBtn",'<rect x="3" y="3" width="18" height="18" rx="5" fill="#7c3aed"/><circle cx="8.5" cy="8.5" r="2" fill="#fff"/><circle cx="15.5" cy="15.5" r="2" fill="#fff"/><circle cx="15.5" cy="8.5" r="2" fill="#ffd93d"/><circle cx="8.5" cy="15.5" r="2" fill="#ffd93d"/>',"Surpreenda-me");
+      iconBtn("clearBtn",'<path d="M5 20h14" stroke="#00c2d8" stroke-width="2.6" stroke-linecap="round"/><path d="M14 4l6 6-8 8H6l-2-2z" fill="#ffb3d9" stroke="#c2187a" stroke-width="1.6"/>',"Limpar make");
+      iconBtn("beforeBtn",'<path d="M2 12q5-7 10-7t10 7q-5 7-10 7T2 12z" fill="#fff" stroke="#7c3aed" stroke-width="2"/><circle cx="12" cy="12" r="3.4" fill="#7c3aed"/>',"Segure: sem make");
+      iconBtn("undoBtn",'<path d="M8 5L3 10l5 5" fill="none" stroke="#ff2e88" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 10h11a6 6 0 0 1 0 12h-3" fill="none" stroke="#ff2e88" stroke-width="2.8" stroke-linecap="round"/>',"Desfazer pincel");
+
+      function pick(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+      $("randomBtn").addEventListener("click", function(){
+        var from = Object.assign({}, looks[current.id].makeup);
+        var m = Object.assign({}, from);
+        CATEGORIES.forEach(function(cat){
+          var opts = cat.colors.filter(function(p){ return p[1] !== null; });
+          m[cat.id] = pick(opts)[1];
+        });
+        m.sombraInt = 0.65 + Math.random()*0.35;
+        m.blushInt = 0.55 + Math.random()*0.45;
+        looks[current.id].makeup = m;
+        peekNatural = false; previewMakeup = null;
+        renderSwatches(); renderMissions();
+        startAutoApply("all", from, m, "#ff2e88", toolById("glitter").icon, 900, 0, true, "Glitter");
+        jingle([659,880,1174,1318],0.08);
+      });
+      $("clearBtn").addEventListener("click", function(){
+        var from = Object.assign({}, looks[current.id].makeup);
+        var to = Object.assign({}, NATURAL);
+        looks[current.id].makeup = to;
+        looks[current.id].strokes = [];
+        peekNatural = false; previewMakeup = null;
+        renderSwatches(); renderMissions(); redrawBrush();
+        startAutoApply("all", from, to, "#00c2d8", toolById("borracha").icon, 800, 0, true, "Demaquilante");
+        jingle([880,587],0.1);
+      });
+      $("undoBtn").addEventListener("click", function(){
+        looks[current.id].strokes.pop();
+        redrawBrush(); jingle([587],0.05);
+      });
+      var beforeBtn = $("beforeBtn");
+      ["pointerdown"].forEach(function(ev){
+        beforeBtn.addEventListener(ev, function(e){ e.preventDefault(); peekNatural = true; dockApplicator(); renderPortrait(); });
+      });
+      ["pointerup","pointerleave","pointercancel"].forEach(function(ev){
+        beforeBtn.addEventListener(ev, function(){ if(peekNatural){ peekNatural = false; renderPortrait(); } });
+      });
+      beforeBtn.addEventListener("keydown", function(e){ if(e.key===" "||e.key==="Enter"){ peekNatural=true; renderPortrait(); } });
+      beforeBtn.addEventListener("keyup", function(){ peekNatural=false; renderPortrait(); });
+
+      /* ================= finale + confete ================= */
+      var confettiCanvas = $("confetti"), cctx = confettiCanvas.getContext("2d"), confettiAnim = null;
+      function launchConfetti(){
+        var card = $("stageCard"), r = card.getBoundingClientRect();
+        confettiCanvas.width = r.width; confettiCanvas.height = r.height;
+        var colors = ["#ff2e88","#ffd93d","#00c2d8","#8b5cf6","#2fd68f","#ffffff"];
+        var parts = [];
+        for(var i=0;i<150;i++){
+          parts.push({ x:Math.random()*r.width, y:-20-Math.random()*r.height*0.5,
+            w:6+Math.random()*7, h:8+Math.random()*9, vy:2+Math.random()*3.2,
+            vx:-1.4+Math.random()*2.8, rot:Math.random()*Math.PI, vr:-0.12+Math.random()*0.24,
+            color:colors[i%colors.length] });
+        }
+        var start = Date.now();
+        if(confettiAnim) cancelAnimationFrame(confettiAnim);
+        (function frame(){
+          cctx.clearRect(0,0,r.width,r.height);
+          parts.forEach(function(p){
+            p.x+=p.vx; p.y+=p.vy; p.rot+=p.vr;
+            cctx.save(); cctx.translate(p.x,p.y); cctx.rotate(p.rot);
+            cctx.fillStyle=p.color; cctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); cctx.restore();
+          });
+          if(Date.now()-start < 3400) confettiAnim = requestAnimationFrame(frame);
+          else cctx.clearRect(0,0,r.width,r.height);
+        })();
+      }
+
+      $("stageBtn").addEventListener("click", function(){
+        if(applying) finishApply();
+        hideApplicator();
+        var done = missionsDone();
+        var stars = done >= 4 ? 3 : (done >= 2 ? 2 : 1);
+        $("finaleStars").innerHTML = "★★★".split("").map(function(st,i){
+          return i < stars ? st : '<span class="dim">'+st+'</span>';
+        }).join("");
+        $("finaleTitle").textContent = done >= 4 ? "Look de estrela!" : (done >= 2 ? "Quase lá, diva!" : "Hora do show!");
+        $("finaleText").textContent = done >= 4
+          ? current.cheer
+          : "A " + current.name + " já pode subir no palco — mas completar as missões do look deixa tudo ainda mais brilhante.";
+        $("finale").hidden = false;
+        launchConfetti();
+        jingle(FANFARE, 0.11);
+      });
+      $("keepBtn").addEventListener("click", function(){ $("finale").hidden = true; dockApplicator(); });
+
+      $("downloadBtn").addEventListener("click", function(){
+        var W = 900, H = 1050;
+        var canvas = document.createElement("canvas"); canvas.width = W; canvas.height = H;
+        var ctx = canvas.getContext("2d");
+        var grad = ctx.createLinearGradient(0,0,0,H);
+        grad.addColorStop(0,"#2a0a4a"); grad.addColorStop(0.5,"#57106e");
+        grad.addColorStop(0.8,"#a1126b"); grad.addColorStop(1,"#ff2e88");
+        ctx.fillStyle = grad; ctx.fillRect(0,0,W,H);
+        var svgText = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 700" width="'+W+'" height="'+H+'">'
+          + portraitSVG(current, looks[current.id].makeup, "dl") + '</svg>';
+        var img = new Image();
+        img.onload = function(){
+          ctx.drawImage(img,0,0,W,H);
+          ctx.drawImage(brushCanvas,0,0,W,H);
+          ctx.font = "800 44px 'Baloo 2', sans-serif";
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#ffffff";
+          ctx.shadowColor = "rgba(90,0,50,.8)"; ctx.shadowOffsetY = 4;
+          ctx.fillText(current.name + " · " + current.role, W/2, H-34);
+          var a = document.createElement("a");
+          a.download = "make-da-" + current.id + ".png";
+          a.href = canvas.toDataURL("image/png");
+          document.body.appendChild(a); a.click(); a.remove();
+          jingle(POP);
+        };
+        img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgText);
+      });
+
+      /* ================= som liga/desliga ================= */
+      function renderSoundBtn(){
+        $("soundBtn").innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v4h4l5 5V5l-5 5z" fill="currentColor"/>'
+          + (soundOn
+              ? '<path d="M16 9q2.5 3 0 6M18.5 6.5q4 5.5 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>'
+              : '<path d="M16 9l6 6M22 9l-6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>')
+          + '</svg>' + (soundOn ? "Som ligado" : "Som desligado");
+        $("soundBtn").setAttribute("aria-pressed", soundOn ? "true" : "false");
+      }
+      $("soundBtn").addEventListener("click", function(){
+        soundOn = !soundOn; renderSoundBtn();
+        if(soundOn) jingle(POP);
+      });
+
+      /* ================= abertura (estilo flash) ================= */
+      var marquee = $("marquee");
+      for(var i=0;i<14;i++){ var b=document.createElement("span"); b.className="bulb"; marquee.appendChild(b); }
+
+      /* ================= início ================= */
+      renderPortrait(); renderTabs(); renderSwatches(); renderMissions(); renderSoundBtn(); updateApplyHint(); dockApplicator();
+      requestAnimationFrame(sizeBrushCanvas);
+    </script>
+  </body>
+</html>

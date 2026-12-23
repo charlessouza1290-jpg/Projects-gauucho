@@ -1,0 +1,1146 @@
+00:01.696  blend            | Read blend: "/home/hatch/workspace/goals/jogo-de-mundo-aberto-em-gravata/hidden_files/vida-gaucha-unity-spike/blender/base-usuario/BASEmodel.blend"
+INSPECT_JSON_BEGIN
+{
+ "blender_version": "5.2.6 LTS",
+ "filepath": "/home/hatch/workspace/goals/jogo-de-mundo-aberto-em-gravata/hidden_files/vida-gaucha-unity-spike/blender/base-usuario/BASEmodel.blend",
+ "unit_system": "METRIC",
+ "unit_scale_length": 1.0,
+ "render_engine_in_file": "BLENDER_EEVEE",
+ "objects": [
+  {
+   "name": "Armature",
+   "type": "ARMATURE",
+   "location": [
+    -0.0006,
+    -0.0891,
+    2.3508
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation_euler_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dimensions": [
+    3.5994,
+    0.8561,
+    4.7905
+   ],
+   "parent": null,
+   "modifiers": [],
+   "materials": [],
+   "vertex_groups": [],
+   "world_bbox": {
+    "x": [
+     -1.8,
+     1.799
+    ],
+    "y": [
+     -0.354,
+     0.502
+    ],
+    "z": [
+     0.036,
+     4.826
+    ]
+   },
+   "bones": [
+    {
+     "name": "wiest",
+     "parent": null,
+     "head_world": [
+      -0.001,
+      0.03,
+      2.319
+     ],
+     "tail_world": [
+      -0.0,
+      -0.024,
+      2.789
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "hip",
+     "parent": "wiest",
+     "head_world": [
+      -0.0,
+      -0.024,
+      2.789
+     ],
+     "tail_world": [
+      0.002,
+      0.003,
+      3.092
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "chest",
+     "parent": "hip",
+     "head_world": [
+      0.002,
+      0.003,
+      3.092
+     ],
+     "tail_world": [
+      -0.005,
+      0.126,
+      3.75
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "neck",
+     "parent": "chest",
+     "head_world": [
+      -0.005,
+      0.126,
+      3.961
+     ],
+     "tail_world": [
+      -0.005,
+      0.056,
+      4.196
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "head",
+     "parent": "neck",
+     "head_world": [
+      -0.005,
+      0.056,
+      4.196
+     ],
+     "tail_world": [
+      -0.005,
+      -0.089,
+      4.826
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "KTF.L",
+     "parent": "chest",
+     "head_world": [
+      0.267,
+      0.085,
+      3.813
+     ],
+     "tail_world": [
+      0.522,
+      0.085,
+      3.865
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "upperarm.L",
+     "parent": "KTF.L",
+     "head_world": [
+      0.522,
+      0.085,
+      3.865
+     ],
+     "tail_world": [
+      1.117,
+      0.085,
+      3.139
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "lowerarm.L",
+     "parent": "upperarm.L",
+     "head_world": [
+      1.117,
+      0.085,
+      3.139
+     ],
+     "tail_world": [
+      1.462,
+      0.085,
+      2.805
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "hand.L",
+     "parent": "lowerarm.L",
+     "head_world": [
+      1.462,
+      0.085,
+      2.805
+     ],
+     "tail_world": [
+      1.562,
+      0.083,
+      2.763
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "upfinger.L",
+     "parent": "hand.L",
+     "head_world": [
+      1.661,
+      0.158,
+      2.735
+     ],
+     "tail_world": [
+      1.731,
+      0.179,
+      2.684
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "midfinger.L",
+     "parent": "upfinger.L",
+     "head_world": [
+      1.731,
+      0.179,
+      2.684
+     ],
+     "tail_world": [
+      1.758,
+      0.189,
+      2.653
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "lowerfinger.L",
+     "parent": "midfinger.L",
+     "head_world": [
+      1.758,
+      0.189,
+      2.653
+     ],
+     "tail_world": [
+      1.775,
+      0.191,
+      2.63
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "upfinger2.L",
+     "parent": "hand.L",
+     "head_world": [
+      1.654,
+      0.129,
+      2.743
+     ],
+     "tail_world": [
+      1.715,
+      0.128,
+      2.69
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "midfinger2.L",
+     "parent": "upfinger2.L",
+     "head_world": [
+      1.715,
+      0.128,
+      2.69
+     ],
+     "tail_world": [
+      1.759,
+      0.129,
+      2.653
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "lowerfinger2.L",
+     "parent": "midfinger2.L",
+     "head_world": [
+      1.759,
+      0.129,
+      2.653
+     ],
+     "tail_world": [
+      1.798,
+      0.127,
+      2.614
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "upfinger3.L",
+     "parent": "hand.L",
+     "head_world": [
+      1.654,
+      0.077,
+      2.742
+     ],
+     "tail_world": [
+      1.715,
+      0.071,
+      2.689
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "midfinger3.L",
+     "parent": "upfinger3.L",
+     "head_world": [
+      1.715,
+      0.071,
+      2.689
+     ],
+     "tail_world": [
+      1.758,
+      0.069,
+      2.651
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "lowerfinger3.L",
+     "parent": "midfinger3.L",
+     "head_world": [
+      1.758,
+      0.069,
+      2.651
+     ],
+     "tail_world": [
+      1.799,
+      0.063,
+      2.602
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "upfinger4.L",
+     "parent": "hand.L",
+     "head_world": [
+      1.645,
+      0.022,
+      2.742
+     ],
+     "tail_world": [
+      1.703,
+      0.005,
+      2.69
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "midfinger4.L",
+     "parent": "upfinger4.L",
+     "head_world": [
+      1.703,
+      0.005,
+      2.69
+     ],
+     "tail_world": [
+      1.743,
+      -0.006,
+      2.654
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "lowerfinger4.L",
+     "parent": "midfinger4.L",
+     "head_world": [
+      1.743,
+      -0.006,
+      2.654
+     ],
+     "tail_world": [
+      1.784,
+      -0.019,
+      2.604
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "tooseup.L",
+     "parent": "hand.L",
+     "head_world": [
+      1.545,
+      0.02,
+      2.753
+     ],
+     "tail_world": [
+      1.583,
+      -0.045,
+      2.68
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "toosemid.L",
+     "parent": "tooseup.L",
+     "head_world": [
+      1.583,
+      -0.045,
+      2.68
+     ],
+     "tail_world": [
+      1.654,
+      -0.079,
+      2.623
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "lowertoose.L",
+     "parent": "toosemid.L",
+     "head_world": [
+      1.654,
+      -0.079,
+      2.623
+     ],
+     "tail_world": [
+      1.688,
+      -0.075,
+      2.582
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "KTF.R",
+     "parent": "chest",
+     "head_world": [
+      -0.268,
+      0.085,
+      3.813
+     ],
+     "tail_world": [
+      -0.524,
+      0.085,
+      3.865
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "upperarm.R",
+     "parent": "KTF.R",
+     "head_world": [
+      -0.524,
+      0.085,
+      3.865
+     ],
+     "tail_world": [
+      -1.118,
+      0.085,
+      3.139
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "lowerarm.R",
+     "parent": "upperarm.R",
+     "head_world": [
+      -1.118,
+      0.085,
+      3.139
+     ],
+     "tail_world": [
+      -1.463,
+      0.085,
+      2.805
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "hand.R",
+     "parent": "lowerarm.R",
+     "head_world": [
+      -1.463,
+      0.085,
+      2.805
+     ],
+     "tail_world": [
+      -1.563,
+      0.083,
+      2.763
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "upfinger.R",
+     "parent": "hand.R",
+     "head_world": [
+      -1.662,
+      0.158,
+      2.735
+     ],
+     "tail_world": [
+      -1.732,
+      0.179,
+      2.684
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "midfinger.R",
+     "parent": "upfinger.R",
+     "head_world": [
+      -1.732,
+      0.179,
+      2.684
+     ],
+     "tail_world": [
+      -1.759,
+      0.189,
+      2.653
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "lowerfinger.R",
+     "parent": "midfinger.R",
+     "head_world": [
+      -1.759,
+      0.189,
+      2.653
+     ],
+     "tail_world": [
+      -1.777,
+      0.191,
+      2.63
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "upfinger2.R",
+     "parent": "hand.R",
+     "head_world": [
+      -1.655,
+      0.129,
+      2.743
+     ],
+     "tail_world": [
+      -1.716,
+      0.128,
+      2.69
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "midfinger2.R",
+     "parent": "upfinger2.R",
+     "head_world": [
+      -1.716,
+      0.128,
+      2.69
+     ],
+     "tail_world": [
+      -1.76,
+      0.129,
+      2.653
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "lowerfinger2.R",
+     "parent": "midfinger2.R",
+     "head_world": [
+      -1.76,
+      0.129,
+      2.653
+     ],
+     "tail_world": [
+      -1.799,
+      0.127,
+      2.614
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "upfinger3.R",
+     "parent": "hand.R",
+     "head_world": [
+      -1.655,
+      0.077,
+      2.742
+     ],
+     "tail_world": [
+      -1.716,
+      0.071,
+      2.689
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "midfinger3.R",
+     "parent": "upfinger3.R",
+     "head_world": [
+      -1.716,
+      0.071,
+      2.689
+     ],
+     "tail_world": [
+      -1.759,
+      0.069,
+      2.651
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "lowerfinger3.R",
+     "parent": "midfinger3.R",
+     "head_world": [
+      -1.759,
+      0.069,
+      2.651
+     ],
+     "tail_world": [
+      -1.8,
+      0.063,
+      2.602
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "upfinger4.R",
+     "parent": "hand.R",
+     "head_world": [
+      -1.646,
+      0.022,
+      2.742
+     ],
+     "tail_world": [
+      -1.705,
+      0.005,
+      2.69
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "midfinger4.R",
+     "parent": "upfinger4.R",
+     "head_world": [
+      -1.705,
+      0.005,
+      2.69
+     ],
+     "tail_world": [
+      -1.745,
+      -0.006,
+      2.654
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "lowerfinger4.R",
+     "parent": "midfinger4.R",
+     "head_world": [
+      -1.745,
+      -0.006,
+      2.654
+     ],
+     "tail_world": [
+      -1.785,
+      -0.019,
+      2.604
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "tooseup.R",
+     "parent": "hand.R",
+     "head_world": [
+      -1.546,
+      0.02,
+      2.753
+     ],
+     "tail_world": [
+      -1.584,
+      -0.045,
+      2.68
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "toosemid.R",
+     "parent": "tooseup.R",
+     "head_world": [
+      -1.584,
+      -0.045,
+      2.68
+     ],
+     "tail_world": [
+      -1.655,
+      -0.079,
+      2.623
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "lowertoose.R",
+     "parent": "toosemid.R",
+     "head_world": [
+      -1.655,
+      -0.079,
+      2.623
+     ],
+     "tail_world": [
+      -1.69,
+      -0.075,
+      2.582
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "upperleg.L",
+     "parent": "wiest",
+     "head_world": [
+      0.227,
+      -0.011,
+      2.335
+     ],
+     "tail_world": [
+      0.286,
+      -0.064,
+      1.423
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "lowerleg.L",
+     "parent": "upperleg.L",
+     "head_world": [
+      0.286,
+      -0.064,
+      1.423
+     ],
+     "tail_world": [
+      0.357,
+      0.118,
+      0.221
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "foot.L",
+     "parent": "lowerleg.L",
+     "head_world": [
+      0.357,
+      0.118,
+      0.221
+     ],
+     "tail_world": [
+      0.357,
+      -0.168,
+      0.068
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "toose.L",
+     "parent": "foot.L",
+     "head_world": [
+      0.357,
+      -0.168,
+      0.068
+     ],
+     "tail_world": [
+      0.357,
+      -0.354,
+      0.036
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "upperleg.R",
+     "parent": "wiest",
+     "head_world": [
+      -0.229,
+      -0.011,
+      2.335
+     ],
+     "tail_world": [
+      -0.287,
+      -0.064,
+      1.423
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "lowerleg.R",
+     "parent": "upperleg.R",
+     "head_world": [
+      -0.287,
+      -0.064,
+      1.423
+     ],
+     "tail_world": [
+      -0.358,
+      0.118,
+      0.221
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "foot.R",
+     "parent": "lowerleg.R",
+     "head_world": [
+      -0.358,
+      0.118,
+      0.221
+     ],
+     "tail_world": [
+      -0.358,
+      -0.168,
+      0.068
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "toose.R",
+     "parent": "foot.R",
+     "head_world": [
+      -0.358,
+      -0.168,
+      0.068
+     ],
+     "tail_world": [
+      -0.358,
+      -0.354,
+      0.036
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "hellikk.L",
+     "parent": null,
+     "head_world": [
+      0.357,
+      0.118,
+      0.221
+     ],
+     "tail_world": [
+      0.357,
+      0.502,
+      0.201
+     ],
+     "use_deform": true
+    },
+    {
+     "name": "hellikk.R",
+     "parent": null,
+     "head_world": [
+      -0.358,
+      0.118,
+      0.221
+     ],
+     "tail_world": [
+      -0.358,
+      0.502,
+      0.201
+     ],
+     "use_deform": true
+    }
+   ],
+   "bone_count": 53,
+   "pose_bones_with_constraints": {
+    "midfinger.L": [
+     "COPY_ROTATION"
+    ],
+    "lowerfinger.L": [
+     "COPY_ROTATION"
+    ],
+    "midfinger2.L": [
+     "COPY_ROTATION"
+    ],
+    "lowerfinger2.L": [
+     "COPY_ROTATION"
+    ],
+    "midfinger3.L": [
+     "COPY_ROTATION"
+    ],
+    "lowerfinger3.L": [
+     "COPY_ROTATION"
+    ],
+    "midfinger4.L": [
+     "COPY_ROTATION"
+    ],
+    "lowerfinger4.L": [
+     "COPY_ROTATION"
+    ],
+    "toosemid.L": [
+     "COPY_ROTATION"
+    ],
+    "lowertoose.L": [
+     "COPY_ROTATION"
+    ],
+    "midfinger.R": [
+     "COPY_ROTATION"
+    ],
+    "lowerfinger.R": [
+     "COPY_ROTATION"
+    ],
+    "midfinger2.R": [
+     "COPY_ROTATION"
+    ],
+    "lowerfinger2.R": [
+     "COPY_ROTATION"
+    ],
+    "midfinger3.R": [
+     "COPY_ROTATION"
+    ],
+    "lowerfinger3.R": [
+     "COPY_ROTATION"
+    ],
+    "midfinger4.R": [
+     "COPY_ROTATION"
+    ],
+    "lowerfinger4.R": [
+     "COPY_ROTATION"
+    ],
+    "toosemid.R": [
+     "COPY_ROTATION"
+    ],
+    "lowertoose.R": [
+     "COPY_ROTATION"
+    ],
+    "lowerleg.L": [
+     "IK"
+    ],
+    "lowerleg.R": [
+     "IK"
+    ]
+   }
+  },
+  {
+   "name": "Camera",
+   "type": "CAMERA",
+   "location": [
+    7.3589,
+    -6.9258,
+    4.9583
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation_euler_deg": [
+    63.56,
+    0.0,
+    46.69
+   ],
+   "dimensions": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": null,
+   "modifiers": [],
+   "materials": [],
+   "vertex_groups": []
+  },
+  {
+   "name": "Cube",
+   "type": "MESH",
+   "location": [
+    -0.0,
+    0.0188,
+    -0.1273
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation_euler_deg": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dimensions": [
+    3.6271,
+    0.6923,
+    4.8298
+   ],
+   "parent": "Armature",
+   "modifiers": [
+    {
+     "name": "Mirror",
+     "type": "MIRROR"
+    },
+    {
+     "name": "Armature",
+     "type": "ARMATURE"
+    },
+    {
+     "name": "Armature.001",
+     "type": "ARMATURE"
+    },
+    {
+     "name": "Armature.002",
+     "type": "ARMATURE"
+    },
+    {
+     "name": "Armature.003",
+     "type": "ARMATURE"
+    }
+   ],
+   "materials": [],
+   "vertex_groups": [
+    "Bone",
+    "Bone.001",
+    "Bone.002",
+    "Bone.003",
+    "Bone.004",
+    "Bone.005",
+    "Bone.006",
+    "Bone.007",
+    "wiest",
+    "hip",
+    "chest",
+    "neck",
+    "head",
+    "KTF.L",
+    "upperarm.L",
+    "lowerarm.L",
+    "hand.L",
+    "upfinger.L",
+    "midfinger.L",
+    "lowerfinger.L",
+    "upfinger2.L",
+    "midfinger2.L",
+    "lowerfinger2.L",
+    "upfinger3.L",
+    "midfinger3.L",
+    "lowerfinger3.L",
+    "upfinger4.L",
+    "midfinger4.L",
+    "lowerfinger4.L",
+    "tooseup.L",
+    "toosemid.L",
+    "lowertoose.L",
+    "KTF.R",
+    "upperarm.R",
+    "lowerarm.R",
+    "hand.R",
+    "upfinger.R",
+    "midfinger.R",
+    "lowerfinger.R",
+    "upfinger2.R",
+    "midfinger2.R",
+    "lowerfinger2.R",
+    "upfinger3.R",
+    "midfinger3.R",
+    "lowerfinger3.R",
+    "upfinger4.R",
+    "midfinger4.R",
+    "lowerfinger4.R",
+    "tooseup.R",
+    "toosemid.R",
+    "lowertoose.R",
+    "upperleg.L",
+    "lowerleg.L",
+    "foot.L",
+    "toose.L",
+    "upperleg.R",
+    "lowerleg.R",
+    "foot.R",
+    "toose.R",
+    "hellikk.L",
+    "hellikk.R"
+   ],
+   "world_bbox": {
+    "x": [
+     -1.814,
+     1.814
+    ],
+    "y": [
+     -0.348,
+     0.344
+    ],
+    "z": [
+     -0.005,
+     4.825
+    ]
+   },
+   "mesh": {
+    "verts": 1217,
+    "edges": 2500,
+    "polys": 1278,
+    "tris": 2388,
+    "uv_layers": [
+     "UVMap"
+    ],
+    "color_attributes": [],
+    "shape_keys": [],
+    "materials_in_data": []
+   },
+   "mesh_evaluated": {
+    "verts": 2399,
+    "polys": 2556,
+    "tris": 4776
+   },
+   "vert_world": {
+    "x": [
+     -0.015,
+     1.814
+    ],
+    "y": [
+     -0.348,
+     0.344
+    ],
+    "z": [
+     -0.005,
+     4.825
+    ]
+   }
+  },
+  {
+   "name": "Light",
+   "type": "LIGHT",
+   "location": [
+    1.5703,
+    -5.8564,
+    5.9756
+   ],
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rotation_euler_deg": [
+    37.26,
+    3.16,
+    106.94
+   ],
+   "dimensions": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "parent": null,
+   "modifiers": [],
+   "materials": [],
+   "vertex_groups": []
+  }
+ ],
+ "materials": [],
+ "images": [
+  "Render Result"
+ ],
+ "actions": [],
+ "cameras": [
+  "Camera"
+ ],
+ "lights": [
+  "Light"
+ ]
+}
+INSPECT_JSON_END
+Blender 5.2.6 LTS (hash 7ff2de0bb2c1 built 2026-12-15 01:35:40)
+
+Blender quit

@@ -1,0 +1,85 @@
+VIDA GAUCHA v3.4 SETOR 1 (2x2 km Barnabe) - creditos e licencas
+Jogo original feito com Godot Engine 4.3 (MIT, godotengine.org).
+Skills de desenvolvimento: awesome-gamedev-agent-skills (Apache 2.0) -
+router, godot-3d-essentials, godot-physics, godot-animation,
+camera-systems, game-feel, game-ai, performance-optimization,
+godot-export, save-systems, game-ui-ux, level-design, procedural-gen.
+Sistemas de mundo aberto (veiculo, policia, transito, mochila, save,
+HUD) sao conceitos estudados e REESCRITOS do zero em GDScript; nenhum
+codigo ou asset de terceiros sem licenca foi copiado.
+Animacao: procedural autoral (locomocao casada com velocidade,
+contra-fase, respiracao idle). Mixamo/ActorCore exigem conta, entao
+nao foram usados; nenhum login foi feito.
+Cidade: Gravatai/RS a partir de referencias publicas e do morador;
+comercios locais fieis, marcas famosas viram parodia.
+Icone do Charlie: arte original gerada por codigo para este jogo.
+Passos: Footsteps & Movement SFX (tier gratuito, 228 sons) de AHTu20
+no itch.io - licenca: uso em jogos pessoais/comerciais ilimitados,
+sem revender/redistribuir como pacote de sons. Base CC0 Freesound.
+Usamos 30 sons (pedra, grama, terra, madeira, cascalho).
+Referencia futura (nao usada): Wingman 0.23.2 (Blueprint Unreal
+4.27 via texto, pede IA conectada/assinatura/chave) e Real World
+Level Builder 3D (Godot 4.5+, mapas reais ate 2km) - avaliar
+licenca/preco e migracao com backup antes de qualquer troca.
+
+Malha viaria do Setor 1: dados (c) OpenStreetMap contributors,
+licenca ODbL (openstreetmap.org/copyright), baixados via Overpass
+API em 22/12/2026, escala de jogo 0.45, ancora Rua Esperanca.
+Texturas: procedurais autorais geradas por codigo (FastNoiseLite).
+APIs de modelagem avaliadas: TRELLIS.2/Hunyuan3D (Hugging Face,
+cota gratuita de GPU sem conta, mas geracao recusada/limitada sem
+login na pratica) - nenhum login feito; modelagem autoral.
+Estudos: tutoriais Godot 4/Blender low poly estilizado, cidade
+modular por pecas reutilizaveis, texturas seamless, iluminacao
+fim de tarde - tecnicas aplicadas com implementacao propria.
+Unreal do usuario: Muse nao acessa o PC dele; Godot segue como
+engine entregavel e testavel aqui. Guia leigo Unreal ja entregue.
+
+v3.2 Roteiro: historia, missoes, dialogos, barks e Cartoes de
+Memoria 11-17 do roteiro oficial Vida Gaucha (lore v2.0, ficcao
+original do projeto; fatos historicos dos cartoes conferidos em
+fontes publicas). Nenhum asset novo de terceiros nesta build.
+
+v3.3/v3.4 HUD/GPS/sistemas: bussola, GPS com rota, mapa dinamico,
+skate stance/kickflip, dia/noite, stamina e parkour vault sao
+implementacao autoral em GDScript a partir de conceitos estudados;
+nenhum asset novo de terceiros nesta build.
+
+ASSETS 3D EXTERNOS (v3.5) - todos CC0, sem login, uso comercial livre:
+- Kenney City Kit Suburban (casas, arvores, floreiras) - kenney.nl
+- Kenney Car Kit (sedan, hatch, SUV, van, taxi, pickup) - kenney.nl
+- Kenney Nature Kit (grama, flores, arbustos) - kenney.nl
+- Kenney Mini Characters (moradores animados) - kenney.nl
+Licenca CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
+Fontes consultadas a pedido do criador: Free3D, Sketchfab, CGTrader,
+TurboSquid e Pixabay (referencia/catalogo; download so de fonte CC0
+sem login e com licenca clara, pra nao travar o jogo em conta paga).
+- Kenney Cube Pets (cachorros e gatos animados) - kenney.nl, CC0
+
+v3.9 ANIMACOES/MECANICAS: portas com dobradica, companheira no carro,
+embarque no Sogil, pose sentado com maos no volante e som de porta
+sintetizado sao implementacao autoral. Estudos consultados (tecnica,
+codigo proprio): marcadores de assento/porta e mao com alvo em
+veiculo (tutoriais Godot/enter-vehicle), fase do passo casada com a
+passada pra nao deslizar (playermotion.games, guias de animacao
+procedural), blend de locomocao e cabeca com olhar. Nenhum asset
+novo baixado: Free3D nao foi necessario nesta rodada e nenhum login
+foi usado. Carro dirigivel autoral com interior (o GLB Kenney segue
+no transito/cidade, CC0).
+
+v4.0 REPARO VISUAL/FONTES/HUD: fonte Noto Sans Regular/Bold (Google,
+SIL Open Font License 1.1 - https://openfontlicense.org), embutida em
+fonts/. Texturas procedurais, pintura, tint e luz sao implementacao
+autoral a partir dos estudos de visual maduro (paleta dessaturada,
+ACES, contato falso, kit casa brasileira). Nenhum asset novo baixado,
+nenhum login usado.
+
+v4.2 Esqueleto humano real: personagens base masculina/feminina,
+cabelos, barba, sobrancelhas e clips de animacao (idle/walk/jog/
+sprint/crouch/sit/driving/talk/climb) de Quaternius -
+Universal Base Characters (Standard) e Universal Animation
+Library 1 e 2 (Standard), licenca CC0 1.0 (dominio publico),
+baixados do itch.io oficial sem login em 23/12/2026.
+Roupa, maquiagem/cavanhaque, tatuagens, acessorios, randomizacao
+de NPC e carros brasileiros parodia sao arte/codigo original
+deste jogo sobre a base CC0. Nenhuma marca/logo real copiada.

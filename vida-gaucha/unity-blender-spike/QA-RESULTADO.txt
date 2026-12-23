@@ -1,0 +1,55 @@
+OK    existe Assets/Scenes/Setor1.unity
+OK    existe Assets/Scripts/Bootstrap.cs
+OK    existe Assets/Scripts/Prim.cs
+OK    existe Assets/Scripts/WorldBuilder.cs
+OK    existe Assets/Scripts/CharacterRig.cs
+OK    existe Assets/Scripts/ProceduralAnimator.cs
+OK    existe Assets/Scripts/PlayerController.cs
+OK    existe Assets/Scripts/CameraRig.cs
+OK    existe Assets/Editor/BuildSpike.cs
+OK    existe Packages/manifest.json
+OK    existe ProjectSettings/ProjectVersion.txt
+OK    existe ProjectSettings/EditorBuildSettings.asset
+OK    ProjectVersion LTS Unity 6 — m_EditorVersion: 6000.0.46f1
+OK    meta com guid Scripts.meta
+OK    guid único Scripts.meta
+OK    meta com guid Editor.meta
+OK    guid único Editor.meta
+OK    meta com guid Scenes.meta
+OK    guid único Scenes.meta
+OK    meta com guid Prim.cs.meta
+OK    guid único Prim.cs.meta
+OK    meta com guid WorldBuilder.cs.meta
+OK    guid único WorldBuilder.cs.meta
+OK    meta com guid CharacterRig.cs.meta
+OK    guid único CharacterRig.cs.meta
+OK    meta com guid ProceduralAnimator.cs.meta
+OK    guid único ProceduralAnimator.cs.meta
+OK    meta com guid PlayerController.cs.meta
+OK    guid único PlayerController.cs.meta
+OK    meta com guid CameraRig.cs.meta
+OK    guid único CameraRig.cs.meta
+OK    meta com guid Bootstrap.cs.meta
+OK    guid único Bootstrap.cs.meta
+OK    meta com guid BuildSpike.cs.meta
+OK    guid único BuildSpike.cs.meta
+OK    meta com guid Setor1.unity.meta
+OK    guid único Setor1.unity.meta
+OK    cena referencia Bootstrap pelo GUID — bc82bd57c5f04be7896d93ecf6cf12d2
+OK    cena tem Main Camera
+OK    sem uso de GTAVClone
+OK    sem uso de BahCity
+OK    sem uso de bahcity
+OK    sem uso de Resources.Load
+OK    sem uso de AssetBundle
+OK    manifest sem pacotes externos (Built-in RP + Input clássico)
+OK    Charles proporção ~7,4 cabeças — 1.78 m, 7.4 cabeças
+OK    Rafaela proporção ~7,4 cabeças — 1.66 m, 7.4 cabeças
+OK    alturas Charles/Rafaela no código
+OK    deslize de pé andar 2,4 m/s — médio no meio do apoio 0.13 m/s, pior 0.20 m/s (perna rígida, sem tornozelo)
+OK    deslize de pé correr 5,6 m/s — médio no meio do apoio 0.60 m/s, pior 0.88 m/s (perna rígida, sem tornozelo)
+INFO casas Esperança=15 sul Dorival~6 renderers estimados antes do batch ~908
+INFO StaticBatchingUtility.Combine funde por material: draw calls esperados na casa das dezenas (confirmar no Profiler)
+OK    renderers estimados sob controle p/ RX 550 (antes do static batching, que funde por material) — 908
+
+RESUMO: 51 ok, 0 falhas

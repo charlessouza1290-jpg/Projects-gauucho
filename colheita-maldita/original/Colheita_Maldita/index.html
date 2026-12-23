@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Colheita Maldita — Protótipo</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#151a17;color:#e9e5d6;font:14px system-ui;display:flex;justify-content:center}
+#wrap{width:min(100vw,1100px);padding:12px}header{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+h1{font-size:20px;margin:0;color:#d7c18a}small{color:#a8b09d}canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#27372a;border:3px solid #5c634c;image-rendering:pixelated}
+#hud{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px} .panel{background:#242b25;border:1px solid #4a5948;border-radius:6px;padding:7px 10px}
+#help{margin-top:8px;color:#c1c7b8;line-height:1.5}kbd{background:#3c463b;padding:1px 5px;border-radius:3px;border:1px solid #68705d}
+</style></head><body><div id="wrap">
+<header><div><h1>COLHEITA MALDITA</h1><small>Protótipo jogável · Vale de Santa Bruma</small></div><div class="panel" id="status">Dia 1 · 08:00</div></header>
+<canvas id="game" width="960" height="540" aria-label="Jogo Colheita Maldita"></canvas>
+<div id="hud">
+ <div class="panel" id="stats">❤️ 100 · ⚡ 100 · 🍞 80 · 💧 80</div>
+ <div class="panel" id="bag">🎒 Madeira 0 · Sementes 3 · Cenouras 0</div>
+ <div class="panel" id="msg">Explore a fazenda. A vila fica a leste.</div>
+</div>
+<div id="help"><b>Controles:</b> <kbd>WASD</kbd>/<kbd>Setas</kbd> mover · <kbd>E</kbd> interagir/plantar/colher · <kbd>Espaço</kbd> atacar · <kbd>Shift</kbd> correr · <kbd>F</kbd> usar semente no canteiro · <kbd>R</kbd> reiniciar.<br>Objetivo do teste: sobreviva, recolha madeira, plante no canteiro e afaste o infectado. O protótipo usa formas pixeladas provisórias; o atlas conceitual está em <code>assets/concept</code>.</div>
+</div>
+<script>
+(()=>{
+const c=document.getElementById('game'),ctx=c.getContext('2d');ctx.imageSmoothingEnabled=false;
+const TS=24,W=100,H=70;let keys={},last=0,day=1,minutes=480,wood=0,seeds=3,carrots=0,message="Explore a fazenda. A vila fica a leste.",attackCd=0;
+let player={x:13*TS,y:18*TS,hp:100,energy:100,hunger:80,thirst:80,dir:0};
+let zombie={x:29*TS,y:18*TS,hp:3,alive:true,stun:0};
+let camera={x:0,y:0};let crops=[{x:17,y:18,state:0,grow:0},{x:18,y:18,state:0,grow:0},{x:19,y:18,state:0,grow:0}];
+let trees=[{x:8,y:12},{x:10,y:11},{x:24,y:12},{x:27,y:14},{x:34,y:22},{x:38,y:13},{x:45,y:17},{x:50,y:30},{x:15,y:31},{x:22,y:34},{x:40,y:40},{x:57,y:24}];
+let rocks=[{x:6,y:22},{x:33,y:11},{x:43,y:27},{x:54,y:37}];
+const solid=(tx,ty)=>tx<0||ty<0||tx>=W||ty>=H||isWater(tx,ty)||trees.some(t=>t.x===tx&&t.y===ty)||rocks.some(t=>t.x===tx&&t.y===ty);
+function isWater(x,y){return (x>62&&x<78&&y>5&&y<19)||(x>68&&x<83&&y>18&&y<24)}
+function tile(x,y){if(isWater(x,y))return '#315c68';if((x>35&&x<55&&y>4&&y<12)||(x>70&&y>32))return '#4c493b';if(x>30&&x<53&&y>15&&y<28)return '#777064';if(x>5&&x<24&&y>15&&y<25)return '#806345';return ((x+y)%3===0)?'#526b43':'#587348'}
+function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(Math.round(x),Math.round(y),w,h)}
+function drawWorld(){
+ for(let y=Math.floor(camera.y/TS);y<Math.ceil((camera.y+c.height)/TS)+1;y++)for(let x=Math.floor(camera.x/TS);x<Math.ceil((camera.x+c.width)/TS)+1;x++){let sx=x*TS-camera.x,sy=y*TS-camera.y;rect(sx,sy,TS,TS,tile(x,y));if(!isWater(x,y)&&((x*7+y*13)%11===0)){rect(sx+5,sy+5,2,2,'#84945a');rect(sx+13,sy+15,2,2,'#394f35')}if(isWater(x,y)&&((x+y)%4===0))rect(sx+5,sy+9,9,2,'#6e9b9b')}
+ // dirt paths
+ for(let y=0;y< H;y++)for(let x=0;x<W;x++)if((x>=12&&x<=15&&y>=0&&y<70)||(y>=20&&y<=22&&x>=12&&x<=40))rect(x*TS-camera.x,y*TS-camera.y,TS,TS,'#8a704d');
+ // farmhouse and barn
+ building(7,15,5,4,'#a65f42','#d8a36b');building(20,16,4,4,'#79523b','#b67a4d');building(38,16,5,4,'#77766b','#b3a58a');
+ // well
+ rect(13*TS-camera.x,25*TS-camera.y,TS,TS,'#8c9990');rect(13*TS-camera.x+5,25*TS-camera.y+5,14,14,'#334b50');
+ for(let t of trees){let x=t.x*TS-camera.x,y=t.y*TS-camera.y;rect(x+8,y+12,8,12,'#66462e');rect(x+2,y+1,20,17,'#284a32');rect(x+5,y-2,14,12,'#477345');rect(x+9,y+2,4,4,'#739052')}
+ for(let r of rocks){let x=r.x*TS-camera.x,y=r.y*TS-camera.y;rect(x+4,y+8,15,11,'#777d76');rect(x+8,y+5,8,5,'#a3a49a')}
+ for(let p of crops){let x=p.x*TS-camera.x,y=p.y*TS-camera.y;rect(x,y,TS,TS,'#765437');rect(x+3,y+3,18,18,'#926a43');if(p.state===1){rect(x+10,y+8,4,9,'#467c3c');rect(x+6,y+7,5,4,'#609b45')}if(p.state===2){rect(x+9,y+5,7,13,'#4d873c');rect(x+5,y+10,5,6,'#df9b43');rect(x+15,y+10,5,6,'#df9b43')}}
+}
+function building(x,y,w,h,roof,wall){let sx=x*TS-camera.x,sy=y*TS-camera.y;rect(sx,sy,w*TS,h*TS,wall);rect(sx-3,sy-7,w*TS+6,12,roof);rect(sx+w*TS/2-7,sy+h*TS-18,14,18,'#49372c');rect(sx+10,sy+22,12,10,'#9ac1bd');rect(sx+w*TS-22,sy+22,12,10,'#9ac1bd')}
+function actor(x,y,color,skin){let sx=x-camera.x,sy=y-camera.y;rect(sx-7,sy-4,14,5,'#293329');rect(sx-5,sy-12,10,12,color);rect(sx-4,sy-20,8,8,skin);rect(sx-5,sy-1,4,7,'#343b38');rect(sx+1,sy-1,4,7,'#343b38')}
+function render(){ctx.clearRect(0,0,c.width,c.height);drawWorld();if(zombie.alive)actor(zombie.x,zombie.y,'#6e7560','#b4b98b');actor(player.x,player.y,'#a34d3f','#d5a47c');
+ // darkness overlay at night
+ let hour=Math.floor(minutes/60)%24;if(hour>=19||hour<6){ctx.fillStyle='rgba(9,13,25,.48)';ctx.fillRect(0,0,c.width,c.height);let gx=player.x-camera.x,gy=player.y-camera.y;let g=ctx.createRadialGradient(gx,gy,35,gx,gy,175);g.addColorStop(0,'rgba(255,221,150,.16)');g.addColorStop(1,'rgba(5,8,15,.5)');ctx.fillStyle=g;ctx.fillRect(0,0,c.width,c.height)}
+ // objective marker
+ rect(16*TS-camera.x,16*TS-camera.y,TS,3,'#e5d18c');
+}
+function say(s){message=s;document.getElementById('msg').textContent=s}
+function updateHud(){let h=Math.floor(minutes/60)%24,m=minutes%60;document.getElementById('status').textContent=`Dia ${day} · ${String(h).padStart(2,'0')}:${String(m).padStart(2,'0')}`;document.getElementById('stats').textContent=`❤️ ${Math.max(0,player.hp)} · ⚡ ${Math.floor(player.energy)} · 🍞 ${Math.floor(player.hunger)} · 💧 ${Math.floor(player.thirst)}`;document.getElementById('bag').textContent=`🎒 Madeira ${wood} · Sementes ${seeds} · Cenouras ${carrots}`;}
+function move(dx,dy){let nx=player.x+dx,ny=player.y+dy;let tx=Math.floor(nx/TS),ty=Math.floor(ny/TS);if(!solid(tx,ty)){player.x=nx;player.y=ny}}
+function interact(){let tx=Math.round(player.x/TS),ty=Math.round(player.y/TS);let crop=crops.find(p=>Math.abs(p.x-tx)<=1&&Math.abs(p.y-ty)<=1);if(crop){if(crop.state===2){crop.state=0;crop.grow=0;carrots+=2;say('Você colheu 2 cenouras.');}else if(crop.state===0&&seeds>0){seeds--;crop.state=1;crop.grow=0;say('Semente plantada. Regue e espere o próximo dia.');}else say('A planta ainda está crescendo.');return}
+let tree=trees.find(t=>Math.abs(t.x-tx)<=1&&Math.abs(t.y-ty)<=1);if(tree){trees.splice(trees.indexOf(tree),1);wood+=3;say('Você recolheu 3 madeiras.');return}
+if(Math.abs(tx-13)<=2&&Math.abs(ty-25)<=2){player.thirst=Math.min(100,player.thirst+25);say('Você bebeu água do poço.');return}
+say('Nada para interagir aqui. Aproxime-se da horta, de uma árvore ou do poço.')}
+function attack(){if(attackCd>0)return;attackCd=.35;if(zombie.alive&&Math.hypot(zombie.x-player.x,zombie.y-player.y)<48){zombie.hp--;zombie.stun=.5;say('Você acertou o infectado!');if(zombie.hp<=0){zombie.alive=false;say('Infectado derrotado. A área parece segura... por enquanto.')}}else say('Seu golpe não alcançou nada.')}
+function step(dt){minutes+=dt*1.2;if(minutes>=1440){minutes-=1440;day++;crops.forEach(p=>{if(p.state===1){p.grow++;if(p.grow>=1)p.state=2}});player.hunger=Math.max(0,player.hunger-5);player.thirst=Math.max(0,player.thirst-7);say('Um novo dia começou. As plantações cresceram.')}
+let dx=(keys['d']||keys['arrowright']?1:0)-(keys['a']||keys['arrowleft']?1:0),dy=(keys['s']||keys['arrowdown']?1:0)-(keys['w']||keys['arrowup']?1:0);if(dx||dy){let len=Math.hypot(dx,dy),speed=(keys['shift']?125:85)*dt;move(dx/len*speed,0);move(0,dy/len*speed);player.energy=Math.max(0,player.energy-dt*(keys['shift']?5:1))}
+if(zombie.alive){let d=Math.hypot(player.x-zombie.x,player.y-zombie.y);if(d<190&&d>18){let sp=34*dt;zombie.x+=(player.x-zombie.x)/d*sp;zombie.y+=(player.y-zombie.y)/d*sp}if(d<20){player.hp=Math.max(0,player.hp-dt*9);if(player.hp<=0)say('Você caiu. Pressione R para recomeçar.')}}attackCd=Math.max(0,attackCd-dt);
+player.hunger=Math.max(0,player.hunger-dt*.12);player.thirst=Math.max(0,player.thirst-dt*.16);
+camera.x=Math.max(0,Math.min(W*TS-c.width,player.x-c.width/2));camera.y=Math.max(0,Math.min(H*TS-c.height,player.y-c.height/2));updateHud();}
+function loop(t){let dt=Math.min(.04,(t-last)/1000||0);last=t;step(dt);render();requestAnimationFrame(loop)}
+function reset(){player={x:13*TS,y:18*TS,hp:100,energy:100,hunger:80,thirst:80};zombie={x:29*TS,y:18*TS,hp:3,alive:true,stun:0};wood=0;seeds=3;carrots=0;day=1;minutes=480;crops=[{x:17,y:18,state:0,grow:0},{x:18,y:18,state:0,grow:0},{x:19,y:18,state:0,grow:0}];say('Novo dia, nova chance.')}
+addEventListener('keydown',e=>{let k=e.key.toLowerCase();keys[k]=true;if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault();if(k==='e')interact();if(k===' ')attack();if(k==='f'){if(seeds>0){let p=crops.find(p=>p.state===0);if(p){seeds--;p.state=1;say('Semente plantada.');}else say('Não há canteiro vazio.')}else say('Sem sementes.')}if(k==='r')reset()});
+addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);
+updateHud();requestAnimationFrame(loop);
+})();
+</script></body></html>

@@ -1,0 +1,24 @@
+VIDA GAÚCHA — SPIKE FALLBACK jogável (não-Unity)
+================================================
+
+Isto NÃO é a build Unity: a licença gratuita da Unity pede login do
+dono, então este é o mesmo pedacinho de teste (Setor 1: Rua Esperança
+x Av. Dorival) feito em outro motor, rotulado honestamente como
+fallback, pra tu jogares e julgares hoje.
+
+COMO JOGAR
+- Extrai o zip e abre VidaGaucha-Spike-FALLBACK.exe (não instala nada).
+- WASD andar · mouse olha · Shift correr · Space pular · C agachar
+- T troca Charles/Rafaela (o outro segue junto)
+- V alterna 1ª/3ª pessoa · scroll aproxima/afasta a câmera
+- F1 Eco (720p, sem sombra) · F2 Equilibrado (900p) · F3 Visual (1080p)
+- Esc solta o mouse · Alt+F4 fecha
+
+O QUE TESTAR E ME CONTAR (print ajuda muito)
+1. Abriu de primeira? Quanto tempo até andar?
+2. Charles e Rafaela andam/correm sem deslizar o pé, sem "muletas"?
+3. A rua lembra a Esperança/Dorival? O que falta pra reconhecer?
+4. Qual preset roda liso na tua RX 550 (o HUD mostra fps)?
+5. Travou, caiu ou bugou em algum ponto? Onde?
+
+Veredito é teu, jogando na tua máquina. Meu teste interno não decide.

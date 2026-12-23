@@ -1,0 +1,365 @@
+{
+  "name": "GravataiBoy_OpenWorld_CharacterPack",
+  "version": "4.0.0",
+  "units": "metres",
+  "up_axis": "Y",
+  "forward_axis": "+Z",
+  "bind_pose": "relaxed A-pose",
+  "height_m": 1.84,
+  "mesh": {
+    "vertices": 27419,
+    "triangles": 48104,
+    "primitives": 12
+  },
+  "skeleton": {
+    "bones": [
+      "Hips",
+      "Spine",
+      "Chest",
+      "Neck",
+      "Head",
+      "HeadTop",
+      "Shoulder_L",
+      "UpperArm_L",
+      "Forearm_L",
+      "Hand_L",
+      "Thumb_L",
+      "Index_L",
+      "Middle_L",
+      "Ring_L",
+      "Pinky_L",
+      "Shoulder_R",
+      "UpperArm_R",
+      "Forearm_R",
+      "Hand_R",
+      "Thumb_R",
+      "Index_R",
+      "Middle_R",
+      "Ring_R",
+      "Pinky_R",
+      "UpperLeg_L",
+      "LowerLeg_L",
+      "Foot_L",
+      "Toe_L",
+      "UpperLeg_R",
+      "LowerLeg_R",
+      "Foot_R",
+      "Toe_R"
+    ],
+    "root": "Hips",
+    "bone_count": 32
+  },
+  "files": {
+    "master": "models/GravataiBoy_Master_AllAnimations.glb",
+    "neutral_pose": "models/GravataiBoy_NeutralPose.glb",
+    "animation_only_directory": "animations/",
+    "textures_directory": "textures/",
+    "previews_directory": "previews/"
+  },
+  "animations": [
+    {
+      "name": "Idle",
+      "file": "animations/Idle.glb",
+      "duration_seconds": 4.0,
+      "loop": true,
+      "fps": 30,
+      "root_motion": "in_place",
+      "recommended_speed_mps": null,
+      "notes": "Respiração e micro-movimentos."
+    },
+    {
+      "name": "IdleLookAround",
+      "file": "animations/IdleLookAround.glb",
+      "duration_seconds": 6.0,
+      "loop": true,
+      "fps": 30,
+      "root_motion": "in_place",
+      "recommended_speed_mps": null,
+      "notes": "Idle olhando ao redor."
+    },
+    {
+      "name": "Walk",
+      "file": "animations/Walk.glb",
+      "duration_seconds": 1.0,
+      "loop": true,
+      "fps": 30,
+      "root_motion": "in_place",
+      "recommended_speed_mps": 1.45,
+      "notes": "Ciclo de caminhada no lugar."
+    },
+    {
+      "name": "Run",
+      "file": "animations/Run.glb",
+      "duration_seconds": 0.72,
+      "loop": true,
+      "fps": 30,
+      "root_motion": "in_place",
+      "recommended_speed_mps": 3.6,
+      "notes": "Corrida no lugar."
+    },
+    {
+      "name": "Sprint",
+      "file": "animations/Sprint.glb",
+      "duration_seconds": 0.58,
+      "loop": true,
+      "fps": 30,
+      "root_motion": "in_place",
+      "recommended_speed_mps": 6.2,
+      "notes": "Sprint no lugar."
+    },
+    {
+      "name": "WalkBackward",
+      "file": "animations/WalkBackward.glb",
+      "duration_seconds": 1.05,
+      "loop": true,
+      "fps": 30,
+      "root_motion": "in_place",
+      "recommended_speed_mps": 1.0,
+      "notes": "Andar para trás."
+    },
+    {
+      "name": "StrafeLeft",
+      "file": "animations/StrafeLeft.glb",
+      "duration_seconds": 0.82,
+      "loop": true,
+      "fps": 30,
+      "root_motion": "in_place",
+      "recommended_speed_mps": 1.25,
+      "notes": "Deslocamento lateral para a esquerda do personagem."
+    },
+    {
+      "name": "StrafeRight",
+      "file": "animations/StrafeRight.glb",
+      "duration_seconds": 0.82,
+      "loop": true,
+      "fps": 30,
+      "root_motion": "in_place",
+      "recommended_speed_mps": 1.25,
+      "notes": "Deslocamento lateral para a direita do personagem."
+    },
+    {
+      "name": "TurnLeft",
+      "file": "animations/TurnLeft.glb",
+      "duration_seconds": 0.72,
+      "loop": true,
+      "fps": 30,
+      "root_motion": "in_place",
+      "recommended_speed_mps": null,
+      "notes": "Passos de giro no lugar."
+    },
+    {
+      "name": "TurnRight",
+      "file": "animations/TurnRight.glb",
+      "duration_seconds": 0.72,
+      "loop": true,
+      "fps": 30,
+      "root_motion": "in_place",
+      "recommended_speed_mps": null,
+      "notes": "Passos de giro no lugar."
+    },
+    {
+      "name": "CrouchIdle",
+      "file": "animations/CrouchIdle.glb",
+      "duration_seconds": 3.2,
+      "loop": true,
+      "fps": 30,
+      "root_motion": "in_place",
+      "recommended_speed_mps": null,
+      "notes": "Agachado parado."
+    },
+    {
+      "name": "CrouchWalk",
+      "file": "animations/CrouchWalk.glb",
+      "duration_seconds": 1.15,
+      "loop": true,
+      "fps": 30,
+      "root_motion": "in_place",
+      "recommended_speed_mps": 0.85,
+      "notes": "Andar agachado."
+    },
+    {
+      "name": "Jump",
+      "file": "animations/Jump.glb",
+      "duration_seconds": 1.0,
+      "loop": false,
+      "fps": 30,
+      "root_motion": "forward_0.46m",
+      "recommended_speed_mps": null,
+      "notes": "Antecipação, salto, tuck e preparação de pouso."
+    },
+    {
+      "name": "Fall",
+      "file": "animations/Fall.glb",
+      "duration_seconds": 0.9,
+      "loop": true,
+      "fps": 30,
+      "root_motion": "in_place",
+      "recommended_speed_mps": null,
+      "notes": "Queda livre em loop."
+    },
+    {
+      "name": "Land",
+      "file": "animations/Land.glb",
+      "duration_seconds": 0.72,
+      "loop": false,
+      "fps": 30,
+      "root_motion": "forward_0.10m",
+      "recommended_speed_mps": null,
+      "notes": "Pouso com absorção."
+    },
+    {
+      "name": "Vault",
+      "file": "animations/Vault.glb",
+      "duration_seconds": 1.05,
+      "loop": false,
+      "fps": 30,
+      "root_motion": "forward_1.38m_up_0.48m",
+      "recommended_speed_mps": null,
+      "notes": "Parkour: apoiar a mão e passar por cima de muro/carro baixo."
+    },
+    {
+      "name": "Mantle",
+      "file": "animations/Mantle.glb",
+      "duration_seconds": 1.2,
+      "loop": false,
+      "fps": 30,
+      "root_motion": "forward_0.68m_up_1.00m",
+      "recommended_speed_mps": null,
+      "notes": "Escalar borda e subir em telhado/muro."
+    },
+    {
+      "name": "LadderClimb",
+      "file": "animations/LadderClimb.glb",
+      "duration_seconds": 1.1,
+      "loop": true,
+      "fps": 30,
+      "root_motion": "in_place",
+      "recommended_speed_mps": null,
+      "notes": "Escada/grade em loop; mover o root pelo código."
+    },
+    {
+      "name": "Swim",
+      "file": "animations/Swim.glb",
+      "duration_seconds": 1.25,
+      "loop": true,
+      "fps": 30,
+      "root_motion": "in_place",
+      "recommended_speed_mps": 1.5,
+      "notes": "Nado crawl em loop."
+    },
+    {
+      "name": "Pickup",
+      "file": "animations/Pickup.glb",
+      "duration_seconds": 1.35,
+      "loop": false,
+      "fps": 30,
+      "root_motion": "in_place",
+      "recommended_speed_mps": null,
+      "notes": "Agachar e pegar item do chão."
+    },
+    {
+      "name": "Greet",
+      "file": "animations/Greet.glb",
+      "duration_seconds": 1.6,
+      "loop": true,
+      "fps": 30,
+      "root_motion": "in_place",
+      "recommended_speed_mps": null,
+      "notes": "Acenar/cumprimentar."
+    },
+    {
+      "name": "Punch",
+      "file": "animations/Punch.glb",
+      "duration_seconds": 0.58,
+      "loop": false,
+      "fps": 30,
+      "root_motion": "forward_0.06m",
+      "recommended_speed_mps": null,
+      "notes": "Soco direto com rotação de quadril."
+    },
+    {
+      "name": "Kick",
+      "file": "animations/Kick.glb",
+      "duration_seconds": 0.92,
+      "loop": false,
+      "fps": 30,
+      "root_motion": "forward_0.08m",
+      "recommended_speed_mps": null,
+      "notes": "Chute frontal."
+    },
+    {
+      "name": "Sit",
+      "file": "animations/Sit.glb",
+      "duration_seconds": 1.1,
+      "loop": false,
+      "fps": 30,
+      "root_motion": "in_place",
+      "recommended_speed_mps": null,
+      "notes": "Sentar e permanecer sentado no último frame."
+    },
+    {
+      "name": "Drive",
+      "file": "animations/Drive.glb",
+      "duration_seconds": 2.1,
+      "loop": true,
+      "fps": 30,
+      "root_motion": "in_place",
+      "recommended_speed_mps": null,
+      "notes": "Dirigir: mãos no volante e olhar para os lados."
+    },
+    {
+      "name": "UsePhone",
+      "file": "animations/UsePhone.glb",
+      "duration_seconds": 2.4,
+      "loop": false,
+      "fps": 30,
+      "root_motion": "in_place",
+      "recommended_speed_mps": null,
+      "notes": "Olhar o celular."
+    },
+    {
+      "name": "HitReact",
+      "file": "animations/HitReact.glb",
+      "duration_seconds": 0.72,
+      "loop": false,
+      "fps": 30,
+      "root_motion": "backward_0.03m",
+      "recommended_speed_mps": null,
+      "notes": "Reação a impacto."
+    },
+    {
+      "name": "Death",
+      "file": "animations/Death.glb",
+      "duration_seconds": 1.8,
+      "loop": false,
+      "fps": 30,
+      "root_motion": "backward_0.48m_down",
+      "recommended_speed_mps": null,
+      "notes": "Queda para trás; último frame é o corpo no chão."
+    }
+  ],
+  "materials": [
+    "Skin",
+    "Face",
+    "TattooSkin",
+    "Hair",
+    "Shirt",
+    "ShirtPlain",
+    "CargoPants",
+    "Shoe",
+    "Sole",
+    "Leather",
+    "Silver",
+    "EyeDark",
+    "EyeBrown",
+    "EyeWhite",
+    "Lips",
+    "Nail"
+  ],
+  "notes": [
+    "Locomotion clips are in-place; move the character root in code.",
+    "Vault, Mantle, Jump and Land include authored root translation.",
+    "The shirt print is original artwork inspired by the reference, not a band logo.",
+    "Regenerate everything with source/build_character_assets.py (requires numpy and Pillow)."
+  ]
+}

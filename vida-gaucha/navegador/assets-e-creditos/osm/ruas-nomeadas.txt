@@ -1,0 +1,611 @@
+Ruas nomeadas — Gravataí Barnabé/Dorival (OSM, © OpenStreetMap contributors, ODbL)
+ways nomeadas: 971 | nomes únicos: 608
+
+28	Avenida Dorival Cândido Luz de Oliveira
+17	Avenida Senador Nei Brito
+16	Avenida Anchieta
+13	Avenida José Bonalume
+12	Avenida Marechal Rondon
+11	Rua Senador Teotônio Vilella
+9	Avenida dos Estados
+8	Avenida Andaraí
+8	Avenida Gravataí
+8	Avenida Barnabe
+8	Rua Otávio Schemes
+7	Estrada Itacolomi
+7	Avenida Valmor M de Souza
+6	Rua Alexandrino de Alencar
+6	Avenida Silvio Freitas
+5	Rua Montenegro
+5	Rua Almeida Prado
+5	Rua Lagoa Grande
+5	Rua Lateral da ERS-118
+4	Rua Marechal Floriano
+4	Rua Fernando de Noronha
+4	Rua Vasco Alves
+4	Rua Central
+4	Rua Guarulhos
+4	Rua Raul Pila
+4	Rua Machado de Assis
+4	Rua Emílio Garrastazu Médici
+4	Rodovia Mário Quintana
+4	Rua São Luiz
+3	Rua Doutor Jorge da Costa
+3	Rua Aldrovando Leão
+3	Rua da Ladeira
+3	Rua Anita Garibaldi
+3	Avenida Álvares Cabral
+3	Rua Barão de Santo Ângelo
+3	Rua Alfeu Letti
+3	Rua Reverendo Francisco de Souza
+3	Rua Lauro Müller
+3	Rua Borges de Medeiros
+3	Rua Ouro Fino
+3	Rua Estácio de Sá
+3	Avenida Paulo VI
+3	Rua Taubaté
+3	Rua Dom Vitório Monego
+3	Rua Prudente de Morais
+3	Rua Fredolino Schmitz
+3	Rua Itapirubá
+3	Rua 9 de Julho
+3	Rua Santana
+3	Rua Botafogo
+3	Rua Valão
+3	Rua Otávio Rocha
+3	Rua Epitácio Pessoa
+3	Rua Guaíba
+3	Rua Cassiano Xavier Dutra
+3	Rua Jorge Melo
+3	Rua Gomercindo Cunha
+3	Rua Barbosa Lessa
+3	Rua São Gerônimo
+3	Rua Luís Pasteur
+3	Rua Lagoa dos Patos
+3	Rua Duque de Caxias
+3	Rua Itu
+3	Rua São Salvador
+3	Rua Acre
+3	Avenida Deputado Manoel Gonçalves Júnior
+3	Rua Teixeira Marquês
+3	Rua San Diego
+3	Rua 20 de Setembro
+3	Rua São João
+3	Rua Nutrella
+2	Estrada Pauluzzi
+2	Rua do Parque
+2	Rua 25 de Fevereiro
+2	Rua Guararapes
+2	Rua Alvares Cabral
+2	Rua Evaristo da Veiga
+2	Rua Élio Leal
+2	Rua Santa Clara
+2	Avenida Paissandu
+2	Rua Orlando Carlos
+2	Rua Alceu Wamosy
+2	Rua Tarumã
+2	Avenida Bento Gonçalves
+2	Rua Olavo Bilac
+2	Rua São Vicente
+2	Rua Silva Jardim
+2	Rua Costa
+2	Rua Anhembi
+2	Rua Osasco
+2	Rua Pirapora
+2	Rua Lima E Silva
+2	Rua Morro dos Conventos
+2	Rua Alberto Bins
+2	Rua Urbano Garcia
+2	Rua Irmã Vieira
+2	Rua Júlio Bozano
+2	Rua Karim
+2	Rua Tereza Noronha
+2	Rua Adams Filho
+2	Rua Marrocos
+2	Rua Silvio Freitas
+2	Rua América do Sul
+2	Travessa Paineira
+2	Rua Adriano Dias
+2	Rua Amaral Ribeiro
+2	Rua Dario Totta
+2	Rua Domício Gama
+2	Rua Adão Baino
+2	Rua Acelio Daut
+2	Rua Aloísio de Azevedo
+2	Rua Caxias do Sul
+2	Rua São Leopoldo
+2	Rua Mostardeiro
+2	Rua Escobar
+2	Rua Coronel Sampaio
+2	Rua Saldanha
+2	Avenida Planaltina
+2	Rua Jaguarão
+2	Rua Canela
+2	Rua Palmeiras
+2	Rua Porto Alegre
+2	Rua Santa Maria
+2	Rua Leonardo da Vinci
+2	Rua Ernesto Paiva
+2	Rua Flávio Barros
+2	Rua Daltro Filho
+2	Rua Germano Mathias
+2	Avenida José Brambila
+2	Rua Marechal Eurico Gaspar Dutra
+2	Rua Tiradentes
+2	Rua Colombia
+2	Rua São Cristóvão
+2	Rua Sucupira
+2	Rua Nova Prata
+2	Travessa do Arroio
+2	Rua Guarani
+2	Rua Criciúma
+2	Rua Tubarão
+2	Rua Sombrio
+2	Rua Guanabara
+2	Rua Lins
+2	Rua Pará
+2	Rua Tapes
+2	Rua do Colégio
+2	Rua São Gabriel
+2	Travessa Josue Guimaraes
+2	Rua Ivo Combra
+2	Rua 10 de Abril
+2	Rua Coelho de Souza
+2	Rua Santa Barbara
+2	Rua Lotario Silveira
+2	Rua Alex Borba
+2	Rua Getúlio Tedesco
+2	Avenida Bromélias
+1	Rua Passo Fundo
+1	Rua Alagoinhas
+1	Rua Santa Inês
+1	Rua Marau
+1	Rua Francisco Alves
+1	Rua Visconde do Herval
+1	Rua Bandeirantes
+1	Rua Luiz de Camões
+1	Rua Henrique Dias
+1	Rua Tarso Dutra
+1	Rua Universo
+1	Rua Itapetininga
+1	Rua Indianápolis
+1	Rua Tamandaré
+1	Beco Indianápolis
+1	Rua Corcovado
+1	Rua Castro Alves
+1	Rua Ernesto Alves
+1	Rua Júlio Aragão
+1	Rua Simões Lopes
+1	Rua Eurico Lara
+1	Rua Paraíba
+1	Rua Limoeiro
+1	Rua Carlos Drumond de Andrade
+1	Rua Cauduro
+1	Rua Antônio Ficagna
+1	Rua Alízio de Azevedo
+1	Rua Santa Fé
+1	Rua Dário Alves
+1	Rua Estácio Azambuja
+1	Rua Benjamin Rabelo
+1	Rua Araranguá
+1	Rua Fernão de Magalhães
+1	Rua Mário Quintana
+1	Rua Flamengo
+1	Rua Vidal Brasil
+1	Rua Padre Chagas
+1	Rua Manoel Linck
+1	Rua Bragança
+1	Rua Diadema
+1	Rua São Domingos
+1	Rua Dom Bosco
+1	Rua Fraga
+1	Rua Riachuelo
+1	Rua Bolívia
+1	Rua Dom Feliciano
+1	Travessa Shell
+1	Rua 25 de Abril
+1	Rua Mena Barreto
+1	Rua Chapecó
+1	Rua Irineu Pacheco
+1	Rua João Pacheco
+1	Rua Francelino Schmitz
+1	Rua Luzitana
+1	Rua Armando Salles
+1	Rua Flórida
+1	Rua Orleans
+1	Rua Bom Sucesso
+1	Rua Santo Antônio
+1	Rua dos Expedicionários
+1	Rua Manoel Ribas
+1	Rua Jaguará do Sul
+1	Rua das Américas
+1	Rua Soledade
+1	Rua Jaguaruna
+1	Rua Honório Lemos
+1	Rua Nestor Jardim
+1	Travessa do Valao
+1	Rua Canoas
+1	Rua Avanias de Freitas
+1	Rua Doutor Flores
+1	Rua Doutor Vergara
+1	Rua Vasco Amaro
+1	Rua Otávio Furtado
+1	Rua Miguel Tostes
+1	Rua França
+1	Rua Areia Dourada
+1	Travessa Leiva Lemos
+1	Travessa Camarões
+1	Rua Mar Azul
+1	Rua Ladeirinha
+1	Travessa Livramento
+1	Rua das Trilhas
+1	Rua Peixoto Gomes
+1	Rua Água Turquesa
+1	Avenida do Comércio
+1	Travessa Lúcio Campos
+1	Rua Jorge Amado
+1	Rua General Vitorino
+1	Rua Felipe Mate
+1	Rua Afonso Arinos
+1	Rua Edu Chaves
+1	Rua Aurelio Porto
+1	Avenida Condé Figueira
+1	Rua Dinarte Ribeiro
+1	Rua Antônio Divan
+1	Rua Alfredo Varela
+1	Rua Araujo Viana
+1	Rua Aldo Rangel
+1	Rua Aladim Pinto
+1	Rua Adolfo Mattes
+1	Rua Aldo Moro
+1	Rua Augusto Pestana
+1	Rua Azevedo
+1	Rua Barbedo
+1	Rua Dom Diogo de Souza
+1	Rua Delfino Rieth
+1	Rua Dom Vital
+1	Rua Dolores Caldas
+1	Rua Antenor Lemos
+1	Rua Álvares Machado
+1	Travessa Andrade
+1	Rua Ângelo Dourado
+1	Travessa Aquino
+1	Rua Afonso Alves
+1	Travessa Azenha
+1	Rua Amadeu Amaral
+1	Rua Abramo Eberle
+1	Travessa Auxilidora
+1	Rua Carlos Sá
+1	Rua Alvarenga
+1	Rua Alves Nogueira
+1	Rua Aliança
+1	Rua Ari Barroso
+1	Rua Alfredo Jung
+1	Rua Alcides Maia
+1	Rua André da Rocha
+1	Rua Allan Kardec
+1	Rua Álvaro Gutierres
+1	Rua Júlio Feijó
+1	Rua Eli Costa
+1	Rua César
+1	Rua Acelino Carvalho
+1	Rua Armando Divan
+1	Rua Amélia Telles
+1	Travessa Ângelo Couto
+1	Rua Alcides Gonzaga
+1	Rua Jorge Nunes
+1	Rua Afonso Celso
+1	Rua Danilo Zaffari
+1	Rua Novo Hamburgo
+1	Rua Cônego Viana
+1	Rua Corrêa Melo
+1	Rua Assis Brasil
+1	Rua Coronel Claudino
+1	Rua M
+1	Rua Breno Caldas
+1	Rua Coronel Marcel
+1	Rua Lindolfo Collor
+1	Rua Luís Só
+1	Rua Viamão
+1	Rua Cirne Lima
+1	Rua Marcio Dias
+1	Rua Bento Martins
+1	Rua Cunha Neto
+1	Rua Coronel Paiva
+1	Rua La Salle
+1	Rua Lancaster
+1	Rua Manoel Forte
+1	Rua Coronel Oliveira
+1	Rua Nonoai
+1	Rua Pereira Neto
+1	Rua Laureano
+1	Rua Georgina Correa
+1	Rua Hélio Costa
+1	Rua Berteli
+1	Rua Prezoli
+1	Rua General Câmara
+1	Rua Coronel Odorico
+1	Rua Teresópolis
+1	Rua Rubem Braga
+1	Rua Luiz Coronel
+1	Rua Fernando Sabino
+1	Rua Fernando Ferrari
+1	Rua Raul Pompéia
+1	Rua Guilherme de Almeida
+1	Rua Nelson Rodrigues
+1	Rua Pablo Neruda
+1	Rua Novo Mundo
+1	Rua São Judas
+1	Rua Província
+1	Rua Vista Alegre
+1	Rua Joaquim Duarte
+1	Rua Monte Belo
+1	Rua Maceió
+1	Rua Carmen Miranda
+1	Rua Marilia
+1	Rua Filipinas
+1	Rua Olinda
+1	Rua Salvador
+1	Rua Monte Rei
+1	Rua Natal
+1	Rua Leopoldo Lima
+1	Rua Belcindo
+1	Rua Elmo
+1	Rua Nora Nei
+1	Rua Dom Pedrito
+1	Rua Bagé
+1	Rua Rio Pardo
+1	Rua São Sebastião do Caí
+1	Rua Três Passos
+1	Rua Lajeado
+1	Rua São Lourenço do Sul
+1	Rua Lagoa Vermelha
+1	Rua Garibaldi
+1	Rua Carlos Barbosa
+1	Rua Lavras
+1	Rua Veranópolis
+1	Rua Quaraí
+1	Rua Gramado
+1	Rua Farroupilha
+1	Travessa Pelotas
+1	Rua Santo Ângelo
+1	Rua São Sepé
+1	Rua Juventos
+1	Rua Arnaldo Martins
+1	Rua Uruguaiana
+1	Rua Cariri
+1	Rua Niterói
+1	Rua Cachoeira do Sul
+1	Rua Esteio
+1	Rua Sinimbu
+1	Rua Cecilia Meireles
+1	Rua Dante Alighieri
+1	Rua Flor Conde
+1	Rua Simbiu
+1	Rua José de Alencar
+1	Rua Estacio dos Santos
+1	Rua Flor do Conde
+1	Rua Ferreira Viana
+1	Rua Simão Bolívar
+1	Rua Cruz Alta
+1	Rua Benjamin Gusmão
+1	Rua Afonso Pena
+1	Rua Henrique Camarão
+1	Rua General João Alberto
+1	Rua Os 18 do Forte
+1	Rua Mem de Sá
+1	Rua Arthur Bernardes
+1	Travessa Enilha do Sul
+1	Beco do Caburé
+1	Rua Esperança
+1	Rua Jaú
+1	Rua Campinas
+1	Rua Alaska
+1	Rua 3 de Agosto
+1	Rua Padre Reus
+1	Rua Encantado
+1	Rua Equador
+1	Rua Taquaras
+1	Rua Londres
+1	Rua Bom Jesus
+1	Rua Açoita Cavalo
+1	Rua Hercilio Luz
+1	Rua José Pacheco
+1	Rua Souza Lobo
+1	Travessa México
+1	Rua Louro
+1	Rua Cangerana
+1	Rua Grapiapunha
+1	Rua Pinho
+1	Rua Camboim
+1	Rua Jorge Lafayete
+1	Rua Justino Muller
+1	Rua Lafayete
+1	Travessa Zelia Matos
+1	Rua Silveira Fonseca
+1	Travessa Lotário Silveira
+1	Beco Braço do Norte
+1	Rua Itapeva
+1	Rua Florianópolis
+1	Avenida Amazonas
+1	Rua Paranaguá
+1	Rua Alagoas
+1	Rua Maranhão
+1	Rua Goiás
+1	Travessa Rio Grande do Sul
+1	Rua José Rodrigues
+1	Rua Formosa
+1	Rua Santos
+1	Rua 7 Barras
+1	Rua Taguá
+1	Travessa Nelson Dias
+1	Rua José N Silveira
+1	Rua José M da Silveira
+1	Rua Três Barras
+1	Rua João dos Santos
+1	Rua Manoel Inácio Nunes
+1	Rua Minas Gerais
+1	Rua Rio de Janeiro
+1	Rua Bento Gonçalves
+1	Rua Bahia
+1	Avenida Espírito Santo
+1	Rua Rondônia
+1	Rua Piauí
+1	Rua Ceará
+1	Travessa Sergipe
+1	Rua Brasília
+1	Travessa São Paulo
+1	Rua Morro Azul
+1	Travessa Taim
+1	Rua Arambaré
+1	Rua Cerro Grande
+1	Rua Capivari
+1	Beco Mendes
+1	Travessa Gaspar Silveira
+1	Travessa Pascoal Pisoni
+1	Rua Ilha Bela
+1	Rua Salgueiro
+1	Rua Águas Brancas
+1	Rua Itararé
+1	Rua Nicolau Hess
+1	Travessa Vicinal Junção
+1	Rua Holanda
+1	Rua Noruega
+1	Beco Iracema Pacheco de Souza
+1	Rua Odilon Tupinambá
+1	Rua Luís Fernando Veríssimo
+1	Rua Otávio da Costa
+1	Rua Assis Pinto
+1	Rua Alzira Fonseca Schmitz
+1	Rua Santa Luzia
+1	Rua São Bernardo
+1	Rua Dias Filho
+1	Rua Jamaica
+1	Rua Flor de Orquidea
+1	Travessa Avaí
+1	Rua José Aranha
+1	Rua Joaçaba
+1	Travessa das Flores
+1	Rua Blumenau
+1	Rua Germano Borin
+1	Rua Caroba
+1	Rua Caviúna
+1	Rua do Lago
+1	Rua Antônio Andrade
+1	Rua Dom Ricardo
+1	Rua Ângelo Melo
+1	Rua Vitor Vargas
+1	Início da ERS-020
+1	Rua Salvador Senna
+1	Rua Antônio Prado
+1	Rua Hernesto Dorneles
+1	Travessa Maria M. da Madeira
+1	Atalho Passarela 2
+1	Rua João Botelho
+1	Rua Matias Bins
+1	Rua Correia Lima
+1	Rua Dante Gabriel
+1	Rua Lisboa
+1	Rua Ipiranga
+1	Rua Carazinho
+1	Rua Pontilhão
+1	Rua Uberlândia
+1	Rua Los Angeles
+1	Travessa Levi Prates
+1	Rua Assis Jobim
+1	Rua Aurélio Reis
+1	Rua Esplanada
+1	Rua Célia Regina
+1	Rua Faurino Merico
+1	Rua G. F. Cunha
+1	Rua Angico
+1	Rua Padre Jobim
+1	Rua Manoel Ramos
+1	Rua Aramuru
+1	Rua Turíbio Gomes
+1	Rua Tabajaras
+1	Rua Icara
+1	Rua Urussanga
+1	Rua Joinville
+1	Rua Imbituba
+1	Rua Camburiu
+1	Rua Porto Belo
+1	Rua Garopaba
+1	Travessa Fraga
+1	Rua Humberto de Campos
+1	Rua São João Batista
+1	Rua Rute Plentz
+1	Travessa Djanira
+1	Rua Groenlândia
+1	Rua Guari
+1	Rua Brasiliano
+1	Rua Albânia
+1	Rua A Bastos
+1	Rua Cilon Rosa
+1	Rua C Roxo
+1	Rua Luxemburgo
+1	Rua Maria Alcina
+1	Travessa Teotônio Vilella
+1	Rua Penha
+1	Rua Alcides Lima
+1	Rua Afonso Dias
+1	Rua dos Bouganviles
+1	Rua das Cerejeiras
+1	Rua Santo André
+1	Rua Félix Rodrigues
+1	Rua Bom Fim
+1	Rua Figueirense
+1	Rua Madri
+1	Beco 25 de Maio
+1	Rua Mauá
+1	Acesso São João
+1	Travessa Emilio Muller
+1	Travessa Tulipa
+1	Travessa Fagundes
+1	Travessa dos Amigos
+1	Rua São Pedro
+1	Rua Santa Catarina
+1	Rua Pernambuco
+1	Rua João Célio Schmitz
+1	Rua São Paulo
+1	Rua dos Gaúchos
+1	Rua Álvaro Moreira
+1	Atalho Passarela
+1	Rua Lopes Trovão
+1	Rua Procópio Ferreira
+1	Rua Rodolfo Mayer
+1	Rua São Carlos
+1	Rua Antônio Carlos
+1	Rua Vicinal Junção
+1	Rua Araçá
+1	Rua Guilherme Schmitz
+1	Avenida Brasil
+1	Travessa Manoel Rosa
+1	Travessa Pantanal
+1	Rua Mercedes
+1	Beco Tiete
+1	Travessa Boa Ventura
+1	Rua Saturnino
+1	Beco Courado Junior
+1	Rua Jaquirana
+1	Rua Paulo Cardoso da Silva
+1	Rua 23 de Julho
+1	Rua Brusque
+1	Rua Alberto Torres
+1	Travessa Alfa
+1	Travessa Aldo Tadioto
+1	Passarela 1
+1	Atalho Passarela 1
+1	Rua Dona Arminda
+1	Beco Esperanca
+1	Rua Imarui
+1	Rua Santa Cecilia
+1	Beco A
+1	Travessa Evandro Fernandes
+1	Rua Netuno
+1	Rua Santa Marta
+1	Rua 2
+1	Rua Otelvino Soster
+1	Rua Vila Rica
+1	Rua dos Hibiscos
+1	Rua das Magnólias

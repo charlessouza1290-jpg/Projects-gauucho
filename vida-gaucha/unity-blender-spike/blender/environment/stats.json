@@ -1,0 +1,54 @@
+{
+  "casa_charles": {
+    "tris": 4918,
+    "objetos": 227,
+    "glb_bytes": 1409856,
+    "fbx_bytes": 1708988
+  },
+  "casa_popular_a": {
+    "tris": 3142,
+    "objetos": 113,
+    "glb_bytes": 961268
+  },
+  "casa_popular_b": {
+    "tris": 4182,
+    "objetos": 191,
+    "glb_bytes": 1260796
+  },
+  "casa_popular_c": {
+    "tris": 3434,
+    "objetos": 152,
+    "glb_bytes": 1126104
+  },
+  "comercio_padaria": {
+    "tris": 2394,
+    "objetos": 109,
+    "glb_bytes": 552148
+  },
+  "comercio_mercadinho": {
+    "tris": 2306,
+    "objetos": 107,
+    "glb_bytes": 537808
+  },
+  "comercio_farmacia": {
+    "tris": 2306,
+    "objetos": 107,
+    "glb_bytes": 554732
+  },
+  "carro_hatch": {
+    "tris": 4798,
+    "objetos": 100,
+    "glb_bytes": 342080,
+    "fbx_bytes": 436236
+  },
+  "arvore": {
+    "tris": 940,
+    "objetos": 19,
+    "glb_bytes": 65072
+  },
+  "poste": {
+    "tris": 1770,
+    "objetos": 35,
+    "glb_bytes": 241984
+  }
+}

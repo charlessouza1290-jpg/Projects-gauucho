@@ -1,0 +1,27 @@
+; Engine configuration file.
+; FALLBACK jogavel (nao-Unity) do spike Vida Gaucha - projeto separado.
+
+config_version=5
+
+[application]
+
+config/name="Vida Gaucha - Spike FALLBACK jogavel (nao-Unity)"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.3", "GL Compatibility")
+
+[display]
+
+window/size/viewport_width=1600
+window/size/viewport_height=900
+window/stretch/mode="canvas_items"
+
+[physics]
+
+3d/run_on_separate_thread=false
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+lights_and_shadows/directional_shadow/size=512
+anti_aliasing/quality/msaa_3d=0

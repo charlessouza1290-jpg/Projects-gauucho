@@ -1,0 +1,29 @@
+name,file,duration_seconds,loop,fps,root_motion,recommended_speed_mps,notes
+Idle,animations/Idle.glb,4.0,true,30,in_place,,Respiração e micro-movimentos.
+IdleLookAround,animations/IdleLookAround.glb,6.0,true,30,in_place,,Idle olhando ao redor.
+Walk,animations/Walk.glb,1.0,true,30,in_place,1.45,Ciclo de caminhada no lugar.
+Run,animations/Run.glb,0.72,true,30,in_place,3.6,Corrida no lugar.
+Sprint,animations/Sprint.glb,0.58,true,30,in_place,6.2,Sprint no lugar.
+WalkBackward,animations/WalkBackward.glb,1.05,true,30,in_place,1.0,Andar para trás.
+StrafeLeft,animations/StrafeLeft.glb,0.82,true,30,in_place,1.25,Deslocamento lateral para a esquerda do personagem.
+StrafeRight,animations/StrafeRight.glb,0.82,true,30,in_place,1.25,Deslocamento lateral para a direita do personagem.
+TurnLeft,animations/TurnLeft.glb,0.72,true,30,in_place,,Passos de giro no lugar.
+TurnRight,animations/TurnRight.glb,0.72,true,30,in_place,,Passos de giro no lugar.
+CrouchIdle,animations/CrouchIdle.glb,3.2,true,30,in_place,,Agachado parado.
+CrouchWalk,animations/CrouchWalk.glb,1.15,true,30,in_place,0.85,Andar agachado.
+Jump,animations/Jump.glb,1.0,false,30,forward_0.46m,,"Antecipação, salto, tuck e preparação de pouso."
+Fall,animations/Fall.glb,0.9,true,30,in_place,,Queda livre em loop.
+Land,animations/Land.glb,0.72,false,30,forward_0.10m,,Pouso com absorção.
+Vault,animations/Vault.glb,1.05,false,30,forward_1.38m_up_0.48m,,Parkour: apoiar a mão e passar por cima de muro/carro baixo.
+Mantle,animations/Mantle.glb,1.2,false,30,forward_0.68m_up_1.00m,,Escalar borda e subir em telhado/muro.
+LadderClimb,animations/LadderClimb.glb,1.1,true,30,in_place,,Escada/grade em loop; mover o root pelo código.
+Swim,animations/Swim.glb,1.25,true,30,in_place,1.5,Nado crawl em loop.
+Pickup,animations/Pickup.glb,1.35,false,30,in_place,,Agachar e pegar item do chão.
+Greet,animations/Greet.glb,1.6,true,30,in_place,,Acenar/cumprimentar.
+Punch,animations/Punch.glb,0.58,false,30,forward_0.06m,,Soco direto com rotação de quadril.
+Kick,animations/Kick.glb,0.92,false,30,forward_0.08m,,Chute frontal.
+Sit,animations/Sit.glb,1.1,false,30,in_place,,Sentar e permanecer sentado no último frame.
+Drive,animations/Drive.glb,2.1,true,30,in_place,,Dirigir: mãos no volante e olhar para os lados.
+UsePhone,animations/UsePhone.glb,2.4,false,30,in_place,,Olhar o celular.
+HitReact,animations/HitReact.glb,0.72,false,30,backward_0.03m,,Reação a impacto.
+Death,animations/Death.glb,1.8,false,30,backward_0.48m_down,,Queda para trás; último frame é o corpo no chão.

@@ -1,0 +1,91 @@
+{
+  "world": "Vale de Santa Bruma",
+  "tileSize": 16,
+  "chunkSize": 64,
+  "regions": [
+    {
+      "id": "fazenda_cedro",
+      "name": "Fazenda do Cedro",
+      "danger": 1,
+      "x": 0,
+      "y": 0,
+      "description": "Abrigo inicial, casa, horta, poço e celeiro."
+    },
+    {
+      "id": "vila_santa_bruma",
+      "name": "Vila Santa Bruma",
+      "danger": 2,
+      "x": 1,
+      "y": 0,
+      "description": "Mercearia, oficina, praça e casas."
+    },
+    {
+      "id": "bosque_norte",
+      "name": "Bosque do Norte",
+      "danger": 2,
+      "x": 0,
+      "y": -1,
+      "description": "Madeira, caça, cabanas e trilhas."
+    },
+    {
+      "id": "estrada_velha",
+      "name": "Estrada Velha",
+      "danger": 3,
+      "x": 1,
+      "y": 1,
+      "description": "Veículos abandonados e bloqueios."
+    },
+    {
+      "id": "posto_rota8",
+      "name": "Posto Rota 8",
+      "danger": 3,
+      "x": 2,
+      "y": 1,
+      "description": "Combustível e suprimentos."
+    },
+    {
+      "id": "clinica",
+      "name": "Clínica Municipal",
+      "danger": 4,
+      "x": 2,
+      "y": 0,
+      "description": "Medicamentos e pistas narrativas."
+    },
+    {
+      "id": "serraria",
+      "name": "Serraria",
+      "danger": 4,
+      "x": -1,
+      "y": -1,
+      "description": "Madeira processada e ferramentas."
+    },
+    {
+      "id": "represa",
+      "name": "Represa",
+      "danger": 2,
+      "x": -1,
+      "y": 1,
+      "description": "Pesca, água e rota alternativa."
+    },
+    {
+      "id": "zona_industrial",
+      "name": "Zona Industrial",
+      "danger": 5,
+      "x": 3,
+      "y": 0,
+      "description": "Recursos raros e ameaça elevada; expansão futura."
+    }
+  ],
+  "prototype": {
+    "mapTiles": 80,
+    "camera": "follow-player",
+    "startingRegion": "fazenda_cedro",
+    "poi": [
+      "casa",
+      "horta",
+      "poco",
+      "celeiro",
+      "trilha_para_vila"
+    ]
+  }
+}

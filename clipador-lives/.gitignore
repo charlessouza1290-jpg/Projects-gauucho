@@ -1,0 +1,7 @@
+.venv/
+saida/
+testes/
+__pycache__/
+*.mp4
+*.wav
+*.srt

@@ -1,0 +1,3 @@
+yt-dlp
+# legenda automática (opcional, modelo small roda em CPU):
+# faster-whisper

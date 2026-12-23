@@ -3,6 +3,8 @@
 
 Uso:
   python3 clipador.py <URL-ou-arquivo> --inicio 01:23 --fim 02:10
+  python3 clipador.py "https://www.instagram.com/reel/XXXX/" --automatico
+  (Instagram: passe o link de UM reel/vídeo seu, não o do perfil)
   python3 clipador.py <URL-ou-arquivo> --automatico --quantidade 3 --duracao 35
   python3 clipador.py <URL-ou-arquivo> --inicio 0 --fim 30 --legenda
 
@@ -38,12 +40,36 @@ def _ytdlp_cmd():
         cmd += ["--js-runtimes", "node"]
     return cmd
 
+def _erro_amigavel(stderr, url):
+    e = stderr.lower()
+    if "instagram" in url:
+        if any(k in e for k in ("login", "log in", "cookies", "401", "403", "rate-limit", "rate limit", "429", "checkpoint", "please wait")):
+            return ("O Instagram pediu login ou limitou o acesso a esse vídeo.\n"
+                    "Não contornamos bloqueio: conecte seu Instagram ao Muse ou mande o arquivo/link do reel aqui no chat que eu clipo do arquivo.")
+        if "unable to extract" in e or "unsupported url" in e:
+            return ("Não consegui ler esse link do Instagram (o extrator do yt-dlp para perfil está quebrado).\n"
+                    "Passe o link direto de um reel seu (instagram.com/reel/...) — link de perfil não funciona. Se o reel direto também falhar, conecte seu Instagram ao Muse ou mande o arquivo do vídeo.")
+    return None
+
+def run_ytdlp(cmd, url):
+    print("+", " ".join(str(c) for c in cmd))
+    r = subprocess.run(cmd, capture_output=True, text=True)
+    if r.returncode != 0:
+        msg = _erro_amigavel(r.stderr + r.stdout, url)
+        if msg: raise SystemExit(msg)
+        print(r.stdout[-2000:]); print(r.stderr[-2000:], file=sys.stderr)
+        raise SystemExit(f"Falhou ({r.returncode}): {cmd[0]}")
+    return r
+
 def baixar(url, inicio, fim, destino):
+    if "instagram.com" in url and "/reel/" not in url and "/p/" not in url and "/tv/" not in url:
+        raise SystemExit("Isso é link de perfil do Instagram, e o extrator de perfil do yt-dlp está quebrado.\n"
+                         "Abra o reel da sua gameplay, copie o link dele (instagram.com/reel/...) e passe esse link — ou mande o arquivo do vídeo.")
     if inicio is not None and fim is not None:
         # Seek direto no stream: baixa só os segundos do trecho (muito mais rápido
         # que --download-sections, que pode puxar o vídeo quase inteiro).
-        r = run(_ytdlp_cmd() + ["-f", "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/bv*[height<=1080]+ba/b",
-                                "-g", url])
+        r = run_ytdlp(_ytdlp_cmd() + ["-f", "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/bv*[height<=1080]+ba/b[ext=mp4]/b",
+                                "-g", url], url)
         streams = [l for l in r.stdout.strip().splitlines() if l.startswith("http")]
         cmd = ["ffmpeg", "-y"]
         for s in streams[:2]:
@@ -56,7 +82,7 @@ def baixar(url, inicio, fim, destino):
         return destino
     cmd = _ytdlp_cmd() + ["-f", "bv*[height<=1080][ext=mp4]+ba[ext=m4a]/b[height<=1080][ext=mp4]/b",
                           "--merge-output-format", "mp4", "-o", str(destino), url]
-    run(cmd)
+    run_ytdlp(cmd, url)
     if not destino.exists():  # yt-dlp pode trocar a extensão
         cands = sorted(destino.parent.glob(destino.stem + ".*"))
         if cands: return cands[0]
@@ -133,7 +159,7 @@ def renderizar(video, inicio, duracao, saida, srt=None, titulo=None):
 
 def main():
     ap = argparse.ArgumentParser(description="Clipador de lives (vertical 9:16)")
-    ap.add_argument("fonte", help="URL do YouTube (conteúdo seu/autorizado) ou arquivo local")
+    ap.add_argument("fonte", help="URL do YouTube ou de um reel do Instagram (conteúdo seu/autorizado), ou arquivo local")
     ap.add_argument("--inicio"); ap.add_argument("--fim")
     ap.add_argument("--automatico", action="store_true", help="achar highlights por picos de áudio")
     ap.add_argument("--quantidade", type=int, default=3)

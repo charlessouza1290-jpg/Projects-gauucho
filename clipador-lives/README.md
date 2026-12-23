@@ -1,7 +1,7 @@
 # Clipador de Lives 🎬
 
-Ferramenta gratuita e de código aberto para transformar lives e vídeos longos
-do YouTube em **clipes verticais (1080×1920)** prontos para Reels, Shorts e
+Ferramenta gratuita e de código aberto para transformar lives, vídeos longos
+do YouTube e **gameplays dos seus reels do Instagram** em **clipes verticais (1080×1920)** prontos para Reels, Shorts e
 Facebook — com fundo desfocado, título no topo e legenda automática opcional.
 
 Feita para rodar leve em PC modesto (CPU, sem placa de vídeo forte).
@@ -14,6 +14,9 @@ Você não precisa programar. É só pedir para o Muse, por exemplo:
 > título 'O BOSS CAIU!'"
 
 > "Pega os 3 melhores momentos dessa live automaticamente"
+
+> "Clipa essa gameplay do meu Instagram" + link do reel
+> (instagram.com/reel/...) — ou manda o arquivo do vídeo aqui no chat
 
 O Muse roda a ferramenta e te entrega os MP4 prontos para postar.
 
@@ -41,6 +44,9 @@ python3 -m venv .venv && .venv/bin/pip install yt-dlp
 # automático: 3 highlights de 35s pelos picos de áudio
 .venv/bin/python clipador.py "URL_DA_LIVE" --automatico --quantidade 3 --duracao 35
 
+# reel do Instagram (link direto do reel, não do perfil)
+.venv/bin/python clipador.py "https://www.instagram.com/reel/SEU_REEL/" --automatico --quantidade 2 --duracao 20
+
 # arquivo local com legenda
 .venv/bin/python clipador.py minha-live.mp4 --inicio 0 --fim 40 --legenda
 ```
@@ -67,6 +73,11 @@ mais leves e mantidas, em vez de adotar um projeto inteiro pesado/com LLM pago.
 - Legenda automática erra nomes próprios e gírias de vez em quando.
 - Live ainda no ar: o yt-dlp baixa o que já foi transmitido; para clipar
   "ao vivo em tempo real" seria outro fluxo (gravar a live e clipar depois).
+- **Instagram**: passe o link direto de um reel seu — link de perfil não
+  funciona (extrator de perfil do yt-dlp está quebrado). O Instagram pode
+  pedir login/limitar o download; a ferramenta avisa em português e não
+  contorna bloqueio. Nesse caso, conecte seu Instagram ao Muse ou mande o
+  arquivo do vídeo, que o clipe sai do arquivo do mesmo jeito.
 - **Só clipe conteúdo seu ou com permissão.** Republicar live de terceiros
   como sua viola copyright e as regras de monetização do Facebook
   (conteúdo reutilizado pode derrubar a monetização da página/perfil).

@@ -1,0 +1,125 @@
+{
+ "erros": [],
+ "cenas": {
+  "col_cerca": {
+   "alvo": {
+    "x": -5444,
+    "y": 1180
+   },
+   "fim": {
+    "x": -5523,
+    "y": 1180
+   },
+   "atravessou": false,
+   "parouAntes": true
+  },
+  "col_animal": {
+   "alvo": {
+    "x": 240,
+    "y": 1400
+   },
+   "fim": {
+    "x": 97,
+    "y": 1420
+   },
+   "atravessou": false,
+   "parouAntes": true
+  },
+  "col_npc": {
+   "alvo": {
+    "x": 596,
+    "y": 1004
+   },
+   "fim": {
+    "x": 612,
+    "y": 1004
+   },
+   "atravessou": false,
+   "parouAntes": true
+  },
+  "col_carro": {
+   "alvo": {
+    "x": -1304,
+    "y": -2358,
+    "tipo": "car"
+   },
+   "fim": {
+    "x": -1394,
+    "y": -2358
+   },
+   "atravessou": false,
+   "parouAntes": true
+  },
+  "plantio": {
+   "state": 1,
+   "seeds": 4
+  },
+  "colheita": {
+   "state": 0,
+   "comidaAntes": 0,
+   "comidaDepois": 2
+  },
+  "dia": {
+   "antes": {
+    "x": 560,
+    "y": 1180,
+    "spr": "player_side"
+   },
+   "depois": {
+    "x": 802,
+    "y": 1180,
+    "spr": "player_side_walk2",
+    "hp": 100
+   },
+   "desloc": {
+    "dx": 242,
+    "dy": 0
+   }
+  },
+  "noite": {
+   "antes": {
+    "x": 560,
+    "y": 1180,
+    "spr": "player_side_walk2"
+   },
+   "depois": {
+    "x": 802,
+    "y": 1180,
+    "spr": "player_side_walk2",
+    "hp": 100
+   },
+   "desloc": {
+    "dx": 242,
+    "dy": 0
+   }
+  },
+  "chefe": {
+   "antes": {
+    "x": 10916,
+    "y": -1228,
+    "hp": 46
+   },
+   "depois": {
+    "hp": 38,
+    "x": 10878,
+    "y": -1177,
+    "playerHp": 100
+   }
+  },
+  "saveLoad": {
+   "retorno": true,
+   "x": 1597,
+   "y": 1600
+  }
+ },
+ "audioCaptura": {
+  "ok": true,
+  "bytes": 3334413
+ },
+ "frames": 1205,
+ "frameMs": {
+  "mediana": 9.5,
+  "p95": 84.1,
+  "max": 543.2
+ }
+}
